@@ -10,6 +10,7 @@ The times shown are measured during the run. Only the pauses between steps are a
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,7 @@ def prepare(folder: Path) -> tuple[Path, int, StdioServerParameters]:
     copy = folder / "project"
     clone = ["git", "clone", "-q", "--no-hardlinks", str(REPO), str(copy)]
     subprocess.run(clone, check=True)
+    shutil.rmtree(copy / "demo")  # or a search by words finds the question in this script
     env = {**os.environ, "USERPROFILE": str(folder), "HOME": str(folder)}
     command = [sys.executable, "-m", "codebase_mcp", "index", str(copy)]
     subprocess.run(command, env=env, check=True, capture_output=True)
