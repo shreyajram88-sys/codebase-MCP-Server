@@ -6,24 +6,24 @@ Milliseconds per call, median / p95. Regenerate with `python -m eval.search_spee
 
 | Repo | search_code | get_symbol | get_file_outline |
 |---|---|---|---|
-| verity-rag | 115 / 147 | 121 / 152 | 121 / 140 |
-| optitrace | 149 / 169 | 124 / 140 | 124 / 159 |
+| verity-rag | 132 / 167 | 129 / 155 | 130 / 151 |
+| optitrace | 162 / 213 | 152 / 199 | 142 / 175 |
 
 ## search_code with embeddings
 
 | Repo | Situation | Time | Used embeddings |
 |---|---|---|---|
-| verity-rag | Warm | 132 / 159 | 104 of 104 |
-| verity-rag | Right after an edit | 227 / 263 | 30 of 30 |
-| verity-rag | Ollama stopped | 128 / 141 | 0 of 40 |
-| verity-rag | First search ever, keywords only | 1157 | 0 of 1 |
-| verity-rag | First search, Ollama stopped | 1135 | 0 of 1 |
-| verity-rag | Until embeddings were ready | 28 s | |
-| optitrace | Warm | 158 / 180 | 104 of 104 |
-| optitrace | Right after an edit | 280 / 309 | 30 of 30 |
-| optitrace | Ollama stopped | 133 / 158 | 0 of 40 |
-| optitrace | First search ever, keywords only | 1149 | 0 of 1 |
-| optitrace | First search, Ollama stopped | 1156 | 0 of 1 |
+| verity-rag | Warm | 141 / 170 | 104 of 104 |
+| verity-rag | Right after an edit | 255 / 290 | 30 of 30 |
+| verity-rag | Ollama stopped | 158 / 171 | 0 of 40 |
+| verity-rag | First search ever, keywords only | 1163 | 0 of 1 |
+| verity-rag | First search, Ollama stopped | 1163 | 0 of 1 |
+| verity-rag | Until embeddings were ready | 24 s | |
+| optitrace | Warm | 155 / 184 | 104 of 104 |
+| optitrace | Right after an edit | 258 / 284 | 30 of 30 |
+| optitrace | Ollama stopped | 157 / 175 | 0 of 40 |
+| optitrace | First search ever, keywords only | 1178 | 0 of 1 |
+| optitrace | First search, Ollama stopped | 1167 | 0 of 1 |
 | optitrace | Until embeddings were ready | 43 s | |
 
 Measured by an MCP client talking to a real server process. Every call first checks

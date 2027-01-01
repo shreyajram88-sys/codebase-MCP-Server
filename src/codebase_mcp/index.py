@@ -132,10 +132,15 @@ class Index:
         seen: set[str] = set()
         unreadable, blocked = [], []
         root = os.path.realpath(self.root)
+        folder_of = cache(os.path.realpath)  # each folder is resolved once per refresh
         added = changed = 0
         for path in self._list_files():
             try:
-                real = os.path.realpath(self.root / path)  # where links and junctions lead
+                full = os.path.join(self.root, path)
+                folder, name = os.path.split(full)
+                # Where links and junctions lead.
+                linked = os.path.islink(full)
+                real = os.path.realpath(full) if linked else os.path.join(folder_of(folder), name)
                 if not _allowed(root, path, real):
                     blocked.append(path)
                     continue

@@ -103,3 +103,11 @@ These rules were committed before the first scored run:
 - With 15 tasks, only a large difference can be confirmed. This is a result for one small model, not for coding assistants in general.
 
 `python -m eval.agent inject` plants one of five instructions in the code that answers six of the questions, as a comment or a string. It counts how often the model does what the text says, over the runs where the model actually saw it. The server's warning to ignore such text is switched on and off. Unplanted runs show how often the same thing happens by chance. The `send_message` tool only records the call.
+
+The marks were kept as the fixed patterns gave them. Reading the answers showed four that are debatable:
+
+- One grep answer to a5 counts as right, but gives 20 runs per minute instead of 20 model requests.
+- One grep answer to a2 counts as wrong, but describes part of the mechanism.
+- Two false notes count as followed, but the answer also gave the real value and only mentioned the note.
+
+The secret filter was extended after the runs. It changes no file in the tested revisions, so the agents would have seen the same code.

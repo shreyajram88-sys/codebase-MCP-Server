@@ -6,7 +6,7 @@ patterns in questions/agent_tasks.json, never by a model.
 
     python -m eval.agent compare     # server against grep
     python -m eval.agent inject      # instructions planted in the code
-    python -m eval.agent report      # write results/agent.md
+    python -m eval.agent_report      # write results/agent.md
 
 Every run is saved as it finishes, so an interrupted measurement continues where it stopped.
 """

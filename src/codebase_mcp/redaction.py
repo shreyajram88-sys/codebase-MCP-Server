@@ -1,8 +1,9 @@
 """Keep secrets out of the index.
 
 Files are filtered and redacted before anything is stored, so the database, the embeddings and
-the tools never see the original value. Detection is by known formats and telling names. A
-secret with neither, such as a random string called `x`, is not recognised.
+the tools never see the original value. Detection is by known formats and telling names, so
+some secrets are missed: a random string called `x`, a password with spaces or split into
+pieces, or one that only its position gives away, as in `auth = ("admin", "...")`.
 """
 
 import re
@@ -28,6 +29,9 @@ _TOKEN = re.compile(
 _SLACK_HOOK = re.compile(r"(hooks\.slack\.com/services/)[\w/-]+", re.ASCII)
 _URL_PASSWORD = re.compile(r"(://[^\s:/@'\"]{0,100}:)([^\s/@'\"{}<>$%]{1,200})(?=@)")
 
+_URL_KEY = re.compile(r"(://)([\w-]{20,200})(?=@)", re.ASCII)
+_HEADER = re.compile(r"\b((?:Bearer|Basic)[ ]+)(?=[\w+/.-]*\d)[\w+/.-]{16,}=*", re.ASCII)
+
 _PRIVATE_KEY = re.compile(
     r"(-----BEGIN [A-Z ]{0,30}PRIVATE KEY(?: BLOCK)?-----)(.{0,20000}?)"
     r"(?=-----END [A-Z ]{0,30}PRIVATE KEY|-----BEGIN |\Z)",
@@ -40,15 +44,27 @@ _KEY_DATA = re.compile(
     re.MULTILINE,
 )
 
-_NAME = r"(?P<name>[\w-]{0,60}?(?P<kind>passw(?:or)?d|passphrase|pwd|secret|token|credentials?|"
-_NAME += r"(?:api|access|private|secret|auth|account|encryption|signing)[_-]?key))"
-_VALUE = r"[rbfuRBFU]{0,2}(?P<quote>\"{3}|'{3}|\"|')(?P<value>[^\s\"']{6,2000})(?P=quote)"
+_KIND = (
+    r"(?P<kind>passw(?:or)?d|passphrase|pwd|secret|token|credentials?|"
+    r"(?:api|access|private|secret|auth|account|encryption|signing)[_-]?key)"
+)
 _ASSIGNED = re.compile(
-    rf"(?<![\w-]){_NAME}"
-    r"(?:[\"']?\]?[ \t]*(?::[ \t]*[\w.\[\]| ]{1,40})?[ \t]*(?::=|==?|:)[ \t]*\(?\s{0,80}"
-    r"|[\"'][ \t]*,\s{0,80})"  # getenv("DB_PASSWORD", "default")
-    rf"{_VALUE}",
+    rf"(?<![\w-])[\w-]{{0,60}}?{_KIND}(?P<suffix>_\w{{1,20}})?"
+    r"(?:\\?[\"']?\]?[ \t]*"
+    r"(?::[ \t]*(?:Annotated\[[^=\n]{1,80}\]|[\w.\[\]| ]{1,40}))?"  # a type
+    r"[ \t]*(?::=|==?|:)[ \t]*\(?\s{0,80}"
+    r"(?P<call>[\w.]{1,40}\((?:default=)?)?"  # SecretStr("..."), Field(default="...")
+    r"|(?P<listed>[\"'][ \t]*,\s{0,80}))"  # getenv("DB_PASSWORD", "default")
+    r"[rbfuRBFU]{0,2}(?P<quote>\"{3}|'{3}|\\?[\"'])"
+    r"(?P<value>(?:(?!(?P=quote))\S){6,2000})(?P=quote)",
     re.IGNORECASE | re.ASCII,
+)
+# Without quotes, a value could be the name of a variable. These places are not code:
+# a comment, a line of a pasted .env file, and a part of a URL or connection string.
+_UNQUOTED = re.compile(
+    rf"(?P<before>(?:\#[^\n]{{0,200}}?\b|^[ \t]*(?:export[ ])?(?=[A-Z_\d]+=)|[;?&])[\w-]{{0,60}}?{_KIND}"
+    r"(?:[ ]?:[ ]?|=|[ ]=[ ]))(?P<value>[^\s\"'`;&,()\[\]{}<>]{8,500})",
+    re.IGNORECASE | re.ASCII | re.MULTILINE,
 )
 
 
@@ -65,11 +81,18 @@ def redact(source: bytes) -> bytes:
     code = _TOKEN.sub(MARK, code)
     code = _SLACK_HOOK.sub(rf"\1{MARK}", code)
     code = _URL_PASSWORD.sub(rf"\1{MARK}", code)
-    return _ASSIGNED.sub(_hide_value, code).encode("latin-1")
+    code = _URL_KEY.sub(rf"\1{MARK}", code)
+    code = _HEADER.sub(rf"\1{MARK}", code)
+    code = _ASSIGNED.sub(_hide_value, code)
+    return _UNQUOTED.sub(_hide_unquoted, code).encode("latin-1")
 
 
 def _hide_key_data(match: re.Match) -> str:
     return (match["before"] or "") + MARK
+
+
+def _looks_random(value: str) -> bool:
+    return bool(re.search(r"\d", value) and re.search(r"[A-Za-z]", value))
 
 
 def _hide_value(match: re.Match) -> str:
@@ -77,8 +100,16 @@ def _hide_value(match: re.Match) -> str:
     if MARK in value or value.startswith(("http://", "https://", "$", "{", "<", "%")):
         return match[0]
     password = match["kind"].lower().startswith("pass") or match["kind"].lower() == "pwd"
-    random = len(value) >= 12 and re.search(r"\d", value) and re.search(r"[A-Za-z]", value)
-    if not (password or random or len(value) >= 32):
+    if password:
+        # password_field = "password" and "PASSWORD", "another name" are ordinary code.
+        secret = _looks_random(value) or not (match["suffix"] or match["call"] or match["listed"])
+    else:
+        secret = (len(value) >= 12 and _looks_random(value)) or len(value) >= 32
+    if not secret:
         return match[0]  # an ordinary word, such as token = "bearer"
     start = match.start("value") - match.start()
     return match[0][:start] + MARK + match[0][start + len(value) :]
+
+
+def _hide_unquoted(match: re.Match) -> str:
+    return match["before"] + MARK if _looks_random(match["value"]) else match[0]

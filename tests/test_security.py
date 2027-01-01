@@ -45,6 +45,19 @@ SECRETS = {
     "bytes": ('SECRET_KEY = b"{}"', LETTERS[:20]),
     "comparison": ('if token == "{}": pass', LETTERS[:20]),
     "docstring": ('def f():\n    """Use api_key="{}" here."""', LETTERS[:20]),
+    "escaped": (r'x = "{{\"password\": \"{}\"}}"', "hunter22"),
+    "comment": ("# password: {}", "hunter22"),
+    "env_text": ('"""\nAPI_KEY={}\n"""', LETTERS[:20]),
+    "bearer": ('x = "Bearer {}"', LETTERS[:20]),
+    "basic": ('x = "Basic {}"', "dXNlcjpodW50ZXIyMg=="),
+    "other_quote": ('password = "{}"', "it's-hunter22"),
+    "annotated": ('password: Annotated[str, Field()] = "{}"', "hunter22"),
+    "field": ('password: str = Field(default="{}")', "hunter22"),
+    "secret_str": ('password = SecretStr("{}")', "hunter22"),
+    "suffix": ('password_prod = "{}"', "hunter22"),
+    "connection_string": ('x = "AccountName=a;AccountKey={}"', LETTERS + "=="),
+    "url_query": ('x = "https://example.com/?token={}"', LETTERS[:20]),
+    "url_user": ('x = "https://{}@example.com/a.git"', LETTERS[:24]),
     "private_key": (f'K = """{BEGIN}\n{{}}\nabCD12==\n{END}"""', KEY_LINE),
     "private_key_one_line": (f'K = "{BEGIN}\\n{{}}\\n{END}"', KEY_LINE),
     "private_key_pieces": (f'K = (\n    "{BEGIN}\\n"\n    "{{}}\\n"\n    "{END}"\n)', KEY_LINE),
@@ -56,6 +69,11 @@ ORDINARY = [
     'password = input("Password: ")',
     'password = os.environ["DB_PASSWORD"]',
     'password = ""',
+    'password_field = "password"',
+    'names = ("CURLOPT_PASSWORD", "CURLOPT_PORT")',
+    "connect(password=password1, token=token2_value)",
+    "# the password is checked before the token expires",
+    "if a.token == b.token: pass",
     'api_key = "your-key-here"',
     'secret = f"{prefix}{suffix}{more}"',
     'key = "customer_id"',
@@ -120,7 +138,15 @@ def test_redaction_keeps_other_bytes():
 
 
 @pytest.mark.parametrize(
-    "text", ['"password' * 20_000, BEGIN * 3_000, "a" * 200_000, "://" * 50_000]
+    "text",
+    [
+        '"password' * 20_000,
+        BEGIN * 3_000,
+        "a" * 200_000,
+        "# password" * 20_000,
+        "A_" * 100_000,
+        "://" * 50_000,
+    ],
 )
 def test_redaction_is_not_slow_on_hostile_input(text):
     code = "import sys; from codebase_mcp.redaction import redact; redact(sys.stdin.buffer.read())"
@@ -199,6 +225,20 @@ def test_links_cannot_leave_the_repository(root, index, tmp_path):
     index.refresh()
     assert not [path for path in paths(index) if "private" in path]
     assert "real/a.py" in paths(index)
+
+
+def test_file_links_cannot_leave_the_repository_or_reach_secrets(root, index, tmp_path):
+    (tmp_path / "private.py").write_text("PRIVATE = 1\n")
+    (root / ".env").write_text("PRIVATE=1\n")
+    (root / "real.py").write_text("A = 1\n")
+    try:
+        (root / "outside.py").symlink_to(tmp_path / "private.py")
+    except OSError:
+        pytest.skip("Windows allows file links only in developer mode or as administrator")
+    (root / "secret.py").symlink_to(root / ".env")
+    (root / "inside.py").symlink_to(root / "real.py")
+    index.refresh()
+    assert paths(index) == ["inside.py", "real.py"]
 
 
 def test_a_folder_replaced_by_a_link_is_forgotten(root, index, tmp_path):
