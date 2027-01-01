@@ -201,6 +201,26 @@ def test_refreshes_at_the_same_moment_agree(root, tmp_path):
     assert_matches_rebuild(index, tmp_path / "scratch")
 
 
+def test_first_opening_at_the_same_moment(tmp_path):
+    def open_new(path, barrier):
+        barrier.wait()
+        try:
+            index_module._open(path).close()
+        except Exception as error:  # noqa: BLE001
+            errors.append(error)
+
+    errors = []
+    for attempt in range(100):
+        barrier = threading.Barrier(6)
+        args = (tmp_path / f"{attempt}.db", barrier)
+        threads = [threading.Thread(target=open_new, args=args) for _ in range(6)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+    assert errors == []
+
+
 def test_new_indexing_code_forces_a_rebuild(root, tmp_path, monkeypatch):
     index = Index(root, tmp_path / "index.db")
     write(root, "a.py", "def a(): pass\n")

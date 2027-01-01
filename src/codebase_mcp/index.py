@@ -175,9 +175,12 @@ class Index:
 
 
 def _open(database: Path) -> sqlite3.Connection:
-    """Open the database, retrying briefly if a killed process still holds its files.
+    """Open the database, retrying briefly through two temporary errors.
 
-    On Windows a venv's python.exe is a launcher. Killing it leaves the real process
+    SQLITE_BUSY: switching a new database to WAL ignores the timeout, so two processes
+    opening it for the first time can collide.
+
+    SQLITE_IOERR: on Windows a venv's python.exe is a launcher. Killing it leaves the real process
     alive for some milliseconds, and opening the database then fails with an I/O error.
     """
     deadline = time.monotonic() + OPEN_RETRY_SECONDS
@@ -189,8 +192,8 @@ def _open(database: Path) -> sqlite3.Connection:
             return db
         except sqlite3.OperationalError as error:
             db.close()
-            is_io_error = error.sqlite_errorcode & 0xFF == sqlite3.SQLITE_IOERR
-            if not is_io_error or time.monotonic() > deadline:
+            temporary = (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_IOERR)
+            if error.sqlite_errorcode & 0xFF not in temporary or time.monotonic() > deadline:
                 raise
             time.sleep(0.01)
 
