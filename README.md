@@ -2,7 +2,7 @@
 
 A local code-search MCP server for Claude Code, with a benchmark showing when it beats grep and when it doesn't.
 
-**Status:** Phase 0. The server starts and exposes one placeholder tool, `health`. Search is not built yet.
+**Status:** Phase 1. The server exposes one placeholder tool, `health`; search is not built yet. The grep and fixed-window baselines it has to beat are in [eval/results/baselines.md](eval/results/baselines.md), and [eval/README.md](eval/README.md) explains the method.
 
 ## Setup (Windows PowerShell)
 

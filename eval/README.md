@@ -1,0 +1,63 @@
+# Evaluation
+
+Does structured code search beat grep, given the same number of tokens? Questions and baselines come first, so the search can't be built to fit the test.
+
+## Commands
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.mine verity-rag agenthelm
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.benchmark
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.check_handwritten
+```
+
+`repos.json` maps repo names to local clones. The first run downloads the `cl100k_base` token table; everything else is offline.
+
+## Questions from commits
+
+The commit subject is the query. The answers are the functions that commit edited. The search runs on the **parent** commit, before the change existed.
+
+A commit is rejected if any of these is true:
+
+1. Its type is `docs`, `test`, `chore`, `style`, `ci` or `build`.
+2. Its subject names a project phase instead of a behaviour.
+3. Its subject has fewer than 4 words, not counting a prefix such as `fix:`.
+4. It edits no function that already existed outside the tests.
+5. It edits more than 10 such functions.
+
+The rule was fixed before any search was run. It keeps 47 questions: 27 from Verity RAG and 20 from AgentHelm. `questions/commits.rejected.json` gives the reason for every rejection.
+
+Known weaknesses:
+
+- Some kept subjects are vague, such as "Fix seven defects found in the December audit". Removing them by hand would be cherry-picking.
+- A commit may edit functions its subject doesn't mention, so 100% recall is not realistic.
+- Code outside functions never counts as an answer.
+
+## Handwritten questions
+
+`questions/handwritten.draft.json` holds 25 drafts awaiting the repo owner's review. They were drafted with the code open, so some may share wording with it. They have not been run through any search method.
+
+## Held-out set
+
+A seeded random third of the commit questions (16) is marked `reserved`, and the benchmark skips it. The final 20 held-out questions will be drawn from these and the handwritten set once the drafts are approved. They are scored once, at the end.
+
+## Scoring
+
+- **Budget:** 1,000, 2,000 or 4,000 tokens of returned code, including a `path:start-end` header per result. A line is never charged twice.
+- **Found:** at least half of a function's own non-blank lines were returned, or 40 of them. Nested functions count separately.
+- **Recall:** the share of a question's answers that were found, averaged over questions.
+- **File MRR:** 1 / the position of the first correct file. Files, because result sizes differ between methods.
+- **Intervals:** 95% bootstrap over questions.
+
+Functions are located with Python's `ast`, not the project's own tree-sitter chunker, so the chunker never marks its own homework.
+
+## Methods
+
+- **grep:** case-insensitive substring search with 5 lines of context. Lines matching more query words come first, then rarer words. It is a single search, not an agent that searches repeatedly; the Phase 5 agent test covers that.
+- **fixed windows:** 500-token windows with 100 tokens of overlap, ranked by SQLite BM25 with stemming and split identifiers. Later methods share this ranking code, so a comparison isolates the chunking.
+- **perfect search:** returns exactly the right functions. It shows how much the budget alone limits recall.

@@ -1,0 +1,217 @@
+[
+  {
+    "commit": "b9860b7b04",
+    "subject": "feat: phase 0 foundations - local-only config, pinned stack, environment checks",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "6d70315192",
+    "subject": "feat: deterministic retrieval, citation and abstention metrics",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "bc3e041395",
+    "subject": "feat: phase 1 golden set of 69 labelled questions with page validation",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "ac0d666be3",
+    "subject": "feat: phase 2 ingestion with page batches, table figures and token-bounded chunks",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "48122d2814",
+    "subject": "docs: current table accuracy in README",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "00d3729496",
+    "subject": "feat: phase 3 hybrid retrieval with versioned index and search comparison",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "a1bd5d11ee",
+    "subject": "feat: phase 4 cited answering with statement calculations and sentence checks",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "8d882a7974",
+    "subject": "feat: phase 5 API with resumable ingestion worker and streamed verified answers",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "6e2ed49b3c",
+    "subject": "feat: phase 6 web page for upload, chat and cited pages",
+    "reason": "names a project phase, not a behaviour"
+  },
+  {
+    "commit": "dc867864d8",
+    "subject": "test: end-to-end browser tests in Microsoft Edge",
+    "reason": "type is test"
+  },
+  {
+    "commit": "5686862dd0",
+    "subject": "feat: several documents, saved history, friendlier wording and PDF page links",
+    "reason": "changes more than 10 functions (11)"
+  },
+  {
+    "commit": "f6bc7d5aac",
+    "subject": "feat: highlight the source passage and keep separate chats",
+    "reason": "changes more than 10 functions (15)"
+  },
+  {
+    "commit": "11a21e4b25",
+    "subject": "docs: phase 7 results, clean-start check and known faults",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "99ab576470",
+    "subject": "feat: installable app with manifest, icons, service worker and install button",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "baca22ea3f",
+    "subject": "docs: the project is now also kept on GitHub",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "cf9e061a12",
+    "subject": "feat: accounts with shared and personal PDFs, private chats and recovery codes",
+    "reason": "changes more than 10 functions (35)"
+  },
+  {
+    "commit": "5b97124458",
+    "subject": "feat: secure link for other devices, invite links and a phone layout",
+    "reason": "changes more than 10 functions (17)"
+  },
+  {
+    "commit": "f3a272bbc2",
+    "subject": "docs: secure link tested",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "c814aada5e",
+    "subject": "fix: check whose figure it is and its year, and read the right column of a table",
+    "reason": "changes more than 10 functions (15)"
+  },
+  {
+    "commit": "00e42f8505",
+    "subject": "feat: say that the username is not an email",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "cc0ec76b6e",
+    "subject": "docs: add the app link and a demo video to the README",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "bf798b6ef3",
+    "subject": "docs: make the demo video small enough for GitHub to play",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "e1cce7712c",
+    "subject": "docs: link straight to the demo video file",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "9b82caa2db",
+    "subject": "feat: let anyone sign up from the public link, with limits, account deletion and a privacy note",
+    "reason": "changes more than 10 functions (12)"
+  },
+  {
+    "commit": "ff4eb5eaad",
+    "subject": "docs: new demo video showing open sign-up; log out now leads to the log-in form",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "15a5af6e86",
+    "subject": "docs: bring the project status up to date",
+    "reason": "type is docs"
+  },
+  {
+    "commit": "2da8a52f88",
+    "subject": "chore: run on port 8010 so it can sit beside other local apps",
+    "reason": "type is chore"
+  },
+  {
+    "commit": "90b39e7ff8",
+    "subject": "Shrink prompts and record safe provider error codes",
+    "reason": "changes more than 10 functions (17)"
+  },
+  {
+    "commit": "7acfe69548",
+    "subject": "Ground the final answer in abstracts and real references",
+    "reason": "changes more than 10 functions (11)"
+  },
+  {
+    "commit": "64ed7a86f9",
+    "subject": "Follow forks past a rejected draft and add a tamper demo",
+    "reason": "changes more than 10 functions (11)"
+  },
+  {
+    "commit": "220e212d9a",
+    "subject": "Add run limits, cancelling and approval before publishing",
+    "reason": "changes more than 10 functions (34)"
+  },
+  {
+    "commit": "9bfcde2c6f",
+    "subject": "Stop runs at once, reserve tokens and require an access key",
+    "reason": "changes more than 10 functions (21)"
+  },
+  {
+    "commit": "8518493c21",
+    "subject": "Score AgentHelm on 38 deliberate faults and trace every saved run",
+    "reason": "changes more than 10 functions (12)"
+  },
+  {
+    "commit": "83c2d06211",
+    "subject": "Check whole and spelled-out numbers, reversed findings and exaggeration",
+    "reason": "changes more than 10 functions (16)"
+  },
+  {
+    "commit": "6140cba82d",
+    "subject": "Add a web page for trying to get a mistake published",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "0fc49ec71e",
+    "subject": "Restyle the page as a ship's bridge at night",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "d15ea0e706",
+    "subject": "Add accounts, a login page and private runs",
+    "reason": "changes more than 10 functions (29)"
+  },
+  {
+    "commit": "ccd9049938",
+    "subject": "Mark sample answers clearly and lead to the Live key box",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "92d496fbc4",
+    "subject": "Keep accounts and runs in Postgres so the app can be hosted for free",
+    "reason": "changes more than 10 functions (41)"
+  },
+  {
+    "commit": "3e7eb13082",
+    "subject": "Make AgentHelm installable on phones and computers",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "6e6bf9b592",
+    "subject": "Show screenshots of the app in the README",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "512d383334",
+    "subject": "Add a walkthrough video with a real live run",
+    "reason": "changes no existing non-test function"
+  },
+  {
+    "commit": "4d95a204a2",
+    "subject": "Play the walkthrough video from the public site",
+    "reason": "changes no existing non-test function"
+  }
+]

@@ -1,0 +1,156 @@
+import subprocess
+from itertools import pairwise
+
+import pytest
+
+from eval import mine
+from eval.baselines import Range, grep, rank_bm25, split_windows, terms, windows
+from eval.corpus import functions, snapshot
+from eval.scoring import (
+    file_reciprocal_rank,
+    fill,
+    is_found,
+    mean_with_interval,
+    perfect_search,
+    recall,
+)
+from eval.tokens import count
+
+SOURCE = """\
+import os
+
+class Box:
+    @property
+    def size(self):
+        return 1
+
+    def outer(self):
+        x = 1
+
+        def inner():
+            return x
+        return inner
+
+def last():
+    return os.name
+"""
+
+
+@pytest.fixture
+def repo(tmp_path):
+    def git(*args):
+        subprocess.run(
+            ["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t.test", *args],
+            check=True,
+            capture_output=True,
+        )
+
+    def commit(message, **files):
+        for name, text in files.items():
+            (tmp_path / f"{name}.py").write_text(text, encoding="utf-8", newline="\n")
+        git("add", "-A")
+        git("commit", "-q", "-m", message)
+
+    git("init", "-q")
+    commit("first", box=SOURCE, test_box=SOURCE)
+    return tmp_path, commit
+
+
+def test_functions_have_qualified_names_and_own_lines():
+    found = {f.name: f for f in functions(SOURCE.split("\n"))}
+    assert set(found) == {"Box.size", "Box.outer", "Box.outer.inner", "last"}
+    assert found["Box.size"].start == 4  # the decorator
+    assert found["Box.outer"].own_lines == {8, 9, 13}  # no blank line, no inner()
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "expected"),
+    [
+        ("return x\n", "return x + 1\n", ["Box.outer.inner"]),
+        ("x = 1\n", "x = 1\n        y = 2\n", ["Box.outer"]),
+        ("return 1\n", "return 2\n", ["Box.size"]),
+        ("import os\n", "import os\nimport re\n", []),
+        ("    return os.name\n", "    return os.name\n\ndef new():\n    pass\n", []),
+    ],
+)
+def test_commit_answers_are_the_edited_functions(repo, old, new, expected):
+    path, commit = repo
+    changed = SOURCE.replace(old, new)
+    assert changed != SOURCE
+    commit("edit", box=changed, test_box=changed)
+    answers = mine.changed_functions(path, "HEAD")
+    assert [f.name for f in answers.get("box.py", [])] == expected
+    assert "test_box.py" not in answers
+
+
+def test_snapshot_reads_the_requested_revision(repo):
+    path, commit = repo
+    commit("edit", box="x = 'é'\n")
+    assert snapshot(path, "HEAD")["box.py"] == ["x = 'é'", ""]
+    assert snapshot(path, "HEAD^")["box.py"] == SOURCE.split("\n")
+
+
+def test_subjects_lose_their_prefix_and_pr_number():
+    assert mine.parse_subject("fix(ui): keep words whole (#12)") == ("fix", "keep words whole")
+    assert mine.parse_subject("Rename the app") == ("", "Rename the app")
+
+
+def test_windows_cover_every_line_within_the_limit():
+    lines = [f"value_{i} = compute({i})" for i in range(400)]
+    cut = split_windows("a.py", lines)
+    assert {n for w in cut for n in range(w.start, w.end + 1)} == set(range(1, 401))
+    assert all(sum(count(x) for x in lines[w.start - 1 : w.end]) <= 500 for w in cut)
+    assert all(b.start <= a.end for a, b in pairwise(cut))
+
+
+def test_windows_survive_one_huge_line():
+    cut = split_windows("a.py", ["x " * 2000, "y", "z"])
+    assert cut[0] == Range("a.py", 1, 1)
+    assert cut[-1].end == 3
+
+
+def test_grep_prefers_lines_matching_more_words():
+    files = {"a.py": ["one drop"] + [""] * 20, "b.py": [""] * 20 + ["drop_sentence()"]}
+    assert [r.path for r in grep(files, "drop sentences")] == ["b.py", "a.py"]
+
+
+def test_search_finds_split_names_and_ignores_query_syntax():
+    files = {"a.py": ["class VerityTarget: pass"], "b.py": ["other = 1"]}
+    assert windows(files, 'target? "AND" (x-y) a/b.c *')[0].path == "a.py"
+    assert rank_bm25([], files, "?") == []
+    assert terms("is the") == []
+
+
+def test_fill_respects_the_budget_and_never_repeats_a_line():
+    files = {"a.py": ["word " * 9] * 50}
+    both = [Range("a.py", 1, 30), Range("a.py", 20, 50)]
+    assert len(fill(both, files, 10_000)) == 50
+    small = fill(both, files, 100)
+    assert 0 < sum(count(files[p][n - 1]) for p, n in small) <= 100
+
+
+def test_found_needs_half_the_function():
+    box = next(f for f in functions(SOURCE.split("\n")) if f.name == "Box.size")
+    assert is_found(("box.py", box), {("box.py", 4), ("box.py", 5)})
+    assert not is_found(("box.py", box), {("box.py", 4)})
+    assert not is_found(("box.py", box), {("other.py", 4), ("other.py", 5)})
+
+
+def test_perfect_search_finds_everything_the_budget_allows():
+    files = {"box.py": SOURCE.split("\n")}
+    answers = [("box.py", f) for f in functions(files["box.py"])]
+    ranked = perfect_search(answers, files)
+    assert recall(answers, fill(ranked, files, 10_000)) == 1
+    assert 0 < recall(answers, fill(ranked, files, 30)) < 1
+
+
+def test_file_rank_counts_each_file_once():
+    box = functions(SOURCE.split("\n"))[0]
+    ranked = [Range("a.py", 1, 2), Range("a.py", 5, 6), Range("box.py", 1, 2)]
+    assert file_reciprocal_rank([("box.py", box)], ranked) == 0.5
+    assert file_reciprocal_rank([("none.py", box)], ranked) == 0
+
+
+def test_interval_contains_the_mean():
+    mean, low, high = mean_with_interval([0, 1, 0, 1, 1, 0, 1, 1])
+    assert low < mean < high

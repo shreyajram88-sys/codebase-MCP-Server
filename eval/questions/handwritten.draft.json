@@ -1,0 +1,141 @@
+{
+  "status": "draft",
+  "revisions": {
+    "verity-rag": "4757feb45c0f83255361909d226bb8286cf0ee96",
+    "optitrace": "9827527d830de249bf493cf0f8437f965b6b4a99"
+  },
+  "questions": [
+    {
+      "id": "hw-01", "repo": "verity-rag", "kind": "bug",
+      "query": "A user mistyped their password a few times and is now locked out. Where are login attempts limited?",
+      "answers": ["src/api/accounts.py::Accounts._attempt"]
+    },
+    {
+      "id": "hw-02", "repo": "verity-rag", "kind": "behaviour",
+      "query": "How are passwords hashed before they are stored?",
+      "answers": ["src/api/accounts.py::_hash", "src/api/accounts.py::_scrypt"]
+    },
+    {
+      "id": "hw-03", "repo": "verity-rag", "kind": "behaviour",
+      "query": "Where do we decide which uploaded PDFs a person is allowed to open?",
+      "answers": ["src/api/app.py::create_app.known", "src/api/library.py::Library.names"]
+    },
+    {
+      "id": "hw-04", "repo": "verity-rag", "kind": "behaviour",
+      "query": "What rejects a broken or password-protected upload straight away?",
+      "answers": ["src/api/app.py::_inspect"]
+    },
+    {
+      "id": "hw-05", "repo": "verity-rag", "kind": "bug",
+      "query": "The worker crashed halfway through a document. What puts that job back in line?",
+      "answers": ["src/api/jobs.py::JobStore.requeue_interrupted"]
+    },
+    {
+      "id": "hw-06", "repo": "verity-rag", "kind": "change",
+      "query": "I want to change how the hourly question limit is enforced",
+      "answers": ["src/api/app.py::create_app.take_turn"]
+    },
+    {
+      "id": "hw-07", "repo": "verity-rag", "kind": "behaviour",
+      "query": "What gets erased when somebody closes their account?",
+      "answers": [
+        "src/api/accounts.py::Accounts.delete",
+        "src/api/app.py::create_app.delete_account",
+        "src/api/app.py::create_app.give_up"
+      ]
+    },
+    {
+      "id": "hw-08", "repo": "verity-rag", "kind": "bug",
+      "query": "An answer quoted a number that isn't on the page it cites. Where should that have been caught?",
+      "answers": ["src/agent/verify.py::_checked", "src/agent/verify.py::_supported"]
+    },
+    {
+      "id": "hw-09", "repo": "verity-rag", "kind": "behaviour",
+      "query": "What stops one keyword-stuffed page from filling up all the search results?",
+      "answers": ["src/agent/shield.py::_near_duplicate", "src/agent/shield.py::diversify"]
+    },
+    {
+      "id": "hw-10", "repo": "verity-rag", "kind": "change",
+      "query": "I want to adjust how embedding results and BM25 results are merged",
+      "answers": ["src/retriever/index.py::Index.search"]
+    },
+    {
+      "id": "hw-11", "repo": "verity-rag", "kind": "bug",
+      "query": "Searching FY24 should match text that says fiscal 2024",
+      "answers": ["src/retriever/encoders.py::normalise"]
+    },
+    {
+      "id": "hw-12", "repo": "verity-rag", "kind": "bug",
+      "query": "Losses printed in brackets are being read as positive amounts",
+      "answers": ["src/ingestion/text.py::parse_number"]
+    },
+    {
+      "id": "hw-13", "repo": "verity-rag", "kind": "behaviour",
+      "query": "How does the viewer pick which passage to highlight on a cited page?",
+      "answers": ["src/api/highlight.py::find_evidence"]
+    },
+    {
+      "id": "hw-14", "repo": "verity-rag", "kind": "bug",
+      "query": "Some chunks end in the middle of a sentence. Where are oversized paragraphs cut?",
+      "answers": ["src/ingestion/chunking.py::_split"]
+    },
+    {
+      "id": "hw-15", "repo": "verity-rag", "kind": "behaviour",
+      "query": "How do we know a backup zip hasn't been tampered with before restoring it?",
+      "answers": ["scripts/backup.py::_verified"]
+    },
+    {
+      "id": "hw-16", "repo": "verity-rag", "kind": "behaviour",
+      "query": "What prevents someone pointing the app at a remote Ollama server?",
+      "answers": ["src/config.py::Settings.require_local_url"]
+    },
+    {
+      "id": "hw-17", "repo": "verity-rag", "kind": "behaviour",
+      "query": "Are we protected against CSRF?",
+      "answers": ["src/api/app.py::create_app.same_origin_only"]
+    },
+    {
+      "id": "hw-18", "repo": "verity-rag", "kind": "bug",
+      "query": "Backup refuses to run because it thinks Verity is still open",
+      "answers": ["scripts/backup.py::_check_closed"]
+    },
+    {
+      "id": "hw-19", "repo": "verity-rag", "kind": "symbol",
+      "query": "process_one",
+      "answers": ["src/api/worker.py::process_one"]
+    },
+    {
+      "id": "hw-20", "repo": "verity-rag", "kind": "symbol",
+      "query": "Where is drop_untrusted defined?",
+      "answers": ["src/agent/shield.py::drop_untrusted"]
+    },
+    {
+      "id": "hw-21", "repo": "optitrace", "kind": "behaviour",
+      "query": "Could a malicious value in an exported CSV run as a formula in Excel?",
+      "answers": ["backend/src/optitrace/reporting/export.py::safe_cell"]
+    },
+    {
+      "id": "hw-22", "repo": "optitrace", "kind": "bug",
+      "query": "An object wobbling on the counting line gets counted twice",
+      "answers": ["backend/src/optitrace/analytics/engine.py::AnalyticsEngine._check_line"]
+    },
+    {
+      "id": "hw-23", "repo": "optitrace", "kind": "behaviour",
+      "query": "What happens to live frames when a browser can't keep up?",
+      "answers": ["backend/src/optitrace/sessions/hub.py::_put_latest"]
+    },
+    {
+      "id": "hw-24", "repo": "optitrace", "kind": "change",
+      "query": "Keep uploaded videos for longer before they are cleaned up",
+      "answers": [
+        "backend/src/optitrace/sessions/manager.py::SessionManager.sweep_uploads",
+        "backend/src/optitrace/sessions/uploads.py::UploadStore.sweep"
+      ]
+    },
+    {
+      "id": "hw-25", "repo": "optitrace", "kind": "symbol",
+      "query": "iou_matrix",
+      "answers": ["backend/src/optitrace/tracking/geometry.py::iou_matrix"]
+    }
+  ]
+}

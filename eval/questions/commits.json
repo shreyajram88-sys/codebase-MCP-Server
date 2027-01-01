@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "verity-rag-4eca461",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "ac0d666be3c290037694978ba4be58c457307bf0",
+    "query": "table row labels, headings, share counts and unreliable-table flag",
+    "answers": [
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_build_page",
+        "start": 148,
+        "end": 228
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_row_label",
+        "start": 50,
+        "end": 56
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "extract_cells",
+        "start": 59,
+        "end": 93
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_line",
+        "start": 96,
+        "end": 97
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "table_chunks",
+        "start": 100,
+        "end": 128
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-655d023",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "4eca4616e4ae4e66a0bd3be18dedd46a190baaa6",
+    "query": "continuation units, look-alike rows, heading scope and physical units",
+    "answers": [
+      {
+        "path": "scripts/check_tables.py",
+        "symbol": "matches",
+        "start": 19,
+        "end": 24
+      },
+      {
+        "path": "scripts/check_tables.py",
+        "symbol": "main",
+        "start": 27,
+        "end": 41
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_build_page",
+        "start": 171,
+        "end": 252
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_row_labels",
+        "start": 57,
+        "end": 89
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_headings",
+        "start": 92,
+        "end": 112
+      },
+      {
+        "path": "src/ingestion/text.py",
+        "symbol": "find_unit",
+        "start": 25,
+        "end": 29
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-2480cf1",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "00d37294965a3323be9cef38369f117afcb85607",
+    "query": "rank primary financial statements for figure questions; add held-back set",
+    "answers": [
+      {
+        "path": "scripts/eval_retrieval.py",
+        "symbol": "main",
+        "start": 42,
+        "end": 83
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index.add",
+        "start": 85,
+        "end": 110
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index.search",
+        "start": 144,
+        "end": 184
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-f416783",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "2480cf1fcf1295ee42c8769fc5e0185e4e19ddca",
+    "query": "treat named statement line items as figure questions; add second unseen set",
+    "answers": [
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index.add",
+        "start": 89,
+        "end": 114
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index._activate",
+        "start": 116,
+        "end": 125
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index.delete",
+        "start": 133,
+        "end": 137
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "Index.search",
+        "start": 148,
+        "end": 197
+      },
+      {
+        "path": "src/retriever/statements.py",
+        "symbol": "wanted_bases",
+        "start": 22,
+        "end": 31
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-3a2e673",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "a1bd5d11eed8ad8d3abc821754aacb8f581aad67",
+    "query": "table calculations, conflict flags and period checks for answers",
+    "answers": [
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.gather",
+        "start": 38,
+        "end": 44
+      },
+      {
+        "path": "src/agent/facts.py",
+        "symbol": "statement_facts",
+        "start": 63,
+        "end": 92
+      },
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "check_sentences",
+        "start": 89,
+        "end": 106
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_headings",
+        "start": 111,
+        "end": 137
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-150d3d1",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "dc867864d87e697dc9db7086064834d5b1ea7406",
+    "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+    "answers": [
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.gather",
+        "start": 40,
+        "end": 53
+      },
+      {
+        "path": "src/agent/facts.py",
+        "symbol": "_facts_for",
+        "start": 86,
+        "end": 113
+      },
+      {
+        "path": "src/agent/facts.py",
+        "symbol": "table_facts",
+        "start": 163,
+        "end": 190
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "_public",
+        "start": 58,
+        "end": 61
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.health",
+        "start": 197,
+        "end": 208
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.page_image",
+        "start": 246,
+        "end": 255
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.chat.stream",
+        "start": 264,
+        "end": 286
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-41802bc",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "f6bc7d5aac6b6219917da8fde1165bd923563d04",
+    "query": "logs with timings, backup and restore, start command, load test, offline running",
+    "answers": [
+      {
+        "path": "scripts/smoke_models.py",
+        "symbol": "check_retrieval_models",
+        "start": 49,
+        "end": 63
+      },
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.gather",
+        "start": 41,
+        "end": 59
+      },
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.answer",
+        "start": 65,
+        "end": 94
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.respond",
+        "start": 237,
+        "end": 243
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.chat",
+        "start": 402,
+        "end": 446
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.chat.stream",
+        "start": 409,
+        "end": 443
+      },
+      {
+        "path": "src/api/worker.py",
+        "symbol": "process_one",
+        "start": 18,
+        "end": 39
+      },
+      {
+        "path": "src/api/worker.py",
+        "symbol": "main",
+        "start": 42,
+        "end": 53
+      },
+      {
+        "path": "src/retriever/encoders.py",
+        "symbol": "LocalEncoder.__init__",
+        "start": 23,
+        "end": 29
+      },
+      {
+        "path": "src/retriever/index.py",
+        "symbol": "open_index",
+        "start": 266,
+        "end": 275
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-d2c3c56",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "11a21e4b250204ddce119acd1d519aebf340823f",
+    "query": "drop sentences that mix up standalone and consolidated figures",
+    "answers": [
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "check_sentences",
+        "start": 107,
+        "end": 134
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-7f28a7e",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "f3a272bbc27e0bcca533d85233164709d682fbb2",
+    "query": "drop sentences that give part of a change as the whole change",
+    "answers": [
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "_change_is_consistent",
+        "start": 74,
+        "end": 88
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-d2f4507",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "7f28a7ee25ea3917233d13624a690c660f1a5105",
+    "query": "drop sentences that give a share or level as a percentage change",
+    "answers": [
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "_change_is_consistent",
+        "start": 79,
+        "end": 97
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-1276e09",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "d2f4507c21ea4c1f17fef27dda3be21aefb3c5e3",
+    "query": "drop changes given to the wrong segment, country or year",
+    "answers": [
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "check_sentences",
+        "start": 194,
+        "end": 222
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-5aefb67",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "c814aada5ea32d2fa82b0b210d842d11a4561fec",
+    "query": "drop shares given as amounts or as shares of something else",
+    "answers": [
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_described",
+        "start": 171,
+        "end": 199
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_in_table",
+        "start": 218,
+        "end": 244
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "figures_in",
+        "start": 247,
+        "end": 280
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "belongs.fits",
+        "start": 343,
+        "end": 353
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-07601ef",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "5aefb6750b208ee1a5d41a8b63d0692bb94f4271",
+    "query": "drop one amount given as another, such as revenue as profit",
+    "answers": [
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_described",
+        "start": 221,
+        "end": 253
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_in_table",
+        "start": 272,
+        "end": 300
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "figures_in",
+        "start": 303,
+        "end": 338
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_measures_the_same",
+        "start": 367,
+        "end": 376
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-c8be01e",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "ff4eb5eaadcb90f28694a2e6410aedbee61b4875",
+    "query": "read PDFs with a backup reader when Windows blocks the usual one",
+    "answers": [
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_converter",
+        "start": 150,
+        "end": 158
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_process",
+        "start": 306,
+        "end": 320
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-91b3697",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "15a5af6e868c7f8c6f5a764cfc619391434dc531",
+    "query": "read table units, headings and notes more accurately",
+    "answers": [
+      {
+        "path": "scripts/check_tables.py",
+        "symbol": "main",
+        "start": 31,
+        "end": 46
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_grid",
+        "start": 211,
+        "end": 220
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_build_page",
+        "start": 231,
+        "end": 314
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_row_labels",
+        "start": 59,
+        "end": 91
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_headings",
+        "start": 111,
+        "end": 141
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "_unit",
+        "start": 163,
+        "end": 180
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "extract_cells",
+        "start": 183,
+        "end": 209
+      },
+      {
+        "path": "src/ingestion/tables.py",
+        "symbol": "table_chunks",
+        "start": 212,
+        "end": 244
+      },
+      {
+        "path": "src/ingestion/text.py",
+        "symbol": "find_unit",
+        "start": 40,
+        "end": 46
+      },
+      {
+        "path": "src/ingestion/text.py",
+        "symbol": "parse_number",
+        "start": 55,
+        "end": 64
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-e49d253",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "2da8a52f88bbee33d92c2bf9b8f4a2d705a23da5",
+    "query": "keep answering with a backup search model when Windows blocks PyTorch",
+    "answers": [
+      {
+        "path": "src/api/app.py",
+        "symbol": "_device",
+        "start": 132,
+        "end": 136
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "ingest",
+        "start": 422,
+        "end": 460
+      },
+      {
+        "path": "src/retriever/encoders.py",
+        "symbol": "LocalEncoder.__init__",
+        "start": 24,
+        "end": 31
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-be37935",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "e49d2532001804aa2e91ce877b88904475deb9c2",
+    "query": "keep correct sentences about the U.S. and drop ones left pointing at nothing",
+    "answers": [
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_described",
+        "start": 223,
+        "end": 255
+      },
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "figures_in",
+        "start": 306,
+        "end": 343
+      },
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "check_sentences",
+        "start": 196,
+        "end": 226
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-c4d33f0",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "be37935085532bd78425cb527a72b16bf5882168",
+    "query": "read new PDFs with a backup PyTorch while Windows blocks the usual one",
+    "answers": [
+      {
+        "path": "src/api/app.py",
+        "symbol": "_keep_worker_alive",
+        "start": 218,
+        "end": 225
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.lifespan",
+        "start": 315,
+        "end": 336
+      },
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "ingest",
+        "start": 423,
+        "end": 465
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-9c58465",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "c4d33f0aea12c80e2db7b5edd5d6742cd66edfe5",
+    "query": "start with Windows, if turned on",
+    "answers": [
+      {
+        "path": "scripts/start.py",
+        "symbol": "main",
+        "start": 91,
+        "end": 106
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-f0ce393",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "9c584659b44b8230670ad5d49c7e0ef3facc4229",
+    "query": "restart Ollama when it starts without the graphics card",
+    "answers": [
+      {
+        "path": "scripts/start.py",
+        "symbol": "start_ollama",
+        "start": 49,
+        "end": 62
+      },
+      {
+        "path": "scripts/start.py",
+        "symbol": "main",
+        "start": 93,
+        "end": 121
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-f26d444",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "f0ce3932e022dd2eff8051d36bb6cb4fc94e6f27",
+    "query": "give a sentence without figures the page it really came from",
+    "answers": [
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "check_sentences",
+        "start": 201,
+        "end": 236
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-0d3d09c",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "f26d44475aff207607f0660c9a99e6215eaa7336",
+    "query": "let the owner allow another account to add PDFs",
+    "answers": [
+      {
+        "path": "src/api/accounts.py",
+        "symbol": "Accounts.delete",
+        "start": 233,
+        "end": 236
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.may_add",
+        "start": 546,
+        "end": 548
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "verity-rag-282a078",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "0d3d09c9d4f1885fa27b45d94e9ae21aa980a92e",
+    "query": "keep words and numbers whole when the backup PDF reader is used",
+    "answers": [
+      {
+        "path": "src/ingestion/pipeline.py",
+        "symbol": "_process",
+        "start": 393,
+        "end": 414
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-088ca7e",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "282a0782196b24b030b74d1da3cf38fa7b4ac71c",
+    "query": "match figures to rows named by a letter, and ignore source names in answers",
+    "answers": [
+      {
+        "path": "src/agent/ownership.py",
+        "symbol": "_in_table",
+        "start": 277,
+        "end": 306
+      },
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "claimed_figures",
+        "start": 91,
+        "end": 93
+      },
+      {
+        "path": "src/agent/verify.py",
+        "symbol": "_checked",
+        "start": 246,
+        "end": 280
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-7739b79",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "088ca7e4b906b1a2b01cd094de8e26a4115f49d2",
+    "query": "run Verity without a window and start it again if it stops",
+    "answers": [
+      {
+        "path": "scripts/autostart.py",
+        "symbol": "turn_on",
+        "start": 29,
+        "end": 35
+      },
+      {
+        "path": "scripts/autostart.py",
+        "symbol": "turn_off",
+        "start": 38,
+        "end": 42
+      },
+      {
+        "path": "scripts/autostart.py",
+        "symbol": "main",
+        "start": 45,
+        "end": 54
+      },
+      {
+        "path": "scripts/start.py",
+        "symbol": "main",
+        "start": 146,
+        "end": 175
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-a58c3f3",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "7739b79e8b2adf59584c47d6acce3c7d0cacd073",
+    "query": "open the page while the search model is still loading",
+    "answers": [
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.lifespan",
+        "start": 317,
+        "end": 338
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.health",
+        "start": 580,
+        "end": 602
+      },
+      {
+        "path": "src/api/app.py",
+        "symbol": "create_app.chat.stream",
+        "start": 738,
+        "end": 781
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "verity-rag-4757feb",
+    "source": "commit",
+    "repo": "verity-rag",
+    "rev": "a58c3f32ee6cec85a3dfa193f4058eb13bf3bbdc",
+    "query": "Harden answer step against poisoned-PDF prompt injection",
+    "answers": [
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.gather",
+        "start": 42,
+        "end": 63
+      },
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.answer",
+        "start": 69,
+        "end": 100
+      },
+      {
+        "path": "src/agent/answer.py",
+        "symbol": "Answerer.answer.tag",
+        "start": 78,
+        "end": 80
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-251d0a4",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "f7f8f4259fce7d1aedfba0c4e01f22ea8c52d6db",
+    "query": "Fix seven defects found in the December audit",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 39,
+        "end": 108
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.validate_plan_node",
+        "start": 91,
+        "end": 116
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.specialist_node",
+        "start": 140,
+        "end": 215
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.synthesis_node",
+        "start": 309,
+        "end": 335
+      },
+      {
+        "path": "orchestration/state.py",
+        "symbol": "Subtask.include_assignment_reason",
+        "start": 42,
+        "end": 48
+      },
+      {
+        "path": "orchestration/task_decomposer.py",
+        "symbol": "TaskDecomposer._planning_messages",
+        "start": 60,
+        "end": 74
+      },
+      {
+        "path": "research/crossref.py",
+        "symbol": "CrossrefResearchProvider._record",
+        "start": 66,
+        "end": 109
+      },
+      {
+        "path": "tools/registry.py",
+        "symbol": "ToolRegistry.execute",
+        "start": 22,
+        "end": 28
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-740b7ea",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "251d0a4a4d92f705c25ac1a530f9d6ca99469def",
+    "query": "Rename AgentOS to AgentHelm",
+    "answers": [
+      {
+        "path": "examples/run_groq_demo.py",
+        "symbol": "main",
+        "start": 11,
+        "end": 33
+      },
+      {
+        "path": "research/crossref.py",
+        "symbol": "CrossrefResearchProvider.search",
+        "start": 26,
+        "end": 64
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-877535c",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "90b39e7ff8a7791cd2e5cb2a4dddc552a01334d6",
+    "query": "Wait for provider rate limits within a hard cap",
+    "answers": [
+      {
+        "path": "llm/providers/groq.py",
+        "symbol": "GroqProvider.from_settings",
+        "start": 10,
+        "end": 35
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.__init__",
+        "start": 71,
+        "end": 90
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.generate",
+        "start": 92,
+        "end": 156
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider._log_fields",
+        "start": 221,
+        "end": 238
+      },
+      {
+        "path": "llm/providers/openai.py",
+        "symbol": "OpenAIProvider.from_settings",
+        "start": 10,
+        "end": 36
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-34ece57",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "877535ce54fa64f613bd33fa4d1e3c9a3255bf83",
+    "query": "Use strict reply formats and planned search queries",
+    "answers": [
+      {
+        "path": "agents/base_agent.py",
+        "symbol": "BaseAgent.execute",
+        "start": 54,
+        "end": 86
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._execute",
+        "start": 29,
+        "end": 67
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "classify_provider_error",
+        "start": 23,
+        "end": 51
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "safe_error_details",
+        "start": 54,
+        "end": 66
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider._invoke",
+        "start": 216,
+        "end": 237
+      },
+      {
+        "path": "orchestration/task_decomposer.py",
+        "symbol": "TaskDecomposer._planning_messages",
+        "start": 60,
+        "end": 76
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-c97c228",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "34ece5708548e4941ca1772045cd1c608c16d8d7",
+    "query": "Let rejected research improve instead of repeating itself",
+    "answers": [
+      {
+        "path": "agents/prompting.py",
+        "symbol": "output_view",
+        "start": 40,
+        "end": 54
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._execute",
+        "start": 29,
+        "end": 68
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._finalize_output",
+        "start": 70,
+        "end": 103
+      },
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 40,
+        "end": 109
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.specialist_node",
+        "start": 148,
+        "end": 222
+      },
+      {
+        "path": "orchestration/task_decomposer.py",
+        "symbol": "TaskDecomposer._planning_messages",
+        "start": 60,
+        "end": 78
+      },
+      {
+        "path": "research/crossref.py",
+        "symbol": "CrossrefResearchProvider.search",
+        "start": 26,
+        "end": 67
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-aecf8bf",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "c97c2280bd8a5ccc9d05befbe797adbf7a7caf9e",
+    "query": "Show agents full paper details and keep searches focused",
+    "answers": [
+      {
+        "path": "agents/analysis_agent.py",
+        "symbol": "AnalysisAgent._execute",
+        "start": 38,
+        "end": 96
+      },
+      {
+        "path": "agents/base_agent.py",
+        "symbol": "BaseAgent._build_messages",
+        "start": 102,
+        "end": 118
+      },
+      {
+        "path": "agents/prompting.py",
+        "symbol": "clip",
+        "start": 15,
+        "end": 16
+      },
+      {
+        "path": "agents/prompting.py",
+        "symbol": "evidence_view",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._execute",
+        "start": 33,
+        "end": 65
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._gather_evidence",
+        "start": 67,
+        "end": 96
+      },
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 41,
+        "end": 113
+      },
+      {
+        "path": "orchestration/task_decomposer.py",
+        "symbol": "TaskDecomposer._planning_messages",
+        "start": 62,
+        "end": 84
+      },
+      {
+        "path": "research/crossref.py",
+        "symbol": "CrossrefResearchProvider.search",
+        "start": 37,
+        "end": 78
+      },
+      {
+        "path": "research/evidence.py",
+        "symbol": "abstracts_first",
+        "start": 31,
+        "end": 33
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-0e414ce",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "aecf8bf0ed21c978c04490a24a0538898634d690",
+    "query": "Pass on only approved papers and recover from cut-off replies",
+    "answers": [
+      {
+        "path": "agents/analysis_agent.py",
+        "symbol": "AnalysisAgent._execute",
+        "start": 38,
+        "end": 98
+      },
+      {
+        "path": "agents/prompting.py",
+        "symbol": "output_view",
+        "start": 57,
+        "end": 72
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._finalize_output",
+        "start": 98,
+        "end": 132
+      },
+      {
+        "path": "agents/research_agent.py",
+        "symbol": "ResearchAgent._build_messages",
+        "start": 140,
+        "end": 151
+      },
+      {
+        "path": "llm/providers/groq.py",
+        "symbol": "GroqProvider.from_settings",
+        "start": 10,
+        "end": 36
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "classify_provider_error",
+        "start": 23,
+        "end": 53
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.generate",
+        "start": 111,
+        "end": 209
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider._invoke",
+        "start": 220,
+        "end": 243
+      },
+      {
+        "path": "research/evidence.py",
+        "symbol": "_title_key",
+        "start": 11,
+        "end": 12
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-e5b805f",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "7acfe69548ac1857498cc2c211259e854596b81b",
+    "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 49,
+        "end": 132
+      },
+      {
+        "path": "agents/supervisor.py",
+        "symbol": "SupervisorAgent.synthesize_with_metadata",
+        "start": 73,
+        "end": 119
+      },
+      {
+        "path": "llm/providers/groq.py",
+        "symbol": "GroqProvider.from_settings",
+        "start": 10,
+        "end": 38
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.__init__",
+        "start": 96,
+        "end": 117
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.generate",
+        "start": 119,
+        "end": 238
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider._check_prompt_size",
+        "start": 240,
+        "end": 247
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider._invoke",
+        "start": 249,
+        "end": 272
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-5d96da7",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "e5b805fda5f9176900dbe74d7d05dcf33a5d6569",
+    "query": "Protect finished work, daily limits and numbers in answers",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 49,
+        "end": 134
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.generate",
+        "start": 126,
+        "end": 254
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.dispatch_node",
+        "start": 153,
+        "end": 173
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.synthesis_node",
+        "start": 362,
+        "end": 418
+      },
+      {
+        "path": "orchestration/grounding.py",
+        "symbol": "citation_problem",
+        "start": 37,
+        "end": 45
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-c0f6158",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "5d96da7767aac86274c9175f0f3e57d19de6523e",
+    "query": "Resume failed runs and harden planning and review",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 50,
+        "end": 138
+      },
+      {
+        "path": "api/routes/tasks.py",
+        "symbol": "create_task",
+        "start": 31,
+        "end": 65
+      },
+      {
+        "path": "api/routes/tasks.py",
+        "symbol": "get_task",
+        "start": 68,
+        "end": 97
+      },
+      {
+        "path": "examples/run_groq_demo.py",
+        "symbol": "main",
+        "start": 11,
+        "end": 33
+      },
+      {
+        "path": "llm/providers/langchain_compatible.py",
+        "symbol": "LangChainCompatibleProvider.generate",
+        "start": 130,
+        "end": 266
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime.run",
+        "start": 42,
+        "end": 48
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime.get_task",
+        "start": 50,
+        "end": 51
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.plan_node",
+        "start": 88,
+        "end": 118
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.validate_plan_node",
+        "start": 120,
+        "end": 151
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow.dispatch_node",
+        "start": 153,
+        "end": 180
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-71865de",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "c0f61581cbd4e59c973afb622462c1098bd817bf",
+    "query": "Check every change on Linux with GitHub Actions",
+    "answers": [
+      {
+        "path": "research/evidence.py",
+        "symbol": "merge_records",
+        "start": 27,
+        "end": 38
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-c8704a2",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "71865deaecabb42403bb4c1cf2ca9d37a6dba781",
+    "query": "Record live runs and replay them without a key or network",
+    "answers": [
+      {
+        "path": "agents/supervisor.py",
+        "symbol": "SupervisorAgent.__init__",
+        "start": 29,
+        "end": 42
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime.run",
+        "start": 56,
+        "end": 59
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime.resume",
+        "start": 61,
+        "end": 91
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime._execute",
+        "start": 103,
+        "end": 114
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "build_workflow",
+        "start": 142,
+        "end": 575
+      }
+    ],
+    "split": "reserved"
+  },
+  {
+    "id": "agenthelm-d99fa96",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "c8704a23e750b5651a27d2ea5cde461038fe67a1",
+    "query": "Add recheck and fork for recordings, and stop duplicate runs",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 71,
+        "end": 167
+      },
+      {
+        "path": "api/routes/tasks.py",
+        "symbol": "create_task",
+        "start": 32,
+        "end": 48
+      },
+      {
+        "path": "examples/replay_run.py",
+        "symbol": "main",
+        "start": 10,
+        "end": 31
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime.run",
+        "start": 58,
+        "end": 64
+      },
+      {
+        "path": "orchestration/grounding.py",
+        "symbol": "unsupported_dois",
+        "start": 30,
+        "end": 43
+      },
+      {
+        "path": "orchestration/replay.py",
+        "symbol": "_Player.__init__",
+        "start": 41,
+        "end": 43
+      },
+      {
+        "path": "orchestration/replay.py",
+        "symbol": "_Player.take",
+        "start": 49,
+        "end": 62
+      },
+      {
+        "path": "orchestration/replay.py",
+        "symbol": "replay_run",
+        "start": 129,
+        "end": 166
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-2e0b28a",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "83c2d06211c6959e8346a3cb50d84defa5c60431",
+    "query": "Check shares, small counts, reversals without numbers and hype",
+    "answers": [
+      {
+        "path": "orchestration/claims.py",
+        "symbol": "_with_digits",
+        "start": 108,
+        "end": 112
+      },
+      {
+        "path": "orchestration/claims.py",
+        "symbol": "unsupported_numbers",
+        "start": 161,
+        "end": 189
+      },
+      {
+        "path": "orchestration/claims.py",
+        "symbol": "reversed_findings",
+        "start": 239,
+        "end": 260
+      },
+      {
+        "path": "orchestration/claims.py",
+        "symbol": "wording_problem",
+        "start": 305,
+        "end": 318
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-b38aab3",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "6140cba82dc6467d7155168b4a61f3ceb5143631",
+    "query": "Add a Docker image and visitor limits for the public page",
+    "answers": [
+      {
+        "path": "api/routes/demo.py",
+        "symbol": "run",
+        "start": 32,
+        "end": 41
+      },
+      {
+        "path": "app/main.py",
+        "symbol": "lifespan",
+        "start": 22,
+        "end": 26
+      },
+      {
+        "path": "app/main.py",
+        "symbol": "health",
+        "start": 40,
+        "end": 42
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-7705332",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "0fc49ec71efe8ebe4987fe1cc2f4535e5a1c15ae",
+    "query": "Add the AgentHelm app with live runs and five more pages",
+    "answers": [
+      {
+        "path": "app/main.py",
+        "symbol": "create_app",
+        "start": 19,
+        "end": 49
+      },
+      {
+        "path": "orchestration/graph.py",
+        "symbol": "WorkflowRuntime._run_steps",
+        "start": 289,
+        "end": 325
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-77b49d5",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "d15ea0e7061359143f3897436e90708bf170d42f",
+    "query": "Rebuild the demo page in the app's design",
+    "answers": [
+      {
+        "path": "api/routes/demo.py",
+        "symbol": "examples",
+        "start": 27,
+        "end": 30
+      },
+      {
+        "path": "examples/check_page.py",
+        "symbol": "check",
+        "start": 24,
+        "end": 47
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-eea5853",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "ccd9049938309350687b00b694c5c20de3c14594",
+    "query": "Give visitors two free runs and make the server's user its owner",
+    "answers": [
+      {
+        "path": "api/routes/accounts.py",
+        "symbol": "_start_session",
+        "start": 63,
+        "end": 72
+      },
+      {
+        "path": "api/routes/workspace.py",
+        "symbol": "session",
+        "start": 64,
+        "end": 73
+      },
+      {
+        "path": "api/routes/workspace.py",
+        "symbol": "start_run",
+        "start": 89,
+        "end": 96
+      },
+      {
+        "path": "app/workspace.py",
+        "symbol": "RunDesk.start",
+        "start": 70,
+        "end": 97
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-5d463dc",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "3e7eb1308286fd7c179f225de77e018d0fdffc83",
+    "query": "Let the reviewer judge any analysis that cites papers",
+    "answers": [
+      {
+        "path": "agents/reviewer_agent.py",
+        "symbol": "ReviewerAgent.review",
+        "start": 72,
+        "end": 174
+      }
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "agenthelm-828f91a",
+    "source": "commit",
+    "repo": "agenthelm",
+    "rev": "4d95a204a2b089c4f09942cea92b22df476ad7f5",
+    "query": "Let people set a new password through an emailed link",
+    "answers": [
+      {
+        "path": "api/routes/accounts.py",
+        "symbol": "_slow_down",
+        "start": 49,
+        "end": 57
+      },
+      {
+        "path": "api/routes/accounts.py",
+        "symbol": "welcome",
+        "start": 148,
+        "end": 151
+      },
+      {
+        "path": "app/accounts.py",
+        "symbol": "Accounts.reset_password",
+        "start": 150,
+        "end": 160
+      },
+      {
+        "path": "app/accounts.py",
+        "symbol": "Accounts.delete",
+        "start": 173,
+        "end": 175
+      },
+      {
+        "path": "app/limits.py",
+        "symbol": "VisitorLimit.__init__",
+        "start": 21,
+        "end": 25
+      },
+      {
+        "path": "app/limits.py",
+        "symbol": "VisitorLimit.wait",
+        "start": 27,
+        "end": 41
+      },
+      {
+        "path": "app/main.py",
+        "symbol": "create_app",
+        "start": 25,
+        "end": 69
+      }
+    ],
+    "split": "dev"
+  }
+]
