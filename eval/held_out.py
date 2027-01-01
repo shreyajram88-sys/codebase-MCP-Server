@@ -14,9 +14,10 @@ import json
 import sys
 from collections.abc import Sequence
 
+from codebase_mcp.semantic import EMBEDDING_WEIGHT, MODEL
 from eval.benchmark import BUDGETS, table
 from eval.corpus import EVAL_DIR
-from eval.embeddings import EMBEDDING_WEIGHT, MODEL, Cache, Embedder, evaluate
+from eval.embeddings import Cache, Embedder, evaluate
 from eval.questions_io import QUESTIONS, load
 from eval.scoring import mean_with_interval
 

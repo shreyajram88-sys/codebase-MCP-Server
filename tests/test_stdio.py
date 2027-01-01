@@ -114,7 +114,9 @@ def session(tmp_path_factory):
     (repo / "hello.py").write_text("def greet():\n    return 1\n", encoding="utf-8")
     # An unrelated working directory: the repository is named explicitly.
     elsewhere = tmp_path_factory.mktemp("elsewhere")
-    return run_session(["-m", "codebase_mcp", "--repo", str(repo)], elsewhere, elsewhere)
+    return run_session(
+        ["-m", "codebase_mcp", "--no-embeddings", "--repo", str(repo)], elsewhere, elsewhere
+    )
 
 
 def test_every_stdout_line_is_json_rpc(session):
@@ -140,7 +142,7 @@ def test_any_client_can_choose_the_repository_by_working_directory(tmp_path):
     repo.mkdir()
     subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
     (repo / "hello.py").write_text("def greet():\n    return 1\n", encoding="utf-8")
-    lines, _, _ = run_session(["-m", "codebase_mcp"], repo, tmp_path)
+    lines, _, _ = run_session(["-m", "codebase_mcp", "--no-embeddings"], repo, tmp_path)
     assert any(b"hello.py:1-2 greet" in line for line in lines)
 
 

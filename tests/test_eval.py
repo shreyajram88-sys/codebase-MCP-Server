@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 
 from codebase_mcp.search import Hit
+from codebase_mcp.semantic import by_similarity, fuse
 from eval import mine, questions_io
 from eval.baselines import Range, grep, rank_bm25, split_windows, terms, windows
 from eval.corpus import functions, snapshot
-from eval.embeddings import by_similarity, fuse
 from eval.held_out import passes
 from eval.scoring import (
     file_reciprocal_rank,

@@ -4,6 +4,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from importlib.metadata import version
 from pathlib import Path
+from sqlite3 import Connection
 from typing import Annotated
 
 from mcp.server import MCPServer
@@ -13,17 +14,27 @@ from pydantic import Field
 
 from codebase_mcp import search
 from codebase_mcp.index import Index, IndexingError
+from codebase_mcp.semantic import Semantic, Unavailable, fuse, tests_last
 
 INSTRUCTIONS = """\
 Searches the Python code of one git repository. Results always match the files on disk.
 Use search_code to find code by behaviour, get_symbol when you know a name, and
-get_file_outline to see what a file defines. Use grep for exact strings or other languages."""
+get_file_outline to see what a file defines. Use grep for exact strings or other languages.
+If search_code ends with "lexical_only", it matched words but not meaning, so try synonyms."""
 
 Budget = Annotated[int, Field(ge=200, le=8000, description="Most tokens of code to return.")]
 READ_ONLY = ToolAnnotations(read_only_hint=True)
 
 
-def build_server(index: Index) -> MCPServer:
+def _combine(db: Connection, query: str, keyword: list, similar: list) -> list[search.Hit]:
+    demote = not search.asks_for_tests(query)
+    if demote:
+        similar = tests_last(similar)
+    return fuse(search.find_named(db, query), keyword, similar, demote_tests=demote)
+
+
+def build_server(index: Index, semantic: Semantic | None = None) -> MCPServer:
+    """Without `semantic`, search_code matches words only."""
     server = MCPServer("codebase-mcp", version=version("codebase-mcp"), instructions=INSTRUCTIONS)
 
     @contextmanager
@@ -47,9 +58,18 @@ def build_server(index: Index) -> MCPServer:
     def search_code(query: str, token_budget: Budget = 2000) -> str:
         """Find code by what it does, in plain words or by name. Returns the best-matching
         functions and classes with their code, most relevant first."""
+        asked = semantic.ask(query) if semantic else None
         with fresh() as db:
+            db.execute("BEGIN")  # one snapshot, even if another process updates the index
             hits = search.rank(db, query)
-            return search.render(db, hits, token_budget) or "No matches. Try other words."
+            note = ""
+            if semantic:
+                try:
+                    hits = _combine(db, query, hits, semantic.similar(db, asked))
+                except Unavailable as reason:
+                    note = f"\n\nlexical_only: {reason}."
+            room = token_budget - int(len(note.encode()) / search.BYTES_PER_TOKEN)
+            return (search.render(db, hits, room) or "No matches. Try other words.") + note
 
     @server.tool(annotations=READ_ONLY, structured_output=False)
     def get_symbol(name: str, path: str | None = None, token_budget: Budget = 2000) -> str:

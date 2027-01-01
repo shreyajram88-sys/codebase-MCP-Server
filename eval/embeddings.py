@@ -11,65 +11,49 @@ import http.client
 import json
 import sqlite3
 import sys
-from collections import defaultdict
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 
 import numpy as np
 
 from codebase_mcp import index, search
 from codebase_mcp.search import Hit
-from codebase_mcp.text import is_test
+from codebase_mcp.semantic import (
+    HOST,
+    MODEL,
+    PORT,
+    QUERY,
+    Vectors,
+    batches,
+    by_similarity,
+    chunk_texts,
+    embed,
+    fuse,
+    tests_last,
+)
 from eval.baselines import Files, Range
 from eval.benchmark import BUDGETS, METRICS, table
 from eval.corpus import EVAL_DIR
 from eval.questions_io import load, open_question
 from eval.scoring import file_reciprocal_rank, fill, is_found, recall
 
-MODEL = "qwen3-embedding:0.6b"
-# The model card's query format. Documents get no prefix.
-QUERY = "Instruct: Given a question about a codebase, retrieve the code that answers it\nQuery:"
-RRF_K = 60  # the constant from the original RRF paper, not tuned
-# Plain RRF (weight 1) favours chunks found by both searches, which buries the ones that share
-# no word with the question: the very ones embeddings are for.
-EMBEDDING_WEIGHT = 2
-BATCH = 32
-CONTEXT = 4096  # tokens; a chunk is at most about 1,000
 CACHE = EVAL_DIR / "embeddings.db"  # ignored by git, safe to delete
-
-Vectors = np.ndarray  # one float32 row per text, each of length 1
 
 
 class Embedder:
-    """Unit-length vectors from the local Ollama server."""
-
-    def __init__(self) -> None:
-        # Not "localhost", which can cost seconds on Windows while IPv6 is tried first.
-        self.connection = http.client.HTTPConnection("127.0.0.1", 11434, timeout=300)
+    """The server's own embedding call, plus what only the measurements need."""
 
     def embed(self, texts: Sequence[str]) -> Vectors:
-        body = {
-            "model": MODEL,
-            "input": list(texts),
-            "truncate": False,
-            "keep_alive": "10m",
-            "options": {"num_ctx": CONTEXT},
-        }
-        self.connection.request("POST", "/api/embed", json.dumps(body))
-        reply = json.loads(self.connection.getresponse().read())
-        if "embeddings" not in reply:
-            raise RuntimeError(f"Ollama: {reply.get('error', reply)}")
-        return np.array(reply["embeddings"], dtype=np.float32)
+        return embed(texts)
 
     def unload(self) -> None:
-        self.connection.request("POST", "/api/embed", json.dumps({"model": MODEL, "keep_alive": 0}))
-        self.connection.getresponse().read()
+        connection = http.client.HTTPConnection(HOST, PORT, timeout=60)
+        connection.request("POST", "/api/embed", json.dumps({"model": MODEL, "keep_alive": 0}))
+        connection.getresponse().read()
+        connection.close()
 
     def embed_all(self, texts: Sequence[str]) -> list[np.ndarray]:
-        """Batches of similar length, because a batch is as slow as its longest text."""
-        order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
         vectors: list = [None] * len(texts)
-        for start in range(0, len(order), BATCH):
-            batch = order[start : start + BATCH]
+        for batch in batches(texts):
             for i, vector in zip(batch, self.embed([texts[i] for i in batch]), strict=True):
                 vectors[i] = vector
         return vectors
@@ -99,39 +83,6 @@ class Cache:
         return np.stack([np.frombuffer(known[key], dtype=np.float32) for key in keys])
 
 
-def chunk_texts(db: sqlite3.Connection) -> tuple[list[Hit], list[str]]:
-    rows = db.execute(
-        "SELECT f.path, c.symbol, c.start_line, c.end_line, c.body FROM chunks c "
-        "JOIN files f ON f.id = c.file_id ORDER BY f.path, c.start_line"
-    ).fetchall()
-    return [Hit(*r[:4]) for r in rows], [f"{r[0]} {r[1]}\n{r[4]}" for r in rows]
-
-
-def by_similarity(query: np.ndarray, hits: Sequence[Hit], vectors: Vectors) -> list[Hit]:
-    return [hits[i] for i in np.argsort(-(vectors @ query), kind="stable")]
-
-
-def tests_last(hits: Iterable[Hit]) -> list[Hit]:
-    hits = list(hits)
-    tests = {path for path in {h.path for h in hits} if is_test(path)}
-    return [h for h in hits if h.path not in tests] + [h for h in hits if h.path in tests]
-
-
-def fuse(
-    named: Sequence[Hit],
-    keyword: Sequence[Hit],
-    similar: Sequence[Hit],
-    weight: float = EMBEDDING_WEIGHT,
-) -> list[Hit]:
-    """Weighted reciprocal rank fusion. Symbols the query names stay first, as in BM25."""
-    score: dict[Hit, float] = defaultdict(float)
-    for ranking, share in ((keyword, 1), (similar, weight)):
-        for position, hit in enumerate(ranking, 1):
-            score[hit] += share / (RRF_K + position)
-    ranked = sorted(score, key=lambda h: -score[h])
-    return tests_last(dict.fromkeys([*named, *ranked]))
-
-
 def rankings(files: Files, query: str, cache: Cache) -> dict[str, list[Hit]]:
     db = sqlite3.connect(":memory:")
     try:
@@ -140,7 +91,7 @@ def rankings(files: Files, query: str, cache: Cache) -> dict[str, list[Hit]]:
             index.add_file(db, path, "", "\n".join(files[path]).encode())
         hits, texts = chunk_texts(db)
         keyword = tests_last(search.rank(db, query, tests_last=False))
-        named = [h for name in search._names_in(query) for h in search.find_symbol(db, name)]
+        named = search.find_named(db, query)
     finally:
         db.close()
     similar = tests_last(by_similarity(cache.get([QUERY + query])[0], hits, cache.get(texts)))

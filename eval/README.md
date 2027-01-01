@@ -28,7 +28,7 @@ Does structured code search beat grep, given the same number of tokens? Question
 .\.venv\Scripts\python.exe -m eval.misses
 ```
 
-The embedding experiment needs Ollama running and `qwen3-embedding:0.6b` pulled. The server itself doesn't use embeddings. The hybrid counts the embedding ranking twice as much as the keyword ranking. That weight was chosen on the development questions from a short list of fusion rules, so its development scores are slightly optimistic.
+The embedding experiment needs Ollama running and `qwen3-embedding:0.6b` pulled. The benchmark imports the server's own ranking code. The hybrid counts the embedding ranking twice as much as the keyword ranking. That weight was chosen on the development questions from a short list of fusion rules, so its development scores are slightly optimistic.
 
 ```powershell
 .\.venv\Scripts\python.exe -m eval.embeddings

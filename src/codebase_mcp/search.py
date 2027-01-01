@@ -25,7 +25,7 @@ class Hit:
 
 def rank(db: sqlite3.Connection, query: str, *, tests_last: bool = True) -> list[Hit]:
     """Definitions of symbols the query names come first, then chunks by BM25."""
-    named = [hit for name in _names_in(query) for hit in find_symbol(db, name)]
+    named = find_named(db, query)
     chunks: list[Hit] = []
     if expression := match_expression(query):
         rows = db.execute(
@@ -35,10 +35,19 @@ def rank(db: sqlite3.Connection, query: str, *, tests_last: bool = True) -> list
             (expression,),
         )
         chunks = [Hit(*row) for row in rows]
-    if tests_last and not re.search(r"\btest", query, re.IGNORECASE):
+    if tests_last and not asks_for_tests(query):
         named.sort(key=lambda hit: is_test(hit.path))
         chunks.sort(key=lambda hit: is_test(hit.path))
     return list(dict.fromkeys([*named, *chunks]))
+
+
+def asks_for_tests(query: str) -> bool:
+    return bool(re.search(r"\btest", query, re.IGNORECASE))
+
+
+def find_named(db: sqlite3.Connection, query: str) -> list[Hit]:
+    """Definitions of the symbols a query names."""
+    return [hit for name in _names_in(query) for hit in find_symbol(db, name)]
 
 
 def _names_in(query: str) -> list[str]:
@@ -55,7 +64,7 @@ def find_symbol(db: sqlite3.Connection, name: str, path: str | None = None) -> l
     rows = db.execute(
         f"SELECT {SYMBOL_COLUMNS} FROM symbols s JOIN files f ON f.id = s.file_id "
         "WHERE s.name = ?1 OR s.qualified = ?1 OR substr(s.qualified, -length(?1) - 1) = '.' || ?1 "
-        "ORDER BY f.path, s.start_line",
+        "ORDER BY s.qualified != ?1, f.path, s.start_line",
         (name,),
     )
     return [hit for hit in (Hit(*row) for row in rows) if path is None or hit.path == path]

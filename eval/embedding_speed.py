@@ -15,8 +15,9 @@ from pathlib import Path
 import numpy as np
 
 from codebase_mcp import index, search
+from codebase_mcp.semantic import MODEL, QUERY, by_similarity, chunk_texts, fuse, tests_last
 from eval.corpus import EVAL_DIR, repo_path, snapshot
-from eval.embeddings import MODEL, QUERY, Embedder, by_similarity, chunk_texts, fuse, tests_last
+from eval.embeddings import Embedder
 from eval.index_speed import summary
 from eval.questions_io import load
 
