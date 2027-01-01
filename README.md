@@ -15,8 +15,7 @@ These are small tests on my own Python projects. [Intervals, limits and failures
 
 ## Demo Video
 
-<!-- Replace the next line with the link GitHub creates when you drag demo.mp4 into the editor. -->
-**Coming soon:** a 55-second video with voiceover. Until then, this recording shows the live edit:
+<!-- VIDEO: replace this line with the link GitHub creates when you drag demo.mp4 into the editor. -->
 
 ![A function is edited while the server runs, and the next search returns the new code](demo/live_edit.gif)
 

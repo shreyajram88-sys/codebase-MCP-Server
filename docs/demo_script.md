@@ -46,4 +46,4 @@ If a search takes longer than the script says, say the time on screen.
 
 ## Adding it to the README
 
-Edit `README.md` on GitHub, drag `demo.mp4` into the editor, and put the link it creates on its own line in place of the "Coming soon" line. GitHub then shows a player. Keep the file under 10 MB, which has been the limit for free accounts. If the editor won't take it, drop it into the comment box of a new issue, copy the link, and close the page without posting.
+Edit `README.md` on GitHub, drag `demo.mp4` into the editor, and put the link it creates on its own line in place of the hidden `<!-- VIDEO: ... -->` line under "Demo Video". GitHub then shows a player. Keep the file under 10 MB, which has been the limit for free accounts. If the editor won't take it, drop it into the comment box of a new issue, copy the link, and close the page without posting.
