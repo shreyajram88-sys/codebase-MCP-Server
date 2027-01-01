@@ -4,9 +4,11 @@ from itertools import pairwise
 
 import pytest
 
+from codebase_mcp.search import Hit
 from eval import mine, questions_io
 from eval.baselines import Range, grep, rank_bm25, split_windows, terms, windows
 from eval.corpus import functions, snapshot
+from eval.embeddings import by_similarity, fuse
 from eval.scoring import (
     file_reciprocal_rank,
     fill,
@@ -192,3 +194,14 @@ def test_locked_questions_cannot_be_redrawn_or_edited(question_folder):
     path.write_text(path.read_text(encoding="utf-8").replace('"q"', '"easier"'), encoding="utf-8")
     with pytest.raises(ValueError, match="changed after"):
         questions_io.load(folder=question_folder)
+
+
+def test_fusion_keeps_named_symbols_first_and_tests_last():
+    a, b, c, t = (Hit(path, "f", 1, 2) for path in ("a.py", "b.py", "c.py", "tests/t.py"))
+    assert fuse([], [a, b, t], [b, c, t]) == [b, a, c, t]
+    assert fuse([c], [a, b, t], [b, c, t]) == [c, b, a, t]
+
+
+def test_similarity_ranks_the_closest_vector_first():
+    a, b = Hit("a.py", "f", 1, 2), Hit("b.py", "f", 1, 2)
+    assert by_similarity([0.0, 1.0], [a, b], [[1.0, 0.0], [0.6, 0.8]]) == [b, a]

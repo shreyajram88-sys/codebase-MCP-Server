@@ -28,6 +28,16 @@ Does structured code search beat grep, given the same number of tokens? Question
 .\.venv\Scripts\python.exe -m eval.misses
 ```
 
+The embedding experiment needs Ollama running and `qwen3-embedding:0.6b` pulled. The server itself doesn't use embeddings.
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.embeddings
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.embedding_speed
+```
+
 `repos.json` maps repo names to local clones. The first run downloads the `cl100k_base` token table; everything else is offline.
 
 ## Questions from commits
