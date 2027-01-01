@@ -1,0 +1,29 @@
+{
+  "seed": 20270101,
+  "sha256": {
+    "commits.json": "d2261bc5ab3e289d6645d2f9f1da15418e9d74c3f263dda99b7aa2c134bd3680",
+    "handwritten.json": "e2cecc7cb3ee65f7f0d0c2a835555434093f5e9ba7449df46f109adbc84cf2cc"
+  },
+  "held_out": [
+    "agenthelm-0e414ce",
+    "agenthelm-740b7ea",
+    "agenthelm-c8704a2",
+    "agenthelm-c97c228",
+    "hw-04",
+    "hw-05",
+    "hw-06",
+    "hw-08",
+    "hw-15",
+    "hw-20",
+    "hw-25",
+    "verity-rag-0d3d09c",
+    "verity-rag-41802bc",
+    "verity-rag-4757feb",
+    "verity-rag-4eca461",
+    "verity-rag-5aefb67",
+    "verity-rag-7f28a7e",
+    "verity-rag-d2c3c56",
+    "verity-rag-e49d253",
+    "verity-rag-f26d444"
+  ]
+}

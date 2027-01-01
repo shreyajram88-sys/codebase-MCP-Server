@@ -6,38 +6,38 @@
   },
   "questions": [
     {
-      "id": "hw-01", "repo": "verity-rag", "kind": "bug",
-      "query": "A user mistyped their password a few times and is now locked out. Where are login attempts limited?",
+      "id": "hw-01", "repo": "verity-rag", "kind": "behaviour",
+      "query": "where do we lock someone out after too many wrong passwords?",
       "answers": ["src/api/accounts.py::Accounts._attempt"]
     },
     {
       "id": "hw-02", "repo": "verity-rag", "kind": "behaviour",
-      "query": "How are passwords hashed before they are stored?",
+      "query": "how do we store passwords?",
       "answers": ["src/api/accounts.py::_hash", "src/api/accounts.py::_scrypt"]
     },
     {
       "id": "hw-03", "repo": "verity-rag", "kind": "behaviour",
-      "query": "Where do we decide which uploaded PDFs a person is allowed to open?",
+      "query": "can one user open another user's PDFs?",
       "answers": ["src/api/app.py::create_app.known", "src/api/library.py::Library.names"]
     },
     {
       "id": "hw-04", "repo": "verity-rag", "kind": "behaviour",
-      "query": "What rejects a broken or password-protected upload straight away?",
+      "query": "what happens if someone uploads a broken or password-protected PDF?",
       "answers": ["src/api/app.py::_inspect"]
     },
     {
       "id": "hw-05", "repo": "verity-rag", "kind": "bug",
-      "query": "The worker crashed halfway through a document. What puts that job back in line?",
+      "query": "worker crashed halfway through a PDF, does it get retried?",
       "answers": ["src/api/jobs.py::JobStore.requeue_interrupted"]
     },
     {
-      "id": "hw-06", "repo": "verity-rag", "kind": "change",
-      "query": "I want to change how the hourly question limit is enforced",
+      "id": "hw-06", "repo": "verity-rag", "kind": "bug",
+      "query": "users say they get blocked after asking too much in an hour",
       "answers": ["src/api/app.py::create_app.take_turn"]
     },
     {
       "id": "hw-07", "repo": "verity-rag", "kind": "behaviour",
-      "query": "What gets erased when somebody closes their account?",
+      "query": "does closing an account wipe that person's files and chats?",
       "answers": [
         "src/api/accounts.py::Accounts.delete",
         "src/api/app.py::create_app.delete_account",
@@ -46,95 +46,95 @@
     },
     {
       "id": "hw-08", "repo": "verity-rag", "kind": "bug",
-      "query": "An answer quoted a number that isn't on the page it cites. Where should that have been caught?",
+      "query": "answer shows a number that isn't on the cited page, why wasn't it caught?",
       "answers": ["src/agent/verify.py::_checked", "src/agent/verify.py::_supported"]
     },
     {
-      "id": "hw-09", "repo": "verity-rag", "kind": "behaviour",
-      "query": "What stops one keyword-stuffed page from filling up all the search results?",
+      "id": "hw-09", "repo": "verity-rag", "kind": "bug",
+      "query": "one page stuffed with keywords is hogging the results, do we limit that?",
       "answers": ["src/agent/shield.py::_near_duplicate", "src/agent/shield.py::diversify"]
     },
     {
       "id": "hw-10", "repo": "verity-rag", "kind": "change",
-      "query": "I want to adjust how embedding results and BM25 results are merged",
+      "query": "change how vector and keyword results are combined",
       "answers": ["src/retriever/index.py::Index.search"]
     },
     {
       "id": "hw-11", "repo": "verity-rag", "kind": "bug",
-      "query": "Searching FY24 should match text that says fiscal 2024",
+      "query": "searching FY24 doesn't find fiscal 2024",
       "answers": ["src/retriever/encoders.py::normalise"]
     },
     {
       "id": "hw-12", "repo": "verity-rag", "kind": "bug",
-      "query": "Losses printed in brackets are being read as positive amounts",
+      "query": "losses in brackets show up as positive numbers",
       "answers": ["src/ingestion/text.py::parse_number"]
     },
     {
-      "id": "hw-13", "repo": "verity-rag", "kind": "behaviour",
-      "query": "How does the viewer pick which passage to highlight on a cited page?",
+      "id": "hw-13", "repo": "verity-rag", "kind": "bug",
+      "query": "wrong passage gets highlighted when I click a citation",
       "answers": ["src/api/highlight.py::find_evidence"]
     },
     {
       "id": "hw-14", "repo": "verity-rag", "kind": "bug",
-      "query": "Some chunks end in the middle of a sentence. Where are oversized paragraphs cut?",
+      "query": "why do some chunks stop mid-sentence?",
       "answers": ["src/ingestion/chunking.py::_split"]
     },
     {
       "id": "hw-15", "repo": "verity-rag", "kind": "behaviour",
-      "query": "How do we know a backup zip hasn't been tampered with before restoring it?",
+      "query": "do we check a backup isn't damaged before restoring it?",
       "answers": ["scripts/backup.py::_verified"]
     },
     {
       "id": "hw-16", "repo": "verity-rag", "kind": "behaviour",
-      "query": "What prevents someone pointing the app at a remote Ollama server?",
+      "query": "can someone point this at a remote Ollama server?",
       "answers": ["src/config.py::Settings.require_local_url"]
     },
     {
       "id": "hw-17", "repo": "verity-rag", "kind": "behaviour",
-      "query": "Are we protected against CSRF?",
+      "query": "are we protected against CSRF?",
       "answers": ["src/api/app.py::create_app.same_origin_only"]
     },
     {
       "id": "hw-18", "repo": "verity-rag", "kind": "bug",
-      "query": "Backup refuses to run because it thinks Verity is still open",
+      "query": "backup won't run, says the app is still open",
       "answers": ["scripts/backup.py::_check_closed"]
     },
     {
-      "id": "hw-19", "repo": "verity-rag", "kind": "symbol",
-      "query": "process_one",
+      "id": "hw-19", "repo": "verity-rag", "kind": "behaviour",
+      "query": "what happens when the worker picks up the next PDF?",
       "answers": ["src/api/worker.py::process_one"]
     },
     {
-      "id": "hw-20", "repo": "verity-rag", "kind": "symbol",
-      "query": "Where is drop_untrusted defined?",
+      "id": "hw-20", "repo": "verity-rag", "kind": "behaviour",
+      "query": "do we still show a claim if its only source looks like a planted instruction?",
       "answers": ["src/agent/shield.py::drop_untrusted"]
     },
     {
       "id": "hw-21", "repo": "optitrace", "kind": "behaviour",
-      "query": "Could a malicious value in an exported CSV run as a formula in Excel?",
+      "query": "could a value in the CSV export run as an Excel formula?",
       "answers": ["backend/src/optitrace/reporting/export.py::safe_cell"]
     },
     {
       "id": "hw-22", "repo": "optitrace", "kind": "bug",
-      "query": "An object wobbling on the counting line gets counted twice",
+      "query": "something hovering over the counting line gets counted twice",
       "answers": ["backend/src/optitrace/analytics/engine.py::AnalyticsEngine._check_line"]
     },
     {
       "id": "hw-23", "repo": "optitrace", "kind": "behaviour",
-      "query": "What happens to live frames when a browser can't keep up?",
+      "query": "what happens to the live video if someone's browser is slow?",
       "answers": ["backend/src/optitrace/sessions/hub.py::_put_latest"]
     },
     {
-      "id": "hw-24", "repo": "optitrace", "kind": "change",
-      "query": "Keep uploaded videos for longer before they are cleaned up",
+      "id": "hw-24", "repo": "optitrace", "kind": "behaviour",
+      "query": "when do old uploaded videos get deleted?",
       "answers": [
         "backend/src/optitrace/sessions/manager.py::SessionManager.sweep_uploads",
         "backend/src/optitrace/sessions/uploads.py::UploadStore.sweep"
       ]
     },
     {
-      "id": "hw-25", "repo": "optitrace", "kind": "symbol",
-      "query": "iou_matrix",
+      "id": "hw-25", "repo": "optitrace", "kind": "behaviour",
+      "query": "how do we work out how much two boxes overlap?",
       "answers": ["backend/src/optitrace/tracking/geometry.py::iou_matrix"]
     }
   ]

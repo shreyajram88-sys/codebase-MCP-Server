@@ -9,7 +9,7 @@ from collections import Counter
 
 from eval.corpus import EVAL_DIR, functions, repo_path, snapshot
 
-KINDS = {"behaviour", "bug", "change", "symbol"}
+KINDS = {"behaviour", "bug", "change"}
 
 
 def problems(draft: dict) -> list[str]:
@@ -33,7 +33,7 @@ def problems(draft: dict) -> list[str]:
 
 
 def main() -> int:
-    path = EVAL_DIR / "questions" / "handwritten.draft.json"
+    path = EVAL_DIR / "questions" / "handwritten.json"
     draft = json.loads(path.read_text(encoding="utf-8"))
     found = problems(draft)
     kinds = dict(Counter(q["kind"] for q in draft["questions"]))

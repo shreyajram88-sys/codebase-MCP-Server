@@ -7,28 +7,12 @@ import json
 import sys
 
 from eval.baselines import METHODS
-from eval.corpus import EVAL_DIR, functions, repo_path, snapshot
+from eval.corpus import EVAL_DIR
+from eval.questions_io import load, open_question
 from eval.scoring import file_reciprocal_rank, fill, mean_with_interval, perfect_search, recall
 
 BUDGETS = (1000, 2000, 4000)
 CEILING = "perfect search"
-
-
-def load_questions() -> list[dict]:
-    """Development questions only. Reserved ones stay unseen until the held-out set is locked."""
-    text = (EVAL_DIR / "questions" / "commits.json").read_text(encoding="utf-8")
-    return [q for q in json.loads(text) if q["split"] == "dev"]
-
-
-def resolve_answers(question: dict, files: dict[str, list[str]]) -> list:
-    answers = []
-    for wanted in question["answers"]:
-        key = (wanted["symbol"], wanted["start"], wanted["end"])
-        match = [f for f in functions(files[wanted["path"]]) if (f.name, f.start, f.end) == key]
-        if len(match) != 1:
-            raise ValueError(f"{question['id']}: {wanted['path']}:{wanted['symbol']} not found")
-        answers.append((wanted["path"], match[0]))
-    return answers
 
 
 def evaluate(questions: list[dict]) -> dict[str, dict[str, list[float]]]:
@@ -36,8 +20,7 @@ def evaluate(questions: list[dict]) -> dict[str, dict[str, list[float]]]:
     metrics = [f"recall@{b}" for b in BUDGETS] + ["file MRR"]
     scores = {method: {metric: [] for metric in metrics} for method in [*METHODS, CEILING]}
     for question in questions:
-        files = snapshot(repo_path(question["repo"]), question["rev"])
-        answers = resolve_answers(question, files)
+        files, answers = open_question(question)
         rankings = {m: search(files, question["query"]) for m, search in METHODS.items()}
         rankings[CEILING] = perfect_search(answers, files)
         for method, ranked in rankings.items():
@@ -70,18 +53,17 @@ def table(scores: dict[str, dict[str, list[float]]]) -> str:
 
 
 def main() -> None:
-    questions = load_questions()
+    questions = load()
     scores = evaluate(questions)
-    repos = sorted({q["repo"] for q in questions})
     report = [
         "# Baseline results",
         "",
-        "Provisional: development questions mined from commits only.",
+        "Development questions only. The 20 held-out questions have not been scored.",
         "Regenerate with `python -m eval.benchmark`.",
         "",
     ]
-    for label, wanted in [("All", repos), *((r, [r]) for r in repos)]:
-        keep = [i for i, q in enumerate(questions) if q["repo"] in wanted]
+    for label, source in [("All", ""), ("Commits", "commit"), ("Handwritten", "handwritten")]:
+        keep = [i for i, q in enumerate(questions) if source in ("", q["source"])]
         part = {
             m: {k: [v[i] for i in keep] for k, v in by_metric.items()}
             for m, by_metric in scores.items()

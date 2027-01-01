@@ -1,9 +1,10 @@
+import json
 import subprocess
 from itertools import pairwise
 
 import pytest
 
-from eval import mine
+from eval import mine, questions_io
 from eval.baselines import Range, grep, rank_bm25, split_windows, terms, windows
 from eval.corpus import functions, snapshot
 from eval.scoring import (
@@ -154,3 +155,40 @@ def test_file_rank_counts_each_file_once():
 def test_interval_contains_the_mean():
     mean, low, high = mean_with_interval([0, 1, 0, 1, 1, 0, 1, 1])
     assert low < mean < high
+
+
+@pytest.fixture
+def question_folder(tmp_path):
+    commits = [
+        {"id": f"c{i}", "source": "commit", "repo": "r", "rev": "1", "query": "q", "answers": []}
+        | {"split": "reserved" if i < 15 else "dev"}
+        for i in range(30)
+    ]
+    written = [
+        {"id": f"h{i}", "repo": "r", "query": "q", "answers": ["a.py::f"]} for i in range(10)
+    ]
+    (tmp_path / "commits.json").write_text(json.dumps(commits), encoding="utf-8")
+    (tmp_path / "handwritten.json").write_text(
+        json.dumps({"revisions": {"r": "2"}, "questions": written}), encoding="utf-8"
+    )
+    return tmp_path
+
+
+def test_lock_never_holds_out_a_question_already_benchmarked(question_folder):
+    questions_io.lock(question_folder)
+    held_out = {q["id"] for q in questions_io.load(held_out=True, folder=question_folder)}
+    dev = {q["id"] for q in questions_io.load(folder=question_folder)}
+    assert len(held_out) == 20
+    assert len(dev) == 20
+    assert not held_out & dev
+    assert not held_out & {f"c{i}" for i in range(15, 30)}
+
+
+def test_locked_questions_cannot_be_redrawn_or_edited(question_folder):
+    questions_io.lock(question_folder)
+    with pytest.raises(FileExistsError):
+        questions_io.lock(question_folder)
+    path = question_folder / "commits.json"
+    path.write_text(path.read_text(encoding="utf-8").replace('"q"', '"easier"'), encoding="utf-8")
+    with pytest.raises(ValueError, match="changed after"):
+        questions_io.load(folder=question_folder)

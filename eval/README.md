@@ -40,11 +40,13 @@ Known weaknesses:
 
 ## Handwritten questions
 
-`questions/handwritten.draft.json` holds 25 drafts awaiting the repo owner's review. They were drafted with the code open, so some may share wording with it. They have not been run through any search method.
+`questions/handwritten.json` holds 25 questions: 20 about Verity RAG and 5 about OptiTrace. They were drafted with the code open, reworded to sound like something a developer would type, and approved by the repo owner. None was run through a search method before approval.
 
 ## Held-out set
 
-A seeded random third of the commit questions (16) is marked `reserved`, and the benchmark skips it. The final 20 held-out questions will be drawn from these and the handwritten set once the drafts are approved. They are scored once, at the end.
+Before any baseline ran, a seeded random third of the commit questions (16) was marked `reserved` and skipped. `questions/lock.json` holds the final 20 held-out questions: 13 drawn from those 16 and 7 from the handwritten set. The other 52 are for development.
+
+The lock also stores a hash of both question files, and the benchmark refuses to run if either changes. The held-out questions are scored once, at the end.
 
 ## Scoring
 
