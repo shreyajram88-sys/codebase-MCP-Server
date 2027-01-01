@@ -33,12 +33,15 @@ def problems(draft: dict) -> list[str]:
 
 
 def main() -> int:
-    path = EVAL_DIR / "questions" / "handwritten.json"
-    draft = json.loads(path.read_text(encoding="utf-8"))
-    found = problems(draft)
-    kinds = dict(Counter(q["kind"] for q in draft["questions"]))
-    sys.stdout.write("\n".join([*found, f"{len(draft['questions'])} questions {kinds}"]) + "\n")
-    return 1 if found else 0
+    failed = False
+    for path in sorted((EVAL_DIR / "questions").glob("handwritten*.json")):
+        draft = json.loads(path.read_text(encoding="utf-8"))
+        found = problems(draft)
+        kinds = dict(Counter(q["kind"] for q in draft["questions"]))
+        summary = f"{path.name}: {len(draft['questions'])} questions {kinds}"
+        sys.stdout.write("\n".join([*found, summary]) + "\n")
+        failed = failed or bool(found)
+    return int(failed)
 
 
 if __name__ == "__main__":

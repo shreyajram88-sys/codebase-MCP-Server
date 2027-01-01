@@ -4,9 +4,15 @@ python -m eval.embedding_speed
 """
 
 import sqlite3
+import subprocess
 import sys
+import tempfile
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
 
 from codebase_mcp import index, search
 from eval.corpus import EVAL_DIR, repo_path, snapshot
@@ -16,12 +22,45 @@ from eval.questions_io import load
 
 INDEX_RUNS = 2
 LOAD_RUNS = 3
-QUERY_ROUNDS = 4
+QUERY_ROUNDS = 2
 FILE_RUNS = 10
 
 
 def milliseconds(started: float) -> float:
     return (time.perf_counter() - started) * 1000
+
+
+def whole_queries(embedder: Embedder, folder: Path) -> dict[str, list[float]]:
+    """Everything the server does for a query, in turn without and with embeddings.
+
+    The hybrid embeds the question while git checks the files, so the two waits overlap.
+    """
+    clone = folder / "optitrace"
+    command = ["git", "clone", "-q", "--no-hardlinks", str(repo_path("optitrace")), str(clone)]
+    subprocess.run(command, check=True)
+    repo = index.Index(clone, folder / "index.db")
+    repo.refresh()
+    with repo.connect() as db:
+        hits, texts = chunk_texts(db)
+    vectors = np.stack(embedder.embed_all(texts))
+    times = {"BM25": [], "hybrid": []}
+    worker = ThreadPoolExecutor(1)
+    for question in load() * QUERY_ROUNDS:
+        query = question["query"]
+        for name, taken in times.items():
+            started = time.perf_counter()
+            if name == "hybrid":
+                embedded = worker.submit(embedder.embed, [QUERY + query])
+            repo.refresh()
+            with repo.connect() as db:
+                ranked = search.rank(db, query)
+                if name == "hybrid":
+                    vector = embedded.result()[0]
+                    similar = tests_last(by_similarity(vector, hits, vectors))
+                    ranked = fuse([], ranked, similar)
+                search.render(db, ranked, 2000)
+            taken.append(milliseconds(started))
+    return times
 
 
 def main() -> None:
@@ -42,7 +81,7 @@ def main() -> None:
     full = []
     for _ in range(INDEX_RUNS):
         started = time.perf_counter()
-        vectors = embedder.embed_all(texts)
+        vectors = np.stack(embedder.embed_all(texts))
         full.append(milliseconds(started) / 1000)
 
     by_file = defaultdict(list)
@@ -69,6 +108,9 @@ def main() -> None:
         comparing.append(milliseconds(middle))
         added.append(milliseconds(started))
 
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        whole = whole_queries(embedder, Path(folder))
+
     text = "\n".join(
         [
             "# Embedding speed on OptiTrace",
@@ -86,6 +128,10 @@ def main() -> None:
             f"| Embed one query, median / p95 | {summary(embedding)} ms |",
             f"| Compare with every chunk and fuse, median / p95 | {summary(comparing)} ms |",
             f"| **Added to each warm query, median / p95** | **{summary(added)} ms** |",
+            "",
+            "| Whole query, including the freshness check | Median / p95 |",
+            "|---|---|",
+            *(f"| {name} | {summary(times)} ms |" for name, times in whole.items()),
             "",
             f"{len(added)} queries with the model loaded and the vectors in memory. Ollama unloads an",
             "idle model, so the first query after a break also pays the load time.",

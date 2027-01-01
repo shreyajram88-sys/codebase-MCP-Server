@@ -1,0 +1,288 @@
+{
+  "status": "draft",
+  "split": "held-out",
+  "revisions": {
+    "verity-rag": "4757feb45c0f83255361909d226bb8286cf0ee96",
+    "optitrace": "9827527d830de249bf493cf0f8437f965b6b4a99",
+    "agenthelm": "828f91a51a5dc4b276c77a43d8511bf054b3141f"
+  },
+  "questions": [
+    {
+      "id": "hw-26",
+      "repo": "verity-rag",
+      "kind": "behaviour",
+      "query": "old questions from before we had chats, where do they end up?",
+      "answers": [
+        "src/api/history.py::History._adopt_older_questions"
+      ]
+    },
+    {
+      "id": "hw-27",
+      "repo": "verity-rag",
+      "kind": "behaviour",
+      "query": "can two workers grab the same PDF?",
+      "answers": [
+        "src/api/jobs.py::JobStore._take"
+      ]
+    },
+    {
+      "id": "hw-28",
+      "repo": "verity-rag",
+      "kind": "change",
+      "query": "make the app launch by itself when Windows starts",
+      "answers": [
+        "scripts/autostart.py::turn_on"
+      ]
+    },
+    {
+      "id": "hw-29",
+      "repo": "verity-rag",
+      "kind": "behaviour",
+      "query": "how do we know a PDF is already indexed and skip it?",
+      "answers": [
+        "src/retriever/index.py::Index.add"
+      ]
+    },
+    {
+      "id": "hw-30",
+      "repo": "verity-rag",
+      "kind": "behaviour",
+      "query": "who can see PDFs that were added before logins existed?",
+      "answers": [
+        "src/api/library.py::Library.share_unowned"
+      ]
+    },
+    {
+      "id": "hw-31",
+      "repo": "verity-rag",
+      "kind": "bug",
+      "query": "table carries on to the next page and loses its currency",
+      "answers": [
+        "src/ingestion/pipeline.py::_page_unit",
+        "src/ingestion/pipeline.py::_run_on_unit"
+      ]
+    },
+    {
+      "id": "hw-32",
+      "repo": "verity-rag",
+      "kind": "bug",
+      "query": "answers are really slow, looks like Ollama is running on the CPU",
+      "answers": [
+        "scripts/start.py::use_graphics_card",
+        "scripts/start.py::graphics_memory"
+      ]
+    },
+    {
+      "id": "hw-33",
+      "repo": "verity-rag",
+      "kind": "change",
+      "query": "change how commas are placed in large rupee amounts",
+      "answers": [
+        "src/agent/facts.py::_group"
+      ]
+    },
+    {
+      "id": "hw-34",
+      "repo": "verity-rag",
+      "kind": "behaviour",
+      "query": "if the app keeps crashing, how long do we wait before restarting it?",
+      "answers": [
+        "scripts/background.py::keep_running"
+      ]
+    },
+    {
+      "id": "hw-35",
+      "repo": "verity-rag",
+      "kind": "bug",
+      "query": "two rows in a table have the same label and get mixed up",
+      "answers": [
+        "src/ingestion/tables.py::_tell_apart"
+      ]
+    },
+    {
+      "id": "hw-36",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "how do I match a failed request to its log line?",
+      "answers": [
+        "backend/src/optitrace/api/middleware.py::RequestContextMiddleware.__call__"
+      ]
+    },
+    {
+      "id": "hw-37",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "can someone draw a counting line that is too short?",
+      "answers": [
+        "backend/src/optitrace/analytics/config.py::LineConfig._check_length"
+      ]
+    },
+    {
+      "id": "hw-38",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "does the benchmark record how hot the GPU got?",
+      "answers": [
+        "backend/src/optitrace/evaluation/speed.py::gpu_state"
+      ]
+    },
+    {
+      "id": "hw-39",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "package is licensed as MIT or GPL, do we flag it?",
+      "answers": [
+        "scripts/licence_report.py::categorise"
+      ]
+    },
+    {
+      "id": "hw-40",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "where do we get the picture people draw lines on before starting a session?",
+      "answers": [
+        "backend/src/optitrace/api/routes/uploads.py::upload_frame"
+      ]
+    },
+    {
+      "id": "hw-41",
+      "repo": "optitrace",
+      "kind": "bug",
+      "query": "arrow on the counting line points the wrong way",
+      "answers": [
+        "backend/src/optitrace/analytics/render.py::draw_lines"
+      ]
+    },
+    {
+      "id": "hw-42",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "do we test that a fresh install gives a helpful error when no model is downloaded?",
+      "answers": [
+        "scripts/verify_clean_install.py::first_use"
+      ]
+    },
+    {
+      "id": "hw-43",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "disk fills up while recording, does the whole session die?",
+      "answers": [
+        "backend/src/optitrace/video/recording.py::VideoRecorder.write",
+        "backend/src/optitrace/video/recording.py::VideoRecorder._open",
+        "backend/src/optitrace/video/recording.py::VideoRecorder._fail"
+      ]
+    },
+    {
+      "id": "hw-44",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "could a small malicious video make the server run out of memory?",
+      "answers": [
+        "backend/src/optitrace/video/file_source.py::FileVideoSource._check_declared_size",
+        "backend/src/optitrace/video/file_source.py::FileVideoSource._pixel_limit"
+      ]
+    },
+    {
+      "id": "hw-45",
+      "repo": "optitrace",
+      "kind": "behaviour",
+      "query": "how do we make sure an export is not missing rows?",
+      "answers": [
+        "backend/src/optitrace/reporting/export.py::_read_all"
+      ]
+    },
+    {
+      "id": "hw-46",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "the model's reply got cut off, do we ask again?",
+      "answers": [
+        "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate"
+      ]
+    },
+    {
+      "id": "hw-47",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "what happens if someone submits a blank task?",
+      "answers": [
+        "orchestration/task_decomposer.py::TaskDecomposer.decompose_with_metadata"
+      ]
+    },
+    {
+      "id": "hw-48",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "reviewer answers in plain text instead of JSON, could that be taken as approval by mistake?",
+      "answers": [
+        "agents/reviewer_agent.py::ReviewDraft.from_plain_text"
+      ]
+    },
+    {
+      "id": "hw-49",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "two runs at the same time, can they see each other's tool calls?",
+      "answers": [
+        "tools/registry.py::ToolRegistry.capture",
+        "tools/registry.py::ToolRegistry.execute"
+      ]
+    },
+    {
+      "id": "hw-50",
+      "repo": "agenthelm",
+      "kind": "bug",
+      "query": "agent cites a paper it was never given",
+      "answers": [
+        "agents/base_agent.py::BaseAgent._finalize_output"
+      ]
+    },
+    {
+      "id": "hw-51",
+      "repo": "agenthelm",
+      "kind": "change",
+      "query": "hide the API docs on the public demo",
+      "answers": [
+        "app/main.py::create_app"
+      ]
+    },
+    {
+      "id": "hw-52",
+      "repo": "agenthelm",
+      "kind": "change",
+      "query": "let one person have more runs going at once",
+      "answers": [
+        "app/workspace.py::RunDesk._launch"
+      ]
+    },
+    {
+      "id": "hw-53",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "how do we slow down before hitting the tokens per minute limit?",
+      "answers": [
+        "llm/pacing.py::TokenBudget.wait_for",
+        "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._pace"
+      ]
+    },
+    {
+      "id": "hw-54",
+      "repo": "agenthelm",
+      "kind": "bug",
+      "query": "free Postgres goes to sleep and the first query fails",
+      "answers": [
+        "app/database.py::Postgres._connections"
+      ]
+    },
+    {
+      "id": "hw-55",
+      "repo": "agenthelm",
+      "kind": "behaviour",
+      "query": "work gets sent back, do we run the same paper search again?",
+      "answers": [
+        "agents/research_agent.py::ResearchAgent._gather_evidence"
+      ]
+    }
+  ]
+}

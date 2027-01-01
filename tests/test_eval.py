@@ -2,6 +2,7 @@ import json
 import subprocess
 from itertools import pairwise
 
+import numpy as np
 import pytest
 
 from codebase_mcp.search import Hit
@@ -198,10 +199,18 @@ def test_locked_questions_cannot_be_redrawn_or_edited(question_folder):
 
 def test_fusion_keeps_named_symbols_first_and_tests_last():
     a, b, c, t = (Hit(path, "f", 1, 2) for path in ("a.py", "b.py", "c.py", "tests/t.py"))
-    assert fuse([], [a, b, t], [b, c, t]) == [b, a, c, t]
-    assert fuse([c], [a, b, t], [b, c, t]) == [c, b, a, t]
+    assert fuse([], [a, b, t], [b, c, t]) == [b, c, a, t]
+    assert fuse([a], [a, b, t], [b, c, t]) == [a, b, c, t]
+
+
+def test_the_best_embedding_match_beats_weak_ones_found_by_both_searches():
+    best, *unrelated = (Hit(f"{n}.py", "f", 1, 2) for n in range(150))
+    both = [Hit(f"both{n}.py", "f", 1, 2) for n in range(10)]
+    similar = [best, *unrelated, *both]
+    assert fuse([], both, similar, weight=1).index(best) == 10  # buried by plain RRF
+    assert fuse([], both, similar)[0] == best
 
 
 def test_similarity_ranks_the_closest_vector_first():
     a, b = Hit("a.py", "f", 1, 2), Hit("b.py", "f", 1, 2)
-    assert by_similarity([0.0, 1.0], [a, b], [[1.0, 0.0], [0.6, 0.8]]) == [b, a]
+    assert by_similarity(np.array([0.0, 1.0]), [a, b], np.array([[1.0, 0.0], [0.6, 0.8]])) == [b, a]

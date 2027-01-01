@@ -490,7 +490,7 @@
     1.0
    ]
   },
-  "hybrid (RRF)": {
+  "hybrid": {
    "recall@1000": [
     0.16666666666666666,
     0.3333333333333333,
@@ -502,23 +502,23 @@
     0.0,
     0.0,
     0.1,
-    0.3333333333333333,
+    0.0,
     0.0,
     0.0,
     0.5,
     0.0,
     0.0,
     0.75,
-    0.0,
-    0.0,
-    0.0,
-    0.16666666666666666,
-    0.1,
-    0.14285714285714285,
-    0.2,
-    0.2,
     0.0,
     0.125,
+    0.2,
+    0.16666666666666666,
+    0.1,
+    0.0,
+    0.2,
+    0.2,
+    0.0,
+    0.25,
     0.75,
     0.3333333333333333,
     0.5,
@@ -533,11 +533,11 @@
     0.5,
     1.0,
     1.0,
-    0.0,
-    0.0,
+    1.0,
+    1.0,
     1.0,
     0.0,
-    0.0,
+    1.0,
     1.0,
     1.0,
     1.0,
@@ -546,7 +546,7 @@
     1.0
    ],
    "recall@2000": [
-    0.3333333333333333,
+    0.16666666666666666,
     0.3333333333333333,
     0.2,
     0.0,
@@ -554,11 +554,11 @@
     1.0,
     0.0,
     0.25,
+    0.5,
+    0.3,
+    0.3333333333333333,
+    0.3333333333333333,
     0.0,
-    0.2,
-    0.3333333333333333,
-    0.3333333333333333,
-    1.0,
     0.5,
     1.0,
     0.0,
@@ -578,12 +578,12 @@
     0.5,
     1.0,
     0.75,
-    1.0,
+    0.0,
     0.14285714285714285,
     1.0,
     0.0,
     1.0,
-    0.3333333333333333,
+    0.6666666666666666,
     0.5,
     1.0,
     1.0,
@@ -591,7 +591,7 @@
     1.0,
     1.0,
     1.0,
-    0.0,
+    1.0,
     1.0,
     1.0,
     1.0,
@@ -604,12 +604,12 @@
     0.3333333333333333,
     0.4,
     0.25,
-    0.2857142857142857,
+    0.42857142857142855,
     1.0,
     1.0,
     0.5,
     1.0,
-    0.6,
+    0.5,
     0.6666666666666666,
     0.3333333333333333,
     1.0,
@@ -635,9 +635,9 @@
     1.0,
     0.2857142857142857,
     1.0,
-    0.0,
+    0.5,
     1.0,
-    0.3333333333333333,
+    0.6666666666666666,
     0.5,
     1.0,
     1.0,
@@ -645,7 +645,7 @@
     1.0,
     1.0,
     1.0,
-    0.0,
+    1.0,
     1.0,
     1.0,
     1.0,
@@ -672,7 +672,7 @@
     1.0,
     1.0,
     0.3333333333333333,
-    0.3333333333333333,
+    1.0,
     1.0,
     0.3333333333333333,
     1.0,
@@ -686,25 +686,25 @@
     1.0,
     1.0,
     1.0,
-    0.14285714285714285,
-    1.0,
+    0.125,
     1.0,
     1.0,
     1.0,
     1.0,
     0.5,
+    0.5,
     1.0,
-    0.25,
     0.3333333333333333,
+    0.5,
     1.0,
     1.0,
     0.2,
-    0.14285714285714285,
+    0.5,
     1.0,
     1.0,
     1.0,
     0.5,
-    0.058823529411764705,
+    0.05555555555555555,
     1.0
    ]
   }
@@ -717,12 +717,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 15,
-    "hybrid (RRF)": 11
+    "hybrid": 12
    }
   },
   {
@@ -732,12 +732,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 13,
     "embeddings": 17,
-    "hybrid (RRF)": 14
+    "hybrid": 16
    }
   },
   {
@@ -747,12 +747,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 3,
     "embeddings": 30,
-    "hybrid (RRF)": 13
+    "hybrid": 21
    }
   },
   {
@@ -762,12 +762,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 22,
     "embeddings": 14,
-    "hybrid (RRF)": 20
+    "hybrid": 17
    }
   },
   {
@@ -777,12 +777,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 7,
     "embeddings": 3,
-    "hybrid (RRF)": 3
+    "hybrid": 3
    }
   },
   {
@@ -792,12 +792,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 15,
     "embeddings": 20,
-    "hybrid (RRF)": 19
+    "hybrid": 19
    }
   },
   {
@@ -807,12 +807,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 12,
-    "hybrid (RRF)": 3
+    "hybrid": 3
    }
   },
   {
@@ -822,12 +822,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 47,
     "embeddings": 60,
-    "hybrid (RRF)": 43
+    "hybrid": 43
    }
   },
   {
@@ -837,12 +837,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 44,
-    "hybrid (RRF)": 69
+    "hybrid": 69
    }
   },
   {
@@ -852,12 +852,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 8,
     "embeddings": 32,
-    "hybrid (RRF)": 12
+    "hybrid": 15
    }
   },
   {
@@ -867,12 +867,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 49,
     "embeddings": 46,
-    "hybrid (RRF)": 47
+    "hybrid": 41
    }
   },
   {
@@ -882,12 +882,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 108,
-    "hybrid (RRF)": 114
+    "hybrid": 114
    }
   },
   {
@@ -897,12 +897,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 23,
     "embeddings": 44,
-    "hybrid (RRF)": 27
+    "hybrid": 32
    }
   },
   {
@@ -912,12 +912,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 2,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -927,12 +927,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 49,
     "embeddings": 52,
-    "hybrid (RRF)": 48
+    "hybrid": 46
    }
   },
   {
@@ -942,12 +942,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 8,
-    "hybrid (RRF)": 64
+    "hybrid": 39
    }
   },
   {
@@ -957,12 +957,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 13,
     "embeddings": 30,
-    "hybrid (RRF)": 19
+    "hybrid": 19
    }
   },
   {
@@ -972,12 +972,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 61,
     "embeddings": 62,
-    "hybrid (RRF)": 60
+    "hybrid": 56
    }
   },
   {
@@ -987,12 +987,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 2,
     "embeddings": 5,
-    "hybrid (RRF)": 3
+    "hybrid": 3
    }
   },
   {
@@ -1002,12 +1002,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 74,
     "embeddings": 44,
-    "hybrid (RRF)": 53
+    "hybrid": 49
    }
   },
   {
@@ -1017,12 +1017,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 17,
     "embeddings": 3,
-    "hybrid (RRF)": 5
+    "hybrid": 4
    }
   },
   {
@@ -1032,12 +1032,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 50,
     "embeddings": 53,
-    "hybrid (RRF)": 48
+    "hybrid": 48
    }
   },
   {
@@ -1047,12 +1047,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 142,
-    "hybrid (RRF)": 146
+    "hybrid": 146
    }
   },
   {
@@ -1062,12 +1062,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": true
    },
    "rank": {
     "BM25": 57,
     "embeddings": 11,
-    "hybrid (RRF)": 25
+    "hybrid": 17
    }
   },
   {
@@ -1077,12 +1077,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 70,
     "embeddings": 127,
-    "hybrid (RRF)": 85
+    "hybrid": 88
    }
   },
   {
@@ -1092,12 +1092,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 4,
     "embeddings": 1,
-    "hybrid (RRF)": 2
+    "hybrid": 1
    }
   },
   {
@@ -1107,12 +1107,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 16,
     "embeddings": 26,
-    "hybrid (RRF)": 16
+    "hybrid": 14
    }
   },
   {
@@ -1122,12 +1122,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 94,
-    "hybrid (RRF)": 116
+    "hybrid": 116
    }
   },
   {
@@ -1137,12 +1137,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 46,
-    "hybrid (RRF)": 75
+    "hybrid": 67
    }
   },
   {
@@ -1152,12 +1152,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 11,
     "embeddings": 31,
-    "hybrid (RRF)": 9
+    "hybrid": 9
    }
   },
   {
@@ -1167,12 +1167,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 19,
     "embeddings": 11,
-    "hybrid (RRF)": 6
+    "hybrid": 5
    }
   },
   {
@@ -1182,12 +1182,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 47,
     "embeddings": 8,
-    "hybrid (RRF)": 12
+    "hybrid": 8
    }
   },
   {
@@ -1197,12 +1197,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 54,
     "embeddings": 14,
-    "hybrid (RRF)": 21
+    "hybrid": 18
    }
   },
   {
@@ -1212,12 +1212,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 12,
     "embeddings": 17,
-    "hybrid (RRF)": 13
+    "hybrid": 14
    }
   },
   {
@@ -1227,12 +1227,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 13,
-    "hybrid (RRF)": 11
+    "hybrid": 10
    }
   },
   {
@@ -1242,12 +1242,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 9,
     "embeddings": 74,
-    "hybrid (RRF)": 23
+    "hybrid": 37
    }
   },
   {
@@ -1257,12 +1257,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 99,
     "embeddings": 18,
-    "hybrid (RRF)": 35
+    "hybrid": 24
    }
   },
   {
@@ -1272,12 +1272,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 23,
     "embeddings": 14,
-    "hybrid (RRF)": 18
+    "hybrid": 16
    }
   },
   {
@@ -1287,12 +1287,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 16,
     "embeddings": 5,
-    "hybrid (RRF)": 7
+    "hybrid": 8
    }
   },
   {
@@ -1302,12 +1302,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -1317,12 +1317,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": false
    },
    "rank": {
     "BM25": 14,
     "embeddings": 19,
-    "hybrid (RRF)": 14
+    "hybrid": 18
    }
   },
   {
@@ -1332,12 +1332,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 33,
     "embeddings": 36,
-    "hybrid (RRF)": 26
+    "hybrid": 27
    }
   },
   {
@@ -1347,12 +1347,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 85,
     "embeddings": 42,
-    "hybrid (RRF)": 53
+    "hybrid": 44
    }
   },
   {
@@ -1362,12 +1362,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 2,
     "embeddings": 11,
-    "hybrid (RRF)": 2
+    "hybrid": 6
    }
   },
   {
@@ -1377,12 +1377,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 45,
     "embeddings": 111,
-    "hybrid (RRF)": 56
+    "hybrid": 64
    }
   },
   {
@@ -1392,12 +1392,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 19,
     "embeddings": 3,
-    "hybrid (RRF)": 6
+    "hybrid": 4
    }
   },
   {
@@ -1407,12 +1407,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 167,
-    "hybrid (RRF)": 210
+    "hybrid": 210
    }
   },
   {
@@ -1422,12 +1422,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 125,
     "embeddings": 84,
-    "hybrid (RRF)": 92
+    "hybrid": 87
    }
   },
   {
@@ -1437,12 +1437,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 5,
     "embeddings": 16,
-    "hybrid (RRF)": 8
+    "hybrid": 10
    }
   },
   {
@@ -1452,12 +1452,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 14,
     "embeddings": 34,
-    "hybrid (RRF)": 11
+    "hybrid": 13
    }
   },
   {
@@ -1467,12 +1467,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 3,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -1482,12 +1482,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 30,
     "embeddings": 27,
-    "hybrid (RRF)": 18
+    "hybrid": 18
    }
   },
   {
@@ -1497,12 +1497,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 10,
-    "hybrid (RRF)": 9
+    "hybrid": 8
    }
   },
   {
@@ -1512,12 +1512,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 22,
     "embeddings": 12,
-    "hybrid (RRF)": 10
+    "hybrid": 10
    }
   },
   {
@@ -1527,12 +1527,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 119,
     "embeddings": 41,
-    "hybrid (RRF)": 63
+    "hybrid": 55
    }
   },
   {
@@ -1542,12 +1542,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 21,
     "embeddings": 79,
-    "hybrid (RRF)": 33
+    "hybrid": 45
    }
   },
   {
@@ -1557,12 +1557,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 7,
-    "hybrid (RRF)": 6
+    "hybrid": 6
    }
   },
   {
@@ -1572,12 +1572,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 78,
-    "hybrid (RRF)": 179
+    "hybrid": 123
    }
   },
   {
@@ -1587,12 +1587,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 5,
     "embeddings": 4,
-    "hybrid (RRF)": 5
+    "hybrid": 4
    }
   },
   {
@@ -1602,12 +1602,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -1617,12 +1617,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 261,
-    "hybrid (RRF)": 327
+    "hybrid": 327
    }
   },
   {
@@ -1632,12 +1632,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 60,
     "embeddings": 205,
-    "hybrid (RRF)": 102
+    "hybrid": 125
    }
   },
   {
@@ -1647,12 +1647,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 99,
     "embeddings": 184,
-    "hybrid (RRF)": 132
+    "hybrid": 141
    }
   },
   {
@@ -1662,12 +1662,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 0,
     "embeddings": 5,
-    "hybrid (RRF)": 7
+    "hybrid": 6
    }
   },
   {
@@ -1677,12 +1677,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 85,
-    "hybrid (RRF)": 86
+    "hybrid": 86
    }
   },
   {
@@ -1692,12 +1692,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 58,
-    "hybrid (RRF)": 60
+    "hybrid": 60
    }
   },
   {
@@ -1707,12 +1707,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 129,
-    "hybrid (RRF)": 130
+    "hybrid": 130
    }
   },
   {
@@ -1722,12 +1722,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 45,
-    "hybrid (RRF)": 47
+    "hybrid": 47
    }
   },
   {
@@ -1737,12 +1737,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 57,
-    "hybrid (RRF)": 59
+    "hybrid": 59
    }
   },
   {
@@ -1752,12 +1752,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 153,
-    "hybrid (RRF)": 154
+    "hybrid": 154
    }
   },
   {
@@ -1767,12 +1767,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 194,
-    "hybrid (RRF)": 194
+    "hybrid": 194
    }
   },
   {
@@ -1782,12 +1782,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 61,
     "embeddings": 71,
-    "hybrid (RRF)": 62
+    "hybrid": 63
    }
   },
   {
@@ -1797,12 +1797,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 40,
     "embeddings": 3,
-    "hybrid (RRF)": 11
+    "hybrid": 6
    }
   },
   {
@@ -1812,12 +1812,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 46,
     "embeddings": 51,
-    "hybrid (RRF)": 44
+    "hybrid": 41
    }
   },
   {
@@ -1827,12 +1827,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 25,
     "embeddings": 87,
-    "hybrid (RRF)": 43
+    "hybrid": 51
    }
   },
   {
@@ -1842,12 +1842,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 62,
     "embeddings": 56,
-    "hybrid (RRF)": 55
+    "hybrid": 50
    }
   },
   {
@@ -1857,12 +1857,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 144,
-    "hybrid (RRF)": 154
+    "hybrid": 154
    }
   },
   {
@@ -1872,12 +1872,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 39,
     "embeddings": 26,
-    "hybrid (RRF)": 11
+    "hybrid": 9
    }
   },
   {
@@ -1887,12 +1887,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 63,
-    "hybrid (RRF)": 93
+    "hybrid": 93
    }
   },
   {
@@ -1902,12 +1902,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 39,
-    "hybrid (RRF)": 73
+    "hybrid": 68
    }
   },
   {
@@ -1917,12 +1917,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 129,
-    "hybrid (RRF)": 141
+    "hybrid": 141
    }
   },
   {
@@ -1932,12 +1932,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 4,
     "embeddings": 6,
-    "hybrid (RRF)": 4
+    "hybrid": 4
    }
   },
   {
@@ -1947,12 +1947,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": true
    },
    "rank": {
     "BM25": 89,
     "embeddings": 15,
-    "hybrid (RRF)": 36
+    "hybrid": 25
    }
   },
   {
@@ -1962,12 +1962,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 59,
     "embeddings": 42,
-    "hybrid (RRF)": 52
+    "hybrid": 47
    }
   },
   {
@@ -1977,12 +1977,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 85,
     "embeddings": 160,
-    "hybrid (RRF)": 99
+    "hybrid": 108
    }
   },
   {
@@ -1992,12 +1992,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 99,
     "embeddings": 28,
-    "hybrid (RRF)": 57
+    "hybrid": 44
    }
   },
   {
@@ -2007,12 +2007,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 18,
     "embeddings": 20,
-    "hybrid (RRF)": 12
+    "hybrid": 15
    }
   },
   {
@@ -2022,12 +2022,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2037,12 +2037,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 3,
     "embeddings": 56,
-    "hybrid (RRF)": 19
+    "hybrid": 34
    }
   },
   {
@@ -2052,12 +2052,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 29,
     "embeddings": 71,
-    "hybrid (RRF)": 50
+    "hybrid": 50
    }
   },
   {
@@ -2067,12 +2067,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 27,
     "embeddings": 29,
-    "hybrid (RRF)": 25
+    "hybrid": 24
    }
   },
   {
@@ -2082,12 +2082,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": false
    },
    "rank": {
     "BM25": 6,
     "embeddings": 67,
-    "hybrid (RRF)": 23
+    "hybrid": 35
    }
   },
   {
@@ -2097,12 +2097,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 6,
     "embeddings": 13,
-    "hybrid (RRF)": 23
+    "hybrid": 18
    }
   },
   {
@@ -2112,12 +2112,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 3,
     "embeddings": 26,
-    "hybrid (RRF)": 4
+    "hybrid": 9
    }
   },
   {
@@ -2127,12 +2127,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 227,
-    "hybrid (RRF)": 229
+    "hybrid": 229
    }
   },
   {
@@ -2142,12 +2142,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 88,
-    "hybrid (RRF)": 126
+    "hybrid": 126
    }
   },
   {
@@ -2157,12 +2157,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 43,
     "embeddings": 150,
-    "hybrid (RRF)": 64
+    "hybrid": 89
    }
   },
   {
@@ -2172,12 +2172,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 49,
     "embeddings": 85,
-    "hybrid (RRF)": 52
+    "hybrid": 62
    }
   },
   {
@@ -2187,12 +2187,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 149,
-    "hybrid (RRF)": 162
+    "hybrid": 162
    }
   },
   {
@@ -2202,12 +2202,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 51,
     "embeddings": 39,
-    "hybrid (RRF)": 60
+    "hybrid": 67
    }
   },
   {
@@ -2217,12 +2217,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 19,
     "embeddings": 129,
-    "hybrid (RRF)": 40
+    "hybrid": 58
    }
   },
   {
@@ -2232,12 +2232,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 173,
-    "hybrid (RRF)": 183
+    "hybrid": 183
    }
   },
   {
@@ -2247,12 +2247,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 22,
     "embeddings": 50,
-    "hybrid (RRF)": 18
+    "hybrid": 21
    }
   },
   {
@@ -2262,12 +2262,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 13,
     "embeddings": 6,
-    "hybrid (RRF)": 3
+    "hybrid": 2
    }
   },
   {
@@ -2277,12 +2277,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 17,
     "embeddings": 7,
-    "hybrid (RRF)": 8
+    "hybrid": 7
    }
   },
   {
@@ -2292,12 +2292,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 35,
     "embeddings": 158,
-    "hybrid (RRF)": 61
+    "hybrid": 73
    }
   },
   {
@@ -2307,12 +2307,12 @@
    "found": {
     "BM25": true,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 14,
     "embeddings": 118,
-    "hybrid (RRF)": 38
+    "hybrid": 47
    }
   },
   {
@@ -2322,12 +2322,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 38,
     "embeddings": 101,
-    "hybrid (RRF)": 53
+    "hybrid": 60
    }
   },
   {
@@ -2337,12 +2337,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 61,
     "embeddings": 104,
-    "hybrid (RRF)": 64
+    "hybrid": 70
    }
   },
   {
@@ -2352,12 +2352,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 72,
     "embeddings": 66,
-    "hybrid (RRF)": 60
+    "hybrid": 57
    }
   },
   {
@@ -2367,12 +2367,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 140,
-    "hybrid (RRF)": 155
+    "hybrid": 155
    }
   },
   {
@@ -2382,12 +2382,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 6,
     "embeddings": 9,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2397,12 +2397,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 5,
     "embeddings": 19,
-    "hybrid (RRF)": 4
+    "hybrid": 11
    }
   },
   {
@@ -2412,12 +2412,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 27,
     "embeddings": 16,
-    "hybrid (RRF)": 18
+    "hybrid": 17
    }
   },
   {
@@ -2427,12 +2427,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 111,
-    "hybrid (RRF)": 117
+    "hybrid": 117
    }
   },
   {
@@ -2442,12 +2442,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 92,
-    "hybrid (RRF)": 129
+    "hybrid": 125
    }
   },
   {
@@ -2457,12 +2457,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 97,
     "embeddings": 260,
-    "hybrid (RRF)": 105
+    "hybrid": 133
    }
   },
   {
@@ -2472,12 +2472,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 8,
     "embeddings": 11,
-    "hybrid (RRF)": 5
+    "hybrid": 6
    }
   },
   {
@@ -2487,12 +2487,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 30,
     "embeddings": 45,
-    "hybrid (RRF)": 29
+    "hybrid": 31
    }
   },
   {
@@ -2502,12 +2502,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 91,
     "embeddings": 79,
-    "hybrid (RRF)": 78
+    "hybrid": 69
    }
   },
   {
@@ -2517,12 +2517,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 27,
-    "hybrid (RRF)": 94
+    "hybrid": 60
    }
   },
   {
@@ -2532,12 +2532,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 42,
     "embeddings": 24,
-    "hybrid (RRF)": 24
+    "hybrid": 23
    }
   },
   {
@@ -2547,12 +2547,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 24,
     "embeddings": 6,
-    "hybrid (RRF)": 9
+    "hybrid": 8
    }
   },
   {
@@ -2562,12 +2562,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 82,
     "embeddings": 12,
-    "hybrid (RRF)": 25
+    "hybrid": 20
    }
   },
   {
@@ -2577,12 +2577,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 4,
     "embeddings": 1,
-    "hybrid (RRF)": 2
+    "hybrid": 2
    }
   },
   {
@@ -2592,12 +2592,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2607,12 +2607,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 3,
     "embeddings": 10,
-    "hybrid (RRF)": 4
+    "hybrid": 4
    }
   },
   {
@@ -2622,12 +2622,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 17,
     "embeddings": 12,
-    "hybrid (RRF)": 5
+    "hybrid": 5
    }
   },
   {
@@ -2637,12 +2637,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 97,
-    "hybrid (RRF)": 167
+    "hybrid": 152
    }
   },
   {
@@ -2652,12 +2652,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 77,
-    "hybrid (RRF)": 151
+    "hybrid": 121
    }
   },
   {
@@ -2667,12 +2667,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2682,12 +2682,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 90,
     "embeddings": 128,
-    "hybrid (RRF)": 104
+    "hybrid": 101
    }
   },
   {
@@ -2697,12 +2697,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 6,
     "embeddings": 4,
-    "hybrid (RRF)": 3
+    "hybrid": 3
    }
   },
   {
@@ -2712,12 +2712,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 9,
     "embeddings": 8,
-    "hybrid (RRF)": 5
+    "hybrid": 6
    }
   },
   {
@@ -2727,12 +2727,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 104,
-    "hybrid (RRF)": 255
+    "hybrid": 179
    }
   },
   {
@@ -2742,12 +2742,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 7,
     "embeddings": 24,
-    "hybrid (RRF)": 9
+    "hybrid": 10
    }
   },
   {
@@ -2757,12 +2757,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 21,
     "embeddings": 8,
-    "hybrid (RRF)": 8
+    "hybrid": 7
    }
   },
   {
@@ -2772,12 +2772,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 38,
     "embeddings": 4,
-    "hybrid (RRF)": 11
+    "hybrid": 8
    }
   },
   {
@@ -2787,12 +2787,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 18,
     "embeddings": 23,
-    "hybrid (RRF)": 8
+    "hybrid": 12
    }
   },
   {
@@ -2802,12 +2802,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 35,
-    "hybrid (RRF)": 83
+    "hybrid": 49
    }
   },
   {
@@ -2817,12 +2817,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 99,
     "embeddings": 20,
-    "hybrid (RRF)": 29
+    "hybrid": 25
    }
   },
   {
@@ -2832,12 +2832,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2847,12 +2847,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 72,
-    "hybrid (RRF)": 178
+    "hybrid": 104
    }
   },
   {
@@ -2862,12 +2862,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 160,
-    "hybrid (RRF)": 270
+    "hybrid": 255
    }
   },
   {
@@ -2877,12 +2877,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 104,
-    "hybrid (RRF)": 228
+    "hybrid": 153
    }
   },
   {
@@ -2892,12 +2892,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 38,
     "embeddings": 215,
-    "hybrid (RRF)": 48
+    "hybrid": 74
    }
   },
   {
@@ -2907,12 +2907,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2922,12 +2922,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": true
    },
    "rank": {
     "BM25": 0,
     "embeddings": 13,
-    "hybrid (RRF)": 44
+    "hybrid": 29
    }
   },
   {
@@ -2937,12 +2937,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 32,
-    "hybrid (RRF)": 62
+    "hybrid": 50
    }
   },
   {
@@ -2952,12 +2952,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 3,
-    "hybrid (RRF)": 3
+    "hybrid": 3
    }
   },
   {
@@ -2967,12 +2967,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 5,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -2982,12 +2982,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": true
    },
    "rank": {
     "BM25": 135,
     "embeddings": 10,
-    "hybrid (RRF)": 40
+    "hybrid": 22
    }
   },
   {
@@ -2997,12 +2997,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 32,
     "embeddings": 2,
-    "hybrid (RRF)": 8
+    "hybrid": 6
    }
   },
   {
@@ -3012,12 +3012,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 17,
-    "hybrid (RRF)": 89
+    "hybrid": 49
    }
   },
   {
@@ -3027,12 +3027,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 186,
-    "hybrid (RRF)": 214
+    "hybrid": 214
    }
   },
   {
@@ -3042,12 +3042,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 1,
-    "hybrid (RRF)": 2
+    "hybrid": 2
    }
   },
   {
@@ -3057,12 +3057,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 3,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -3072,12 +3072,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 9,
     "embeddings": 3,
-    "hybrid (RRF)": 4
+    "hybrid": 3
    }
   },
   {
@@ -3087,12 +3087,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 19,
     "embeddings": 4,
-    "hybrid (RRF)": 3
+    "hybrid": 2
    }
   },
   {
@@ -3102,12 +3102,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 9,
     "embeddings": 2,
-    "hybrid (RRF)": 6
+    "hybrid": 4
    }
   },
   {
@@ -3117,12 +3117,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 10,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -3132,12 +3132,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 22,
-    "hybrid (RRF)": 8
+    "hybrid": 13
    }
   },
   {
@@ -3147,12 +3147,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": false
+    "hybrid": true
    },
    "rank": {
     "BM25": 0,
     "embeddings": 1,
-    "hybrid (RRF)": 8
+    "hybrid": 2
    }
   },
   {
@@ -3162,12 +3162,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -3177,12 +3177,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 9,
     "embeddings": 2,
-    "hybrid (RRF)": 2
+    "hybrid": 2
    }
   },
   {
@@ -3192,12 +3192,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 1,
     "embeddings": 1,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -3207,12 +3207,12 @@
    "found": {
     "BM25": false,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 108,
     "embeddings": 10,
-    "hybrid (RRF)": 22
+    "hybrid": 16
    }
   },
   {
@@ -3222,12 +3222,12 @@
    "found": {
     "BM25": false,
     "embeddings": false,
-    "hybrid (RRF)": false
+    "hybrid": false
    },
    "rank": {
     "BM25": 0,
     "embeddings": 424,
-    "hybrid (RRF)": 435
+    "hybrid": 435
    }
   },
   {
@@ -3237,12 +3237,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 4,
     "embeddings": 2,
-    "hybrid (RRF)": 1
+    "hybrid": 1
    }
   },
   {
@@ -3252,12 +3252,12 @@
    "found": {
     "BM25": true,
     "embeddings": true,
-    "hybrid (RRF)": true
+    "hybrid": true
    },
    "rank": {
     "BM25": 11,
     "embeddings": 1,
-    "hybrid (RRF)": 5
+    "hybrid": 2
    }
   }
  ]

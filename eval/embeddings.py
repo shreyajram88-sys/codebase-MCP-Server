@@ -2,18 +2,19 @@
 
     python -m eval.embeddings
 
-Needs Ollama running with the model pulled. Settings were fixed before the first scored run.
+Needs Ollama running with the model pulled. EMBEDDING_WEIGHT was chosen on the development
+questions; everything else was fixed before the first scored run.
 """
 
-import array
 import hashlib
 import http.client
 import json
-import math
 import sqlite3
 import sys
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
+
+import numpy as np
 
 from codebase_mcp import index, search
 from codebase_mcp.search import Hit
@@ -28,11 +29,14 @@ MODEL = "qwen3-embedding:0.6b"
 # The model card's query format. Documents get no prefix.
 QUERY = "Instruct: Given a question about a codebase, retrieve the code that answers it\nQuery:"
 RRF_K = 60  # the constant from the original RRF paper, not tuned
+# Plain RRF (weight 1) favours chunks found by both searches, which buries the ones that share
+# no word with the question: the very ones embeddings are for.
+EMBEDDING_WEIGHT = 2
 BATCH = 32
 CONTEXT = 4096  # tokens; a chunk is at most about 1,000
 CACHE = EVAL_DIR / "embeddings.db"  # ignored by git, safe to delete
 
-Vector = list[float]
+Vectors = np.ndarray  # one float32 row per text, each of length 1
 
 
 class Embedder:
@@ -42,7 +46,7 @@ class Embedder:
         # Not "localhost", which can cost seconds on Windows while IPv6 is tried first.
         self.connection = http.client.HTTPConnection("127.0.0.1", 11434, timeout=300)
 
-    def embed(self, texts: Sequence[str]) -> list[Vector]:
+    def embed(self, texts: Sequence[str]) -> Vectors:
         body = {
             "model": MODEL,
             "input": list(texts),
@@ -54,16 +58,16 @@ class Embedder:
         reply = json.loads(self.connection.getresponse().read())
         if "embeddings" not in reply:
             raise RuntimeError(f"Ollama: {reply.get('error', reply)}")
-        return reply["embeddings"]
+        return np.array(reply["embeddings"], dtype=np.float32)
 
     def unload(self) -> None:
         self.connection.request("POST", "/api/embed", json.dumps({"model": MODEL, "keep_alive": 0}))
         self.connection.getresponse().read()
 
-    def embed_all(self, texts: Sequence[str]) -> list[Vector]:
+    def embed_all(self, texts: Sequence[str]) -> list[np.ndarray]:
         """Batches of similar length, because a batch is as slow as its longest text."""
         order = sorted(range(len(texts)), key=lambda i: len(texts[i]))
-        vectors: list[Vector] = [[] for _ in texts]
+        vectors: list = [None] * len(texts)
         for start in range(0, len(order), BATCH):
             batch = order[start : start + BATCH]
             for i, vector in zip(batch, self.embed([texts[i] for i in batch]), strict=True):
@@ -79,7 +83,7 @@ class Cache:
         self.db = sqlite3.connect(CACHE)
         self.db.execute("CREATE TABLE IF NOT EXISTS vectors (key TEXT PRIMARY KEY, vector BLOB)")
 
-    def get(self, texts: Sequence[str]) -> list[Vector]:
+    def get(self, texts: Sequence[str]) -> Vectors:
         keys = [hashlib.sha256(f"{MODEL}\0{t}".encode()).hexdigest() for t in texts]
         known = {
             key: row[0]
@@ -89,10 +93,10 @@ class Cache:
         missing = {k: t for k, t in zip(keys, texts, strict=True) if k not in known}
         made = self.embedder.embed_all(list(missing.values()))
         for key, vector in zip(missing, made, strict=True):
-            known[key] = array.array("f", vector).tobytes()
+            known[key] = vector.tobytes()
             self.db.execute("INSERT INTO vectors VALUES (?, ?)", (key, known[key]))
         self.db.commit()
-        return [array.array("f", known[key]).tolist() for key in keys]
+        return np.stack([np.frombuffer(known[key], dtype=np.float32) for key in keys])
 
 
 def chunk_texts(db: sqlite3.Connection) -> tuple[list[Hit], list[str]]:
@@ -103,21 +107,27 @@ def chunk_texts(db: sqlite3.Connection) -> tuple[list[Hit], list[str]]:
     return [Hit(*r[:4]) for r in rows], [f"{r[0]} {r[1]}\n{r[4]}" for r in rows]
 
 
-def by_similarity(query: Vector, hits: Sequence[Hit], vectors: Sequence[Vector]) -> list[Hit]:
-    scores = [math.sumprod(query, v) for v in vectors]
-    return [hits[i] for i in sorted(range(len(hits)), key=lambda i: -scores[i])]
+def by_similarity(query: np.ndarray, hits: Sequence[Hit], vectors: Vectors) -> list[Hit]:
+    return [hits[i] for i in np.argsort(-(vectors @ query), kind="stable")]
 
 
 def tests_last(hits: Iterable[Hit]) -> list[Hit]:
-    return sorted(hits, key=lambda h: is_test(h.path))
+    hits = list(hits)
+    tests = {path for path in {h.path for h in hits} if is_test(path)}
+    return [h for h in hits if h.path not in tests] + [h for h in hits if h.path in tests]
 
 
-def fuse(named: Sequence[Hit], keyword: Sequence[Hit], similar: Sequence[Hit]) -> list[Hit]:
-    """Reciprocal rank fusion of chunks. Symbols the query names stay first, as in BM25."""
+def fuse(
+    named: Sequence[Hit],
+    keyword: Sequence[Hit],
+    similar: Sequence[Hit],
+    weight: float = EMBEDDING_WEIGHT,
+) -> list[Hit]:
+    """Weighted reciprocal rank fusion. Symbols the query names stay first, as in BM25."""
     score: dict[Hit, float] = defaultdict(float)
-    for ranking in (keyword, similar):
+    for ranking, share in ((keyword, 1), (similar, weight)):
         for position, hit in enumerate(ranking, 1):
-            score[hit] += 1 / (RRF_K + position)
+            score[hit] += share / (RRF_K + position)
     ranked = sorted(score, key=lambda h: -score[h])
     return tests_last(dict.fromkeys([*named, *ranked]))
 
@@ -137,7 +147,7 @@ def rankings(files: Files, query: str, cache: Cache) -> dict[str, list[Hit]]:
     return {
         "BM25": keyword,
         "embeddings": similar,
-        "hybrid (RRF)": fuse(named, keyword, similar),
+        "hybrid": fuse(named, keyword, similar),
     }
 
 

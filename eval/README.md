@@ -28,7 +28,7 @@ Does structured code search beat grep, given the same number of tokens? Question
 .\.venv\Scripts\python.exe -m eval.misses
 ```
 
-The embedding experiment needs Ollama running and `qwen3-embedding:0.6b` pulled. The server itself doesn't use embeddings.
+The embedding experiment needs Ollama running and `qwen3-embedding:0.6b` pulled. The server itself doesn't use embeddings. The hybrid counts the embedding ranking twice as much as the keyword ranking. That weight was chosen on the development questions from a short list of fusion rules, so its development scores are slightly optimistic.
 
 ```powershell
 .\.venv\Scripts\python.exe -m eval.embeddings
@@ -63,6 +63,8 @@ Known weaknesses:
 ## Handwritten questions
 
 `questions/handwritten.json` holds 25 questions: 20 about Verity RAG and 5 about OptiTrace. They were drafted with the code open, reworded to sound like something a developer would type, and approved by the repo owner. None was run through a search method before approval.
+
+`questions/handwritten_2.json` is a draft of 30 more, 10 per repository, meant to join the held-out set. They come from 39 files drawn at random. They were written with the code open but without running a search, after the first embedding results were known. No command scores them yet.
 
 ## Held-out set
 

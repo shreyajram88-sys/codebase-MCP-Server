@@ -1,8 +1,8 @@
 # Codebase MCP
 
-A local code-search MCP server for Claude Code, with a benchmark showing when it beats grep and when it doesn't.
+A local code-search server for AI coding assistants, with a benchmark showing when it beats grep and when it doesn't. It speaks the Model Context Protocol (MCP), so it isn't tied to one model or vendor: use it with Gemini CLI, Claude Code, Cursor or any other client that can start a local MCP server.
 
-**Status:** Phase 3. Keyword search and three tools work with Claude Code. Embeddings, security testing and an agent comparison are still to come.
+**Status:** Phase 4. Keyword search and three tools work. Embeddings have been tested but aren't in the server yet. Security testing and an agent comparison are still to come.
 
 ## Results so far
 
@@ -20,6 +20,10 @@ Share of the correct functions found within a token budget, on 52 development qu
 
 All three rows rank test files last, which helps each of them, because test files never count as answers. Results without that, the intervals and the raw scores are in [eval/results](eval/results). [eval/README.md](eval/README.md) explains the method. Another 20 questions are held out and have not been scored.
 
+### Embeddings: promising, not in the server yet
+
+Combining keyword search with a local embedding model (`qwen3-embedding:0.6b` through Ollama) raised recall at 4,000 tokens from 47% to 66%. The weight that combines them was chosen on these same 52 questions, so expect a smaller gain on new ones. In a prototype with the model loaded, a whole query took 165 ms at p95, against 162 ms without embeddings. Details are in [embeddings.md](eval/results/embeddings.md) and [embedding_speed.md](eval/results/embedding_speed.md).
+
 ## Tools
 
 | Tool | What it returns |
@@ -32,7 +36,7 @@ The server reads one repository, chosen when it starts. Callers can't add anothe
 
 ## Setup (Windows PowerShell)
 
-Requires Python 3.13 and a clone at `C:\dev\codebase-mcp`. For any other location, change the path in `.mcp.json`.
+Requires Python 3.13 and a clone at `C:\dev\codebase-mcp`. For any other location, change the path in the config below.
 
 ```powershell
 python -m venv .venv
@@ -42,7 +46,29 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
 ```
 
-To use it on a project, copy `.mcp.json` into that project's root, open the project in VS Code and approve the `codebase-mcp` server when Claude Code asks. It serves whichever project is open. To choose another, add `"--repo", "C:\\path\\to\\repo"` to `args`.
+Then add the server to your client. `--repo` is the project to search.
+
+```json
+{
+  "mcpServers": {
+    "codebase-mcp": {
+      "command": "C:\\dev\\codebase-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "codebase_mcp", "--repo", "C:\\path\\to\\project"]
+    }
+  }
+}
+```
+
+| Client | Put it in | Tested? |
+|---|---|---|
+| Gemini CLI | `.gemini/settings.json` in the project, or `~/.gemini/settings.json` for every project | Not yet |
+| Claude Code | `.mcp.json` in the project | Yes |
+| Cursor | `.cursor/mcp.json` in the project | Not yet |
+| Any other MCP client | Its own config, with the same command and arguments | Protocol tests only |
+
+If the settings file already exists, add `codebase-mcp` to its `mcpServers` instead of replacing the file.
+
+Without `--repo`, the server uses the project Claude Code has open, or the folder it was started in. So with Claude Code you can copy this repository's [.mcp.json](.mcp.json) into any project unchanged.
 
 ## Indexing
 

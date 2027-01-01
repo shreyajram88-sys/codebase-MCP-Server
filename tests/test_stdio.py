@@ -134,6 +134,16 @@ def test_tools_are_listed_and_search_works(session):
     assert result["content"][0]["text"] == "hello.py:1-2 greet\ndef greet():\n    return 1"
 
 
+def test_any_client_can_choose_the_repository_by_working_directory(tmp_path):
+    """Without --repo or Claude Code's variable, the server uses the folder it starts in."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
+    (repo / "hello.py").write_text("def greet():\n    return 1\n", encoding="utf-8")
+    lines, _, _ = run_session(["-m", "codebase_mcp"], repo, tmp_path)
+    assert any(b"hello.py:1-2 greet" in line for line in lines)
+
+
 def test_server_exits_cleanly_when_stdin_closes(session):
     _, stderr, code = session
     assert code == 0, stderr
