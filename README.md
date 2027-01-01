@@ -94,10 +94,13 @@ The server speaks the Model Context Protocol (MCP), so it isn't tied to one mode
 }
 ```
 
+Cursor leaves a new project server off. Turn it on under **Customize > MCPs > codebase-mcp**.
+
 | Client | Tested? |
 |---|---|
 | Claude Code | Yes, with a real question |
-| Gemini CLI, Cursor | Not in the app. The config follows their documentation, and a test starts the server from it |
+| Cursor | Partly: Cursor 3.22.7 on Windows connects and lists all three tools. No question asked yet |
+| Gemini CLI | Not in the app. The config follows its documentation, and a test starts the server from it |
 | Any other MCP client | Use the same command and arguments |
 
 Without `--repo`, the server uses the project Claude Code has open, or the folder it was started in. To skip embeddings, add `"--no-embeddings"` to `args`.
