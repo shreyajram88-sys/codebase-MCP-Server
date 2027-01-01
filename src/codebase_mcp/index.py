@@ -87,7 +87,6 @@ class Index:
     def __init__(self, root: Path, database: Path | None = None) -> None:
         self.root = root.resolve()
         self.database = database or default_database(self.root)
-        self.database.parent.mkdir(parents=True, exist_ok=True)
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
@@ -120,8 +119,7 @@ class Index:
             return
         for table in _TABLES:
             db.execute(f"DROP TABLE IF EXISTS {table}")
-        for statement in _SCHEMA:
-            db.execute(statement)
+        create_tables(db)
         db.execute("INSERT INTO meta VALUES (?)", (_fingerprint(),))
 
     def _update(self, db: sqlite3.Connection) -> tuple[int, int, int, int, tuple[str, ...]]:
@@ -147,7 +145,7 @@ class Index:
                 changed += 1
             else:
                 added += 1
-            _insert(db, path, digest, source)
+            add_file(db, path, digest, source)
         gone = [file_id for path, (file_id, _) in known.items() if path not in seen]
         for file_id in gone:
             _delete(db, file_id)
@@ -183,6 +181,7 @@ def _open(database: Path) -> sqlite3.Connection:
     SQLITE_IOERR: on Windows a venv's python.exe is a launcher. Killing it leaves the real process
     alive for some milliseconds, and opening the database then fails with an I/O error.
     """
+    database.parent.mkdir(parents=True, exist_ok=True)
     deadline = time.monotonic() + OPEN_RETRY_SECONDS
     while True:
         db = sqlite3.connect(database, timeout=30, isolation_level=None)
@@ -198,6 +197,11 @@ def _open(database: Path) -> sqlite3.Connection:
             time.sleep(0.01)
 
 
+def create_tables(db: sqlite3.Connection) -> None:
+    for statement in _SCHEMA:
+        db.execute(statement)
+
+
 def _delete(db: sqlite3.Connection, file_id: int) -> None:
     db.execute(
         "DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE file_id = ?)",
@@ -206,7 +210,7 @@ def _delete(db: sqlite3.Connection, file_id: int) -> None:
     db.execute("DELETE FROM files WHERE id = ?", (file_id,))  # cascades to chunks and symbols
 
 
-def _insert(db: sqlite3.Connection, path: str, digest: str, source: bytes) -> None:
+def add_file(db: sqlite3.Connection, path: str, digest: str, source: bytes) -> None:
     parsed = chunker.parse(source)
     file_id = db.execute("INSERT INTO files (path, sha256) VALUES (?, ?)", (path, digest)).lastrowid
     for chunk in parsed.chunks:

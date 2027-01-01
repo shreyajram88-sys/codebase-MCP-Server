@@ -2,10 +2,9 @@
 
 import re
 import sqlite3
-from collections.abc import Callable
 from dataclasses import dataclass
 
-from codebase_mcp.text import split_identifiers
+from codebase_mcp.text import STOPWORDS, match_expression, split_identifiers
 from eval.tokens import count
 
 Files = dict[str, list[str]]
@@ -21,12 +20,6 @@ class Range:
 GREP_CONTEXT = 5
 WINDOW_TOKENS = 500
 WINDOW_OVERLAP = 100
-
-_COMMON = (
-    "a an and are as at be by do does for from has have how if in into is it its of on one "
-    "or so that the their them they this to was what when where which while who why with"
-)
-STOPWORDS = frozenset(_COMMON.split())
 
 
 def terms(query: str) -> list[str]:
@@ -85,10 +78,9 @@ def split_windows(path: str, lines: list[str]) -> list[Range]:
 
 
 def rank_bm25(chunks: list[Range], files: Files, query: str) -> list[Range]:
-    """Rank chunks with SQLite FTS5. Any chunker can be compared through this."""
-    words = re.findall(r"[a-z0-9]+", query.lower())
-    words = [w for w in dict.fromkeys(words) if w not in STOPWORDS and len(w) > 1]
-    if not words:
+    """Rank chunks with SQLite FTS5, prepared exactly as the real index does it."""
+    expression = match_expression(query)
+    if not expression:
         return []
     db = sqlite3.connect(":memory:")
     try:
@@ -100,9 +92,9 @@ def rank_bm25(chunks: list[Range], files: Files, query: str) -> list[Range]:
                 for i, c in enumerate(chunks)
             ),
         )
-        match = " OR ".join(f'"{w}"' for w in words)
         rows = db.execute(
-            "SELECT rowid FROM chunks WHERE chunks MATCH ? ORDER BY bm25(chunks), rowid", (match,)
+            "SELECT rowid FROM chunks WHERE chunks MATCH ? ORDER BY bm25(chunks), rowid",
+            (expression,),
         )
         return [chunks[rowid] for (rowid,) in rows]
     finally:
@@ -112,9 +104,3 @@ def rank_bm25(chunks: list[Range], files: Files, query: str) -> list[Range]:
 def windows(files: Files, query: str) -> list[Range]:
     chunks = [w for path in sorted(files) for w in split_windows(path, files[path])]
     return rank_bm25(chunks, files, query)
-
-
-METHODS: dict[str, Callable[[Files, str], list[Range]]] = {
-    "grep": grep,
-    "fixed windows": windows,
-}

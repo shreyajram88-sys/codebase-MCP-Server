@@ -1,10 +1,10 @@
 """Run the real server process and check that stdout carries only JSON-RPC."""
 
 import json
+import os
 import subprocess
 import sys
 import threading
-from importlib.metadata import version
 
 import pytest
 
@@ -25,7 +25,7 @@ REQUESTS = [
         "jsonrpc": "2.0",
         "id": 3,
         "method": "tools/call",
-        "params": {"name": "health", "arguments": {}},
+        "params": {"name": "search_code", "arguments": {"query": "greet"}},
     },
 ]
 
@@ -35,7 +35,7 @@ from mcp.server import MCPServer
 server = MCPServer("noisy")
 
 @server.tool()
-def health() -> str:
+def search_code(query: str) -> str:
     print("stray output")
     return "ok"
 
@@ -43,11 +43,13 @@ server.run()
 """
 
 
-def run_session(args, cwd):
+def run_session(args, cwd, home):
     """Send REQUESTS, then close stdin. Return (stdout lines, stderr, exit code)."""
     proc = subprocess.Popen(
         [sys.executable, *args],
         cwd=cwd,
+        # Keeps the test index out of the real home folder.
+        env={**os.environ, "USERPROFILE": str(home), "HOME": str(home), "CLAUDE_PROJECT_DIR": ""},
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -107,8 +109,12 @@ def non_protocol_lines(lines):
 
 @pytest.fixture(scope="module")
 def session(tmp_path_factory):
-    # An unrelated working directory, because Claude Code starts us from other repos.
-    return run_session(["-m", "codebase_mcp"], tmp_path_factory.mktemp("elsewhere"))
+    repo = tmp_path_factory.mktemp("repo")
+    subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
+    (repo / "hello.py").write_text("def greet():\n    return 1\n", encoding="utf-8")
+    # An unrelated working directory: the repository is named explicitly.
+    elsewhere = tmp_path_factory.mktemp("elsewhere")
+    return run_session(["-m", "codebase_mcp", "--repo", str(repo)], elsewhere, elsewhere)
 
 
 def test_every_stdout_line_is_json_rpc(session):
@@ -117,15 +123,15 @@ def test_every_stdout_line_is_json_rpc(session):
     assert non_protocol_lines(lines) == []
 
 
-def test_health_tool_is_listed_and_callable(session):
+def test_tools_are_listed_and_search_works(session):
     lines, stderr, _ = session
     replies = {m["id"]: m for m in map(json.loads, lines) if "id" in m}
     assert set(replies) == {1, 2, 3}, stderr
-    assert [tool["name"] for tool in replies[2]["result"]["tools"]] == ["health"]
+    names = {tool["name"] for tool in replies[2]["result"]["tools"]}
+    assert names == {"search_code", "get_symbol", "get_file_outline"}
     result = replies[3]["result"]
     assert not result.get("isError", False)
-    assert result["structuredContent"]["status"] == "ok"
-    assert result["structuredContent"]["version"] == version("codebase-mcp")
+    assert result["content"][0]["text"] == "hello.py:1-2 greet\ndef greet():\n    return 1"
 
 
 def test_server_exits_cleanly_when_stdin_closes(session):
@@ -137,5 +143,5 @@ def test_check_catches_a_buffered_print(tmp_path):
     """Guard the guard: a polluted server must be detected."""
     script = tmp_path / "noisy.py"
     script.write_text(NOISY_SERVER, encoding="utf-8")
-    lines, _, _ = run_session([str(script)], tmp_path)
+    lines, _, _ = run_session([str(script)], tmp_path, tmp_path)
     assert [line.strip() for line in non_protocol_lines(lines)] == [b"stray output"]

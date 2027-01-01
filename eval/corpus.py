@@ -8,7 +8,7 @@ import ast
 import json
 import subprocess
 from dataclasses import dataclass
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 EVAL_DIR = Path(__file__).parent
 
@@ -29,11 +29,6 @@ def git(repo: Path, *args: str, stdin: bytes = b"") -> bytes:
     return subprocess.run(
         ["git", "-C", str(repo), *args], input=stdin, capture_output=True, check=True
     ).stdout
-
-
-def is_test(path: str) -> bool:
-    p = PurePosixPath(path)
-    return "tests" in p.parts or p.name.startswith("test_") or p.name == "conftest.py"
 
 
 def snapshot(repo: Path, rev: str) -> dict[str, list[str]]:

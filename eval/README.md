@@ -16,6 +16,14 @@ Does structured code search beat grep, given the same number of tokens? Question
 .\.venv\Scripts\python.exe -m eval.check_handwritten
 ```
 
+```powershell
+.\.venv\Scripts\python.exe -m eval.index_speed
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m eval.search_speed
+```
+
 `repos.json` maps repo names to local clones. The first run downloads the `cl100k_base` token table; everything else is offline.
 
 ## Questions from commits
@@ -62,4 +70,6 @@ Functions are located with Python's `ast`, not the project's own tree-sitter chu
 
 - **grep:** case-insensitive substring search with 5 lines of context. Lines matching more query words come first, then rarer words. It is a single search, not an agent that searches repeatedly; the Phase 5 agent test covers that.
 - **fixed windows:** 500-token windows with 100 tokens of overlap, ranked by SQLite BM25 with stemming and split identifiers. Later methods share this ranking code, so a comparison isolates the chunking.
+- **structured search:** the real server's search. Chunks follow functions and classes, and definitions of symbols named in the query come first. The BM25 ranking is the same as for fixed windows.
+- **tests last:** each method again, with test files moved to the end. Test files never count as answers, so this helps every method partly by design. The server does it by default, unless the query mentions tests.
 - **perfect search:** returns exactly the right functions. It shows how much the budget alone limits recall.

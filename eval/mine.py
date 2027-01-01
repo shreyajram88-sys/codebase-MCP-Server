@@ -10,7 +10,8 @@ import re
 import sys
 from pathlib import Path
 
-from eval.corpus import EVAL_DIR, Function, functions, git, is_test, repo_path, snapshot
+from codebase_mcp.text import is_test
+from eval.corpus import EVAL_DIR, Function, functions, git, repo_path, snapshot
 
 SKIPPED_TYPES = {"docs", "test", "chore", "style", "ci", "build"}
 MIN_WORDS = 4
