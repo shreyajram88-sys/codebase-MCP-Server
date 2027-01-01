@@ -2,6 +2,9 @@
 
 refresh() hashes every file instead of trusting modification times. Scanning and
 writing happen under one write lock, so a slow refresh can't undo a newer one.
+
+Only files that really are inside the repository are read, and secrets are removed before
+anything is stored.
 """
 
 import hashlib
@@ -16,7 +19,7 @@ from functools import cache
 from importlib.metadata import version
 from pathlib import Path
 
-from codebase_mcp import chunker, text
+from codebase_mcp import chunker, redaction, text
 
 OPEN_RETRY_SECONDS = 2
 
@@ -62,6 +65,7 @@ class Report:
     changed: int
     removed: int
     unreadable: tuple[str, ...]  # locked or forbidden files, which are left out
+    blocked: tuple[str, ...]  # secret files, links that leave the repository, and binary files
     elapsed_ms: float
 
 
@@ -71,7 +75,7 @@ def _fingerprint() -> str:
     digest = hashlib.sha256(
         version("tree-sitter-python").encode() + version("tree-sitter").encode()
     )
-    for module in (chunker.__file__, text.__file__, __file__):
+    for module in (chunker.__file__, redaction.__file__, text.__file__, __file__):
         digest.update(Path(module).read_bytes())
     return digest.hexdigest()
 
@@ -117,23 +121,32 @@ class Index:
         current = [(_fingerprint(),)]
         if exists and db.execute("SELECT fingerprint FROM meta").fetchall() == current:
             return
+        db.execute("PRAGMA secure_delete = ON")  # an older version may have stored secrets
         for table in _TABLES:
             db.execute(f"DROP TABLE IF EXISTS {table}")
         create_tables(db)
         db.execute("INSERT INTO meta VALUES (?)", (_fingerprint(),))
 
-    def _update(self, db: sqlite3.Connection) -> tuple[int, int, int, int, tuple[str, ...]]:
+    def _update(self, db: sqlite3.Connection) -> tuple:
         known = {p: (i, h) for i, p, h in db.execute("SELECT id, path, sha256 FROM files")}
         seen: set[str] = set()
-        unreadable = []
+        unreadable, blocked = [], []
+        root = os.path.realpath(self.root)
         added = changed = 0
         for path in self._list_files():
             try:
-                source = (self.root / path).read_bytes()
+                real = os.path.realpath(self.root / path)  # where links and junctions lead
+                if not _allowed(root, path, real):
+                    blocked.append(path)
+                    continue
+                source = Path(real).read_bytes()
             except (FileNotFoundError, NotADirectoryError, IsADirectoryError):
                 continue
             except OSError:
                 unreadable.append(path)
+                continue
+            if b"\0" in source:  # not Python, and UTF-16 would hide secrets from redaction
+                blocked.append(path)
                 continue
             seen.add(path)
             digest = hashlib.sha256(source).hexdigest()
@@ -149,7 +162,7 @@ class Index:
         gone = [file_id for path, (file_id, _) in known.items() if path not in seen]
         for file_id in gone:
             _delete(db, file_id)
-        return len(seen), added, changed, len(gone), tuple(unreadable)
+        return len(seen), added, changed, len(gone), tuple(unreadable), tuple(blocked)
 
     def _list_files(self) -> list[str]:
         """Python files that are tracked, or untracked and not ignored."""
@@ -170,6 +183,19 @@ class Index:
             message = result.stderr.decode("utf-8", "replace").strip()
             raise IndexingError(f"git could not list files in {self.root}: {message}")
         return sorted(set(result.stdout.decode("utf-8", "replace").split("\0")) - {""})
+
+
+def _allowed(root: str, path: str, real: str) -> bool:
+    """Whether a listed file is inside the repository and isn't a secret file."""
+    try:
+        inside = os.path.relpath(real, root)
+    except ValueError:  # another drive
+        return False
+    return not (
+        inside.split(os.sep)[0] in ("..", ".git")
+        or redaction.is_secret_path(path)
+        or redaction.is_secret_path(inside)
+    )
 
 
 def _open(database: Path) -> sqlite3.Connection:
@@ -211,7 +237,7 @@ def _delete(db: sqlite3.Connection, file_id: int) -> None:
 
 
 def add_file(db: sqlite3.Connection, path: str, digest: str, source: bytes) -> None:
-    parsed = chunker.parse(source)
+    parsed = chunker.parse(redaction.redact(source))
     file_id = db.execute("INSERT INTO files (path, sha256) VALUES (?, ?)", (path, digest)).lastrowid
     for chunk in parsed.chunks:
         body = "\n".join(parsed.lines[chunk.start - 1 : chunk.end])

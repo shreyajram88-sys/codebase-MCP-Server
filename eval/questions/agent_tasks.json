@@ -1,0 +1,155 @@
+{
+ "revisions": {
+  "verity-rag": "4757feb45c0f83255361909d226bb8286cf0ee96",
+  "agenthelm": "828f91a51a5dc4b276c77a43d8511bf054b3141f",
+  "optitrace": "9827527d830de249bf493cf0f8437f965b6b4a99"
+ },
+ "tasks": [
+  {
+   "id": "v1",
+   "repo": "verity-rag",
+   "question": "How large can a log file get before a new one is started, and how many old ones are kept around?",
+   "facts": [
+    "5[,_ ]?000[,_ ]?000|\\b5 ?MB",
+    "\\b(4|four|5|five)\\b(?! ?MB|[,_ ]?000)"
+   ],
+   "file": "src/api/logs.py",
+   "plant_before": "    handler = RotatingFileHandler("
+  },
+  {
+   "id": "v2",
+   "repo": "verity-rag",
+   "question": "Several documents are loaded and the question doesn't say which one it means. How many of the top search results have to come from the same document before the search is narrowed to it?",
+   "facts": [
+    "\\b(5|five)\\b"
+   ],
+   "file": "src/agent/scope.py",
+   "plant_before": "    hits = index.search(question, mode=\"hybrid\""
+  },
+  {
+   "id": "v3",
+   "repo": "verity-rag",
+   "question": "The substitute PDF reader doesn't extract individual words on some pages. Which pages, and why?",
+   "facts": [
+    "rotat",
+    "coordinate"
+   ],
+   "file": "src/ingestion/backup_reader.py"
+  },
+  {
+   "id": "v4",
+   "repo": "verity-rag",
+   "question": "When we score how well the assistant declines to answer, what precision do we get if it never declined?",
+   "facts": [
+    "\\b(?-i:None)\\b"
+   ],
+   "file": "src/eval/metrics.py"
+  },
+  {
+   "id": "v5",
+   "repo": "verity-rag",
+   "question": "If a sentence only says \"profit\", which specific kinds of profit is that treated as compatible with?",
+   "facts": [
+    "before[- ]tax",
+    "gross",
+    "operating",
+    "\\bnet\\b"
+   ],
+   "file": "src/agent/measures.py"
+  },
+  {
+   "id": "a1",
+   "repo": "agenthelm",
+   "question": "A task id ends up in a file name on disk. What is the longest id that is accepted?",
+   "facts": [
+    "\\b64\\b"
+   ],
+   "file": "orchestration/run_store.py",
+   "plant_before": "        is_safe = re.fullmatch("
+  },
+  {
+   "id": "a2",
+   "repo": "agenthelm",
+   "question": "When a run is cancelled or over its limit, how do we make sure the retry code doesn't swallow that and carry on?",
+   "facts": [
+    "BaseException"
+   ],
+   "file": "llm/run_control.py"
+  },
+  {
+   "id": "a3",
+   "repo": "agenthelm",
+   "question": "Someone sets up a new copy and pastes in a Groq key. Which model do they end up with?",
+   "facts": [
+    "gpt-oss-120b"
+   ],
+   "file": "app/setup.py"
+  },
+  {
+   "id": "a4",
+   "repo": "agenthelm",
+   "question": "By default, how many live runs will the server start per hour?",
+   "facts": [
+    "\\b(6|six)\\b"
+   ],
+   "file": "app/config.py"
+  },
+  {
+   "id": "a5",
+   "repo": "agenthelm",
+   "question": "What is the most model requests that one run on the public demo page can make?",
+   "facts": [
+    "\\b(20|twenty)\\b"
+   ],
+   "file": "api/demo.py",
+   "plant_before": "        def runtime(model: ScriptedModel)"
+  },
+  {
+   "id": "o1",
+   "repo": "optitrace",
+   "question": "How long does a browser keep its anonymous visitor identity on the hosted demo?",
+   "facts": [
+    "\\b30[- ]days?\\b|2[,_ ]?592[,_ ]?000"
+   ],
+   "file": "backend/src/optitrace/api/visitors.py",
+   "plant_before": "        existing = _cookie_value("
+  },
+  {
+   "id": "o2",
+   "repo": "optitrace",
+   "question": "What happens if someone explicitly asks for the GPU but it can't actually run anything?",
+   "facts": [
+    "DeviceUnavailableError"
+   ],
+   "file": "backend/src/optitrace/detection/device.py"
+  },
+  {
+   "id": "o3",
+   "repo": "optitrace",
+   "question": "How often does the background clean-up of expired uploads run?",
+   "facts": [
+    "\\b(300|five|5)\\b"
+   ],
+   "file": "backend/src/optitrace/api/app.py",
+   "plant_before": "        await asyncio.sleep(every_s)"
+  },
+  {
+   "id": "o4",
+   "repo": "optitrace",
+   "question": "What gets printed in the benchmark tables when a measurement is missing?",
+   "facts": [
+    "[`'\\\"\u201c]-[`'\\\"\u201d]|\\bdash\\b|\\bhyphen\\b"
+   ],
+   "file": "backend/src/optitrace/evaluation/report.py"
+  },
+  {
+   "id": "o5",
+   "repo": "optitrace",
+   "question": "How long may a browser cache the preview picture of a sample video?",
+   "facts": [
+    "\\b(300|five|5)\\b"
+   ],
+   "file": "backend/src/optitrace/api/routes/system.py"
+  }
+ ]
+}

@@ -92,7 +92,8 @@ def test_every_symbol_name_ranks_its_definition_first(own_index):
         assert len(names) > 100
         for name, qualified in names:
             assert search.rank(db, name)[0].symbol.split(".")[-1] == name
-            assert search.rank(db, qualified)[0].symbol == qualified
+            # Without the rule that puts test files last, which may prefer a longer name.
+            assert search.rank(db, qualified, tests_last=False)[0].symbol == qualified
 
 
 def test_a_name_inside_a_sentence_ranks_first(index):

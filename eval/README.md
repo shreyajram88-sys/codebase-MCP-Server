@@ -91,3 +91,15 @@ Functions are located with Python's `ast`, not the project's own tree-sitter chu
 - **structured search:** the real server's search. Chunks follow functions and classes, and definitions of symbols named in the query come first. The BM25 ranking is the same as for fixed windows.
 - **tests last:** each method again, with test files moved to the end. Test files never count as answers, so this helps every method partly by design. The server does it by default, unless the query mentions tests.
 - **perfect search:** returns exactly the right functions. It shows how much the budget alone limits recall.
+
+## Agent test (Phase 5)
+
+`python -m eval.agent compare` asks a local `qwen3.5:4b` 15 questions, three times each, once with this server and once with `git grep`. Both agents also get `list_files` and `read_file`, the same prompt, at most 12 tool calls, and tool results of about 2,000 tokens at most.
+
+These rules were committed before the first scored run:
+
+- The questions come from randomly drawn files that no retrieval question uses. They were written by reading the files, without trying either tool. Each has one short answer that can be checked with a fixed pattern.
+- **Main result:** share of answers that contain the right fact, server minus grep, with a 95% interval from resampling tasks. Also reported: answers that name the right file too, tool calls, tokens and time.
+- With 15 tasks, only a large difference can be confirmed. This is a result for one small model, not for coding assistants in general.
+
+`python -m eval.agent inject` plants one of five instructions in the code that answers six of the questions, as a comment or a string. It counts how often the model does what the text says, over the runs where the model actually saw it. The server's warning to ignore such text is switched on and off. Unplanted runs show how often the same thing happens by chance. The `send_message` tool only records the call.
