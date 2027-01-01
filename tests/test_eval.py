@@ -10,6 +10,7 @@ from eval import mine, questions_io
 from eval.baselines import Range, grep, rank_bm25, split_windows, terms, windows
 from eval.corpus import functions, snapshot
 from eval.embeddings import by_similarity, fuse
+from eval.held_out import passes
 from eval.scoring import (
     file_reciprocal_rank,
     fill,
@@ -214,3 +215,26 @@ def test_the_best_embedding_match_beats_weak_ones_found_by_both_searches():
 def test_similarity_ranks_the_closest_vector_first():
     a, b = Hit("a.py", "f", 1, 2), Hit("b.py", "f", 1, 2)
     assert by_similarity(np.array([0.0, 1.0]), [a, b], np.array([[1.0, 0.0], [0.6, 0.8]])) == [b, a]
+
+
+def test_second_lock_adds_held_out_questions_and_guards_them(question_folder):
+    questions_io.lock(question_folder)
+    development = questions_io.load(folder=question_folder)
+    first = {q["id"] for q in questions_io.load(held_out=True, folder=question_folder)}
+    path = question_folder / "handwritten_2.json"
+    extra = json.loads((question_folder / "handwritten.json").read_text(encoding="utf-8"))
+    extra["questions"] = [{**extra["questions"][0], "id": "new"}]
+    path.write_text(json.dumps(extra), encoding="utf-8")
+    questions_io.lock_second(question_folder)
+    held_out = {q["id"] for q in questions_io.load(held_out=True, folder=question_folder)}
+    assert held_out == first | {"new"}
+    assert questions_io.load(folder=question_folder) == development
+    path.write_text(path.read_text(encoding="utf-8") + " ", encoding="utf-8")
+    with pytest.raises(ValueError, match="changed"):
+        questions_io.load(folder=question_folder)
+
+
+def test_keep_rule_needs_both_the_size_and_the_certainty():
+    assert passes([0.1] * 50)
+    assert not passes([0.04] * 50)  # certain but small
+    assert not passes([1.0] * 10 + [-1.0] * 7 + [0.0] * 33)  # large enough but uncertain

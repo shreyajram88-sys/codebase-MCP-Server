@@ -713,7 +713,6 @@
   {
    "id": "verity-rag-655d023",
    "answer": "scripts/check_tables.py::matches",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -723,12 +722,12 @@
     "BM25": 10,
     "embeddings": 15,
     "hybrid": 12
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-655d023",
    "answer": "scripts/check_tables.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -738,12 +737,12 @@
     "BM25": 13,
     "embeddings": 17,
     "hybrid": 16
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-655d023",
    "answer": "src/ingestion/pipeline.py::_build_page",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -753,12 +752,12 @@
     "BM25": 3,
     "embeddings": 30,
     "hybrid": 21
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-655d023",
    "answer": "src/ingestion/tables.py::_row_labels",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -768,12 +767,12 @@
     "BM25": 22,
     "embeddings": 14,
     "hybrid": 17
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-655d023",
    "answer": "src/ingestion/tables.py::_headings",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -783,12 +782,12 @@
     "BM25": 7,
     "embeddings": 3,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-655d023",
    "answer": "src/ingestion/text.py::find_unit",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -798,12 +797,12 @@
     "BM25": 15,
     "embeddings": 20,
     "hybrid": 19
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-2480cf1",
    "answer": "scripts/eval_retrieval.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -813,12 +812,12 @@
     "BM25": 1,
     "embeddings": 12,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-2480cf1",
    "answer": "src/retriever/index.py::Index.add",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -828,12 +827,12 @@
     "BM25": 47,
     "embeddings": 60,
     "hybrid": 43
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-2480cf1",
    "answer": "src/retriever/index.py::Index.search",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -843,12 +842,12 @@
     "BM25": 0,
     "embeddings": 44,
     "hybrid": 69
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-f416783",
    "answer": "src/retriever/index.py::Index.add",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -858,12 +857,12 @@
     "BM25": 8,
     "embeddings": 32,
     "hybrid": 15
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-f416783",
    "answer": "src/retriever/index.py::Index._activate",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -873,12 +872,12 @@
     "BM25": 49,
     "embeddings": 46,
     "hybrid": 41
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-f416783",
    "answer": "src/retriever/index.py::Index.delete",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -888,12 +887,12 @@
     "BM25": 0,
     "embeddings": 108,
     "hybrid": 114
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-f416783",
    "answer": "src/retriever/index.py::Index.search",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -903,12 +902,12 @@
     "BM25": 23,
     "embeddings": 44,
     "hybrid": 32
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-f416783",
    "answer": "src/retriever/statements.py::wanted_bases",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -918,12 +917,12 @@
     "BM25": 2,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-3a2e673",
    "answer": "src/agent/answer.py::Answerer.gather",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -933,12 +932,12 @@
     "BM25": 49,
     "embeddings": 52,
     "hybrid": 46
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-3a2e673",
    "answer": "src/agent/facts.py::statement_facts",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -948,12 +947,12 @@
     "BM25": 0,
     "embeddings": 8,
     "hybrid": 39
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-3a2e673",
    "answer": "src/agent/verify.py::check_sentences",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -963,12 +962,12 @@
     "BM25": 13,
     "embeddings": 30,
     "hybrid": 19
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-3a2e673",
    "answer": "src/ingestion/tables.py::_headings",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -978,12 +977,12 @@
     "BM25": 61,
     "embeddings": 62,
     "hybrid": 56
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/agent/answer.py::Answerer.gather",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -993,12 +992,12 @@
     "BM25": 2,
     "embeddings": 5,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/agent/facts.py::_facts_for",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1008,12 +1007,12 @@
     "BM25": 74,
     "embeddings": 44,
     "hybrid": 49
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/agent/facts.py::table_facts",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1023,12 +1022,12 @@
     "BM25": 17,
     "embeddings": 3,
     "hybrid": 4
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/api/app.py::_public",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1038,12 +1037,12 @@
     "BM25": 50,
     "embeddings": 53,
     "hybrid": 48
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/api/app.py::create_app.health",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1053,12 +1052,12 @@
     "BM25": 0,
     "embeddings": 142,
     "hybrid": 146
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/api/app.py::create_app.page_image",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1068,12 +1067,12 @@
     "BM25": 57,
     "embeddings": 11,
     "hybrid": 17
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-150d3d1",
    "answer": "src/api/app.py::create_app.chat.stream",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1083,12 +1082,12 @@
     "BM25": 70,
     "embeddings": 127,
     "hybrid": 88
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-d2f4507",
    "answer": "src/agent/verify.py::_change_is_consistent",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1098,12 +1097,12 @@
     "BM25": 4,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-1276e09",
    "answer": "src/agent/verify.py::check_sentences",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1113,12 +1112,12 @@
     "BM25": 16,
     "embeddings": 26,
     "hybrid": 14
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-07601ef",
    "answer": "src/agent/ownership.py::_described",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1128,12 +1127,12 @@
     "BM25": 0,
     "embeddings": 94,
     "hybrid": 116
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-07601ef",
    "answer": "src/agent/ownership.py::_in_table",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1143,12 +1142,12 @@
     "BM25": 0,
     "embeddings": 46,
     "hybrid": 67
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-07601ef",
    "answer": "src/agent/ownership.py::figures_in",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -1158,12 +1157,12 @@
     "BM25": 11,
     "embeddings": 31,
     "hybrid": 9
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-07601ef",
    "answer": "src/agent/ownership.py::_measures_the_same",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1173,12 +1172,12 @@
     "BM25": 19,
     "embeddings": 11,
     "hybrid": 5
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-c8be01e",
    "answer": "src/ingestion/pipeline.py::_converter",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1188,12 +1187,12 @@
     "BM25": 47,
     "embeddings": 8,
     "hybrid": 8
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-c8be01e",
    "answer": "src/ingestion/pipeline.py::_process",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1203,12 +1202,12 @@
     "BM25": 54,
     "embeddings": 14,
     "hybrid": 18
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "scripts/check_tables.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1218,12 +1217,12 @@
     "BM25": 12,
     "embeddings": 17,
     "hybrid": 14
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/pipeline.py::_grid",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1233,12 +1232,12 @@
     "BM25": 10,
     "embeddings": 13,
     "hybrid": 10
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/pipeline.py::_build_page",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -1248,12 +1247,12 @@
     "BM25": 9,
     "embeddings": 74,
     "hybrid": 37
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/tables.py::_row_labels",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1263,12 +1262,12 @@
     "BM25": 99,
     "embeddings": 18,
     "hybrid": 24
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/tables.py::_headings",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1278,12 +1277,12 @@
     "BM25": 23,
     "embeddings": 14,
     "hybrid": 16
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/tables.py::_unit",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1293,12 +1292,12 @@
     "BM25": 16,
     "embeddings": 5,
     "hybrid": 8
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/tables.py::extract_cells",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1308,12 +1307,12 @@
     "BM25": 1,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/tables.py::table_chunks",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -1323,12 +1322,12 @@
     "BM25": 14,
     "embeddings": 19,
     "hybrid": 18
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/text.py::find_unit",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1338,12 +1337,12 @@
     "BM25": 33,
     "embeddings": 36,
     "hybrid": 27
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-91b3697",
    "answer": "src/ingestion/text.py::parse_number",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1353,12 +1352,12 @@
     "BM25": 85,
     "embeddings": 42,
     "hybrid": 44
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-be37935",
    "answer": "src/agent/ownership.py::_described",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1368,12 +1367,12 @@
     "BM25": 2,
     "embeddings": 11,
     "hybrid": 6
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-be37935",
    "answer": "src/agent/ownership.py::figures_in",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1383,12 +1382,12 @@
     "BM25": 45,
     "embeddings": 111,
     "hybrid": 64
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-be37935",
    "answer": "src/agent/verify.py::check_sentences",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1398,12 +1397,12 @@
     "BM25": 19,
     "embeddings": 3,
     "hybrid": 4
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-c4d33f0",
    "answer": "src/api/app.py::_keep_worker_alive",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1413,12 +1412,12 @@
     "BM25": 0,
     "embeddings": 167,
     "hybrid": 210
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-c4d33f0",
    "answer": "src/api/app.py::create_app.lifespan",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1428,12 +1427,12 @@
     "BM25": 125,
     "embeddings": 84,
     "hybrid": 87
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-c4d33f0",
    "answer": "src/ingestion/pipeline.py::ingest",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1443,12 +1442,12 @@
     "BM25": 5,
     "embeddings": 16,
     "hybrid": 10
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-9c58465",
    "answer": "scripts/start.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -1458,12 +1457,12 @@
     "BM25": 14,
     "embeddings": 34,
     "hybrid": 13
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-f0ce393",
    "answer": "scripts/start.py::start_ollama",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1473,12 +1472,12 @@
     "BM25": 3,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-f0ce393",
    "answer": "scripts/start.py::main",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1488,12 +1487,12 @@
     "BM25": 30,
     "embeddings": 27,
     "hybrid": 18
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-282a078",
    "answer": "src/ingestion/pipeline.py::_process",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1503,12 +1502,12 @@
     "BM25": 10,
     "embeddings": 10,
     "hybrid": 8
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-088ca7e",
    "answer": "src/agent/ownership.py::_in_table",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1518,12 +1517,12 @@
     "BM25": 22,
     "embeddings": 12,
     "hybrid": 10
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-088ca7e",
    "answer": "src/agent/verify.py::claimed_figures",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1533,12 +1532,12 @@
     "BM25": 119,
     "embeddings": 41,
     "hybrid": 55
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-088ca7e",
    "answer": "src/agent/verify.py::_checked",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1548,12 +1547,12 @@
     "BM25": 21,
     "embeddings": 79,
     "hybrid": 45
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "verity-rag-7739b79",
    "answer": "scripts/autostart.py::turn_on",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1563,12 +1562,12 @@
     "BM25": 10,
     "embeddings": 7,
     "hybrid": 6
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-7739b79",
    "answer": "scripts/autostart.py::turn_off",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1578,12 +1577,12 @@
     "BM25": 0,
     "embeddings": 78,
     "hybrid": 123
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "verity-rag-7739b79",
    "answer": "scripts/autostart.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1593,12 +1592,12 @@
     "BM25": 5,
     "embeddings": 4,
     "hybrid": 4
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-7739b79",
    "answer": "scripts/start.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1608,12 +1607,12 @@
     "BM25": 1,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "verity-rag-a58c3f3",
    "answer": "src/api/app.py::create_app.lifespan",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1623,12 +1622,12 @@
     "BM25": 0,
     "embeddings": 261,
     "hybrid": 327
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-a58c3f3",
    "answer": "src/api/app.py::create_app.health",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1638,12 +1637,12 @@
     "BM25": 60,
     "embeddings": 205,
     "hybrid": 125
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "verity-rag-a58c3f3",
    "answer": "src/api/app.py::create_app.chat.stream",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1653,12 +1652,12 @@
     "BM25": 99,
     "embeddings": 184,
     "hybrid": 141
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1668,12 +1667,12 @@
     "BM25": 0,
     "embeddings": 5,
     "hybrid": 6
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "orchestration/graph.py::build_workflow.validate_plan_node",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1683,12 +1682,12 @@
     "BM25": 0,
     "embeddings": 85,
     "hybrid": 86
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "orchestration/graph.py::build_workflow.specialist_node",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1698,12 +1697,12 @@
     "BM25": 0,
     "embeddings": 58,
     "hybrid": 60
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "orchestration/graph.py::build_workflow.synthesis_node",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1713,12 +1712,12 @@
     "BM25": 0,
     "embeddings": 129,
     "hybrid": 130
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "orchestration/state.py::Subtask.include_assignment_reason",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1728,12 +1727,12 @@
     "BM25": 0,
     "embeddings": 45,
     "hybrid": 47
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1743,12 +1742,12 @@
     "BM25": 0,
     "embeddings": 57,
     "hybrid": 59
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "research/crossref.py::CrossrefResearchProvider._record",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1758,12 +1757,12 @@
     "BM25": 0,
     "embeddings": 153,
     "hybrid": 154
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-251d0a4",
    "answer": "tools/registry.py::ToolRegistry.execute",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1773,12 +1772,12 @@
     "BM25": 0,
     "embeddings": 194,
     "hybrid": 194
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-877535c",
    "answer": "llm/providers/groq.py::GroqProvider.from_settings",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1788,12 +1787,12 @@
     "BM25": 61,
     "embeddings": 71,
     "hybrid": 63
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-877535c",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1803,12 +1802,12 @@
     "BM25": 40,
     "embeddings": 3,
     "hybrid": 6
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-877535c",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1818,12 +1817,12 @@
     "BM25": 46,
     "embeddings": 51,
     "hybrid": 41
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-877535c",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._log_fields",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1833,12 +1832,12 @@
     "BM25": 25,
     "embeddings": 87,
     "hybrid": 51
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-877535c",
    "answer": "llm/providers/openai.py::OpenAIProvider.from_settings",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1848,12 +1847,12 @@
     "BM25": 62,
     "embeddings": 56,
     "hybrid": 50
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "agents/base_agent.py::BaseAgent.execute",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1863,12 +1862,12 @@
     "BM25": 0,
     "embeddings": 144,
     "hybrid": 154
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "agents/research_agent.py::ResearchAgent._execute",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1878,12 +1877,12 @@
     "BM25": 39,
     "embeddings": 26,
     "hybrid": 9
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "llm/providers/langchain_compatible.py::classify_provider_error",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1893,12 +1892,12 @@
     "BM25": 0,
     "embeddings": 63,
     "hybrid": 93
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "llm/providers/langchain_compatible.py::safe_error_details",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1908,12 +1907,12 @@
     "BM25": 0,
     "embeddings": 39,
     "hybrid": 68
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1923,12 +1922,12 @@
     "BM25": 0,
     "embeddings": 129,
     "hybrid": 141
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-34ece57",
    "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -1938,12 +1937,12 @@
     "BM25": 4,
     "embeddings": 6,
     "hybrid": 4
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/analysis_agent.py::AnalysisAgent._execute",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1953,12 +1952,12 @@
     "BM25": 89,
     "embeddings": 15,
     "hybrid": 25
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/base_agent.py::BaseAgent._build_messages",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1968,12 +1967,12 @@
     "BM25": 59,
     "embeddings": 42,
     "hybrid": 47
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/prompting.py::clip",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -1983,12 +1982,12 @@
     "BM25": 85,
     "embeddings": 160,
     "hybrid": 108
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/prompting.py::evidence_view",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -1998,12 +1997,12 @@
     "BM25": 99,
     "embeddings": 28,
     "hybrid": 44
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/research_agent.py::ResearchAgent._execute",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2013,12 +2012,12 @@
     "BM25": 18,
     "embeddings": 20,
     "hybrid": 15
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/research_agent.py::ResearchAgent._gather_evidence",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2028,12 +2027,12 @@
     "BM25": 1,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2043,12 +2042,12 @@
     "BM25": 3,
     "embeddings": 56,
     "hybrid": 34
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2058,12 +2057,12 @@
     "BM25": 29,
     "embeddings": 71,
     "hybrid": 50
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "research/crossref.py::CrossrefResearchProvider.search",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2073,12 +2072,12 @@
     "BM25": 27,
     "embeddings": 29,
     "hybrid": 24
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-aecf8bf",
    "answer": "research/evidence.py::abstracts_first",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -2088,12 +2087,12 @@
     "BM25": 6,
     "embeddings": 67,
     "hybrid": 35
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2103,12 +2102,12 @@
     "BM25": 6,
     "embeddings": 13,
     "hybrid": 18
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "agents/supervisor.py::SupervisorAgent.synthesize_with_metadata",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2118,12 +2117,12 @@
     "BM25": 3,
     "embeddings": 26,
     "hybrid": 9
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "llm/providers/groq.py::GroqProvider.from_settings",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2133,12 +2132,12 @@
     "BM25": 0,
     "embeddings": 227,
     "hybrid": 229
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2148,12 +2147,12 @@
     "BM25": 0,
     "embeddings": 88,
     "hybrid": 126
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2163,12 +2162,12 @@
     "BM25": 43,
     "embeddings": 150,
     "hybrid": 89
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._check_prompt_size",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2178,12 +2177,12 @@
     "BM25": 49,
     "embeddings": 85,
     "hybrid": 62
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-e5b805f",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2193,12 +2192,12 @@
     "BM25": 0,
     "embeddings": 149,
     "hybrid": 162
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-5d96da7",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2208,12 +2207,12 @@
     "BM25": 51,
     "embeddings": 39,
     "hybrid": 67
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-5d96da7",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2223,12 +2222,12 @@
     "BM25": 19,
     "embeddings": 129,
     "hybrid": 58
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-5d96da7",
    "answer": "orchestration/graph.py::build_workflow.dispatch_node",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2238,12 +2237,12 @@
     "BM25": 0,
     "embeddings": 173,
     "hybrid": 183
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-5d96da7",
    "answer": "orchestration/graph.py::build_workflow.synthesis_node",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -2253,12 +2252,12 @@
     "BM25": 22,
     "embeddings": 50,
     "hybrid": 21
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-5d96da7",
    "answer": "orchestration/grounding.py::citation_problem",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2268,12 +2267,12 @@
     "BM25": 13,
     "embeddings": 6,
     "hybrid": 2
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2283,12 +2282,12 @@
     "BM25": 17,
     "embeddings": 7,
     "hybrid": 7
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "api/routes/tasks.py::create_task",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2298,12 +2297,12 @@
     "BM25": 35,
     "embeddings": 158,
     "hybrid": 73
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "api/routes/tasks.py::get_task",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": false,
@@ -2313,12 +2312,12 @@
     "BM25": 14,
     "embeddings": 118,
     "hybrid": 47
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "examples/run_groq_demo.py::main",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2328,12 +2327,12 @@
     "BM25": 38,
     "embeddings": 101,
     "hybrid": 60
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2343,12 +2342,12 @@
     "BM25": 61,
     "embeddings": 104,
     "hybrid": 70
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "orchestration/graph.py::WorkflowRuntime.run",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2358,12 +2357,12 @@
     "BM25": 72,
     "embeddings": 66,
     "hybrid": 57
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "orchestration/graph.py::WorkflowRuntime.get_task",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2373,12 +2372,12 @@
     "BM25": 0,
     "embeddings": 140,
     "hybrid": 155
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "orchestration/graph.py::build_workflow.plan_node",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2388,12 +2387,12 @@
     "BM25": 6,
     "embeddings": 9,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "orchestration/graph.py::build_workflow.validate_plan_node",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2403,12 +2402,12 @@
     "BM25": 5,
     "embeddings": 19,
     "hybrid": 11
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-c0f6158",
    "answer": "orchestration/graph.py::build_workflow.dispatch_node",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2418,12 +2417,12 @@
     "BM25": 27,
     "embeddings": 16,
     "hybrid": 17
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-71865de",
    "answer": "research/evidence.py::merge_records",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2433,12 +2432,12 @@
     "BM25": 0,
     "embeddings": 111,
     "hybrid": 117
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2448,12 +2447,12 @@
     "BM25": 0,
     "embeddings": 92,
     "hybrid": 125
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "api/routes/tasks.py::create_task",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2463,12 +2462,12 @@
     "BM25": 97,
     "embeddings": 260,
     "hybrid": 133
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "examples/replay_run.py::main",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2478,12 +2477,12 @@
     "BM25": 8,
     "embeddings": 11,
     "hybrid": 6
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "orchestration/graph.py::WorkflowRuntime.run",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2493,12 +2492,12 @@
     "BM25": 30,
     "embeddings": 45,
     "hybrid": 31
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "orchestration/grounding.py::unsupported_dois",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2508,12 +2507,12 @@
     "BM25": 91,
     "embeddings": 79,
     "hybrid": 69
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "orchestration/replay.py::_Player.__init__",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2523,12 +2522,12 @@
     "BM25": 0,
     "embeddings": 27,
     "hybrid": 60
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "orchestration/replay.py::_Player.take",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2538,12 +2537,12 @@
     "BM25": 42,
     "embeddings": 24,
     "hybrid": 23
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-d99fa96",
    "answer": "orchestration/replay.py::replay_run",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2553,12 +2552,12 @@
     "BM25": 24,
     "embeddings": 6,
     "hybrid": 8
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-2e0b28a",
    "answer": "orchestration/claims.py::_with_digits",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2568,12 +2567,12 @@
     "BM25": 82,
     "embeddings": 12,
     "hybrid": 20
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "agenthelm-2e0b28a",
    "answer": "orchestration/claims.py::unsupported_numbers",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2583,12 +2582,12 @@
     "BM25": 4,
     "embeddings": 1,
     "hybrid": 2
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-2e0b28a",
    "answer": "orchestration/claims.py::reversed_findings",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2598,12 +2597,12 @@
     "BM25": 1,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-2e0b28a",
    "answer": "orchestration/claims.py::wording_problem",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2613,12 +2612,12 @@
     "BM25": 3,
     "embeddings": 10,
     "hybrid": 4
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-b38aab3",
    "answer": "api/routes/demo.py::run",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2628,12 +2627,12 @@
     "BM25": 17,
     "embeddings": 12,
     "hybrid": 5
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-b38aab3",
    "answer": "app/main.py::lifespan",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2643,12 +2642,12 @@
     "BM25": 0,
     "embeddings": 97,
     "hybrid": 152
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-b38aab3",
    "answer": "app/main.py::health",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2658,12 +2657,12 @@
     "BM25": 0,
     "embeddings": 77,
     "hybrid": 121
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-7705332",
    "answer": "app/main.py::create_app",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2673,12 +2672,12 @@
     "BM25": 1,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-7705332",
    "answer": "orchestration/graph.py::WorkflowRuntime._run_steps",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2688,12 +2687,12 @@
     "BM25": 90,
     "embeddings": 128,
     "hybrid": 101
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-77b49d5",
    "answer": "api/routes/demo.py::examples",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2703,12 +2702,12 @@
     "BM25": 6,
     "embeddings": 4,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-77b49d5",
    "answer": "examples/check_page.py::check",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2718,12 +2717,12 @@
     "BM25": 9,
     "embeddings": 8,
     "hybrid": 6
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-eea5853",
    "answer": "api/routes/accounts.py::_start_session",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2733,12 +2732,12 @@
     "BM25": 0,
     "embeddings": 104,
     "hybrid": 179
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-eea5853",
    "answer": "api/routes/workspace.py::session",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2748,12 +2747,12 @@
     "BM25": 7,
     "embeddings": 24,
     "hybrid": 10
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-eea5853",
    "answer": "api/routes/workspace.py::start_run",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2763,12 +2762,12 @@
     "BM25": 21,
     "embeddings": 8,
     "hybrid": 7
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-eea5853",
    "answer": "app/workspace.py::RunDesk.start",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2778,12 +2777,12 @@
     "BM25": 38,
     "embeddings": 4,
     "hybrid": 8
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-5d463dc",
    "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
-   "reason": "ranking",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2793,12 +2792,12 @@
     "BM25": 18,
     "embeddings": 23,
     "hybrid": 12
-   }
+   },
+   "reason": "ranking"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "api/routes/accounts.py::_slow_down",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2808,12 +2807,12 @@
     "BM25": 0,
     "embeddings": 35,
     "hybrid": 49
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "api/routes/accounts.py::welcome",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2823,12 +2822,12 @@
     "BM25": 99,
     "embeddings": 20,
     "hybrid": 25
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "app/accounts.py::Accounts.reset_password",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2838,12 +2837,12 @@
     "BM25": 1,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "app/accounts.py::Accounts.delete",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2853,12 +2852,12 @@
     "BM25": 0,
     "embeddings": 72,
     "hybrid": 104
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "app/limits.py::VisitorLimit.__init__",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2868,12 +2867,12 @@
     "BM25": 0,
     "embeddings": 160,
     "hybrid": 255
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "app/limits.py::VisitorLimit.wait",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2883,12 +2882,12 @@
     "BM25": 0,
     "embeddings": 104,
     "hybrid": 153
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "agenthelm-828f91a",
    "answer": "app/main.py::create_app",
-   "reason": "not described",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -2898,12 +2897,12 @@
     "BM25": 38,
     "embeddings": 215,
     "hybrid": 74
-   }
+   },
+   "reason": "not described"
   },
   {
    "id": "hw-01",
    "answer": "src/api/accounts.py::Accounts._attempt",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2913,12 +2912,12 @@
     "BM25": 1,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-02",
    "answer": "src/api/accounts.py::_hash",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2928,12 +2927,12 @@
     "BM25": 0,
     "embeddings": 13,
     "hybrid": 29
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-02",
    "answer": "src/api/accounts.py::_scrypt",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2943,12 +2942,12 @@
     "BM25": 0,
     "embeddings": 32,
     "hybrid": 50
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-03",
    "answer": "src/api/app.py::create_app.known",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2958,12 +2957,12 @@
     "BM25": 10,
     "embeddings": 3,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-03",
    "answer": "src/api/library.py::Library.names",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -2973,12 +2972,12 @@
     "BM25": 5,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-07",
    "answer": "src/api/accounts.py::Accounts.delete",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -2988,12 +2987,12 @@
     "BM25": 135,
     "embeddings": 10,
     "hybrid": 22
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-07",
    "answer": "src/api/app.py::create_app.delete_account",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -3003,12 +3002,12 @@
     "BM25": 32,
     "embeddings": 2,
     "hybrid": 6
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-07",
    "answer": "src/api/app.py::create_app.give_up",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -3018,12 +3017,12 @@
     "BM25": 0,
     "embeddings": 17,
     "hybrid": 49
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-09",
    "answer": "src/agent/shield.py::_near_duplicate",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -3033,12 +3032,12 @@
     "BM25": 0,
     "embeddings": 186,
     "hybrid": 214
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-09",
    "answer": "src/agent/shield.py::diversify",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3048,12 +3047,12 @@
     "BM25": 10,
     "embeddings": 1,
     "hybrid": 2
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-10",
    "answer": "src/retriever/index.py::Index.search",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3063,12 +3062,12 @@
     "BM25": 1,
     "embeddings": 3,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-11",
    "answer": "src/retriever/encoders.py::normalise",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3078,12 +3077,12 @@
     "BM25": 9,
     "embeddings": 3,
     "hybrid": 3
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-12",
    "answer": "src/ingestion/text.py::parse_number",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -3093,12 +3092,12 @@
     "BM25": 19,
     "embeddings": 4,
     "hybrid": 2
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-13",
    "answer": "src/api/highlight.py::find_evidence",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3108,12 +3107,12 @@
     "BM25": 9,
     "embeddings": 2,
     "hybrid": 4
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-14",
    "answer": "src/ingestion/chunking.py::_split",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3123,12 +3122,12 @@
     "BM25": 10,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-16",
    "answer": "src/config.py::Settings.require_local_url",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3138,12 +3137,12 @@
     "BM25": 1,
     "embeddings": 22,
     "hybrid": 13
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-17",
    "answer": "src/api/app.py::create_app.same_origin_only",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -3153,12 +3152,12 @@
     "BM25": 0,
     "embeddings": 1,
     "hybrid": 2
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-18",
    "answer": "scripts/backup.py::_check_closed",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3168,12 +3167,12 @@
     "BM25": 1,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-19",
    "answer": "src/api/worker.py::process_one",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3183,12 +3182,12 @@
     "BM25": 9,
     "embeddings": 2,
     "hybrid": 2
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-21",
    "answer": "backend/src/optitrace/reporting/export.py::safe_cell",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3198,12 +3197,12 @@
     "BM25": 1,
     "embeddings": 1,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-22",
    "answer": "backend/src/optitrace/analytics/engine.py::AnalyticsEngine._check_line",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": true,
@@ -3213,12 +3212,12 @@
     "BM25": 108,
     "embeddings": 10,
     "hybrid": 16
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-23",
    "answer": "backend/src/optitrace/sessions/hub.py::_put_latest",
-   "reason": "vocabulary",
    "found": {
     "BM25": false,
     "embeddings": false,
@@ -3228,12 +3227,12 @@
     "BM25": 0,
     "embeddings": 424,
     "hybrid": 435
-   }
+   },
+   "reason": "vocabulary"
   },
   {
    "id": "hw-24",
    "answer": "backend/src/optitrace/sessions/manager.py::SessionManager.sweep_uploads",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3243,12 +3242,12 @@
     "BM25": 4,
     "embeddings": 2,
     "hybrid": 1
-   }
+   },
+   "reason": null
   },
   {
    "id": "hw-24",
    "answer": "backend/src/optitrace/sessions/uploads.py::UploadStore.sweep",
-   "reason": null,
    "found": {
     "BM25": true,
     "embeddings": true,
@@ -3258,7 +3257,8 @@
     "BM25": 11,
     "embeddings": 1,
     "hybrid": 2
-   }
+   },
+   "reason": null
   }
  ]
 }

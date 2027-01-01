@@ -1,6 +1,6 @@
 # Search results
 
-Development questions only. The 20 held-out questions have not been scored.
+Development questions only. Held-out scores are in `held_out.md`.
 Regenerate with `python -m eval.benchmark`.
 
 Brackets are 95% bootstrap intervals over questions. Test files never count as answers,

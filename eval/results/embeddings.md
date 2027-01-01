@@ -1,7 +1,7 @@
 # Embedding experiment
 
-`qwen3-embedding:0.6b` on the 52 development questions. The 20 held-out questions have
-not been scored. Regenerate with `python -m eval.embeddings`.
+`qwen3-embedding:0.6b` on the 52 development questions.
+Regenerate with `python -m eval.embeddings`.
 
 Brackets are 95% bootstrap intervals over questions. Every method ranks test files last.
 

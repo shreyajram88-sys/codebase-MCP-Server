@@ -157,8 +157,8 @@ def report(questions: list[dict], scores: dict, rows: list[dict]) -> str:
     text = [
         "# Embedding experiment",
         "",
-        f"`{MODEL}` on the {len(questions)} development questions. The 20 held-out questions have",
-        "not been scored. Regenerate with `python -m eval.embeddings`.",
+        f"`{MODEL}` on the {len(questions)} development questions.",
+        "Regenerate with `python -m eval.embeddings`.",
         "",
         "Brackets are 95% bootstrap intervals over questions. Every method ranks test files last.",
         "",
@@ -182,11 +182,8 @@ def report(questions: list[dict], scores: dict, rows: list[dict]) -> str:
     return "\n".join([*text, ""])
 
 
-def main() -> None:
-    questions = load()
-    cache = Cache(Embedder())
-    misses = json.loads((EVAL_DIR / "results" / "misses.json").read_text(encoding="utf-8"))
-    reasons = {(r["id"], r["answer"]): r["reason"] for r in misses}
+def evaluate(questions: Sequence[dict], cache: Cache) -> tuple[dict, list[dict]]:
+    """Score every method on every question, and record what happened to each answer."""
     scores: dict[str, dict[str, list[float]]] = {}
     rows = []
     for question in questions:
@@ -218,12 +215,20 @@ def main() -> None:
                 {
                     "id": question["id"],
                     "answer": answer,
-                    "reason": reasons[question["id"], answer],
                     "found": {name: found[name][i] for name in found},
                     "rank": {name: places[name][i] for name in places},
                 }
             )
+    return scores, rows
+
+
+def main() -> None:
+    questions = load()
     results = EVAL_DIR / "results"
+    misses = json.loads((results / "misses.json").read_text(encoding="utf-8"))
+    reasons = {(r["id"], r["answer"]): r["reason"] for r in misses}
+    scores, rows = evaluate(questions, Cache(Embedder()))
+    rows = [{**r, "reason": reasons[r["id"], r["answer"]]} for r in rows]
     raw = {"questions": [q["id"] for q in questions], "scores": scores, "answers": rows}
     (results / "embeddings.json").write_text(
         json.dumps(raw, indent=1) + "\n", encoding="utf-8", newline="\n"
