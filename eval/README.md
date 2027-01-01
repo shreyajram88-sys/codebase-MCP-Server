@@ -24,6 +24,10 @@ Does structured code search beat grep, given the same number of tokens? Question
 .\.venv\Scripts\python.exe -m eval.search_speed
 ```
 
+```powershell
+.\.venv\Scripts\python.exe -m eval.misses
+```
+
 `repos.json` maps repo names to local clones. The first run downloads the `cl100k_base` token table; everything else is offline.
 
 ## Questions from commits

@@ -1,0 +1,182 @@
+{
+ "verity-rag-655d023": {
+  "src/ingestion/tables.py::_row_labels": "ranking"
+ },
+ "verity-rag-2480cf1": {
+  "src/retriever/index.py::Index.add": "not described",
+  "src/retriever/index.py::Index.search": "vocabulary"
+ },
+ "verity-rag-f416783": {
+  "src/retriever/index.py::Index._activate": "not described",
+  "src/retriever/index.py::Index.delete": "not described",
+  "src/retriever/index.py::Index.search": "not described"
+ },
+ "verity-rag-3a2e673": {
+  "src/agent/answer.py::Answerer.gather": "not described",
+  "src/agent/facts.py::statement_facts": "vocabulary",
+  "src/ingestion/tables.py::_headings": "not described"
+ },
+ "verity-rag-150d3d1": {
+  "src/agent/facts.py::_facts_for": "not described",
+  "src/api/app.py::_public": "not described",
+  "src/api/app.py::create_app.health": "not described",
+  "src/api/app.py::create_app.page_image": "vocabulary",
+  "src/api/app.py::create_app.chat.stream": "not described"
+ },
+ "verity-rag-1276e09": {
+  "src/agent/verify.py::check_sentences": "vocabulary"
+ },
+ "verity-rag-07601ef": {
+  "src/agent/ownership.py::_described": "vocabulary",
+  "src/agent/ownership.py::_in_table": "not described",
+  "src/agent/ownership.py::_measures_the_same": "ranking"
+ },
+ "verity-rag-c8be01e": {
+  "src/ingestion/pipeline.py::_converter": "vocabulary",
+  "src/ingestion/pipeline.py::_process": "vocabulary"
+ },
+ "verity-rag-91b3697": {
+  "src/ingestion/tables.py::_row_labels": "not described",
+  "src/ingestion/tables.py::_headings": "ranking",
+  "src/ingestion/text.py::find_unit": "ranking",
+  "src/ingestion/text.py::parse_number": "vocabulary"
+ },
+ "verity-rag-be37935": {
+  "src/agent/ownership.py::figures_in": "not described",
+  "src/agent/verify.py::check_sentences": "ranking"
+ },
+ "verity-rag-c4d33f0": {
+  "src/api/app.py::_keep_worker_alive": "not described",
+  "src/api/app.py::create_app.lifespan": "not described"
+ },
+ "verity-rag-f0ce393": {
+  "scripts/start.py::main": "not described"
+ },
+ "verity-rag-088ca7e": {
+  "src/agent/ownership.py::_in_table": "ranking",
+  "src/agent/verify.py::claimed_figures": "not described",
+  "src/agent/verify.py::_checked": "ranking"
+ },
+ "verity-rag-7739b79": {
+  "scripts/autostart.py::turn_off": "not described"
+ },
+ "verity-rag-a58c3f3": {
+  "src/api/app.py::create_app.lifespan": "vocabulary",
+  "src/api/app.py::create_app.health": "vocabulary",
+  "src/api/app.py::create_app.chat.stream": "not described"
+ },
+ "agenthelm-251d0a4": {
+  "agents/reviewer_agent.py::ReviewerAgent.review": "not described",
+  "orchestration/graph.py::build_workflow.validate_plan_node": "not described",
+  "orchestration/graph.py::build_workflow.specialist_node": "not described",
+  "orchestration/graph.py::build_workflow.synthesis_node": "not described",
+  "orchestration/state.py::Subtask.include_assignment_reason": "not described",
+  "orchestration/task_decomposer.py::TaskDecomposer._planning_messages": "not described",
+  "research/crossref.py::CrossrefResearchProvider._record": "not described",
+  "tools/registry.py::ToolRegistry.execute": "not described"
+ },
+ "agenthelm-877535c": {
+  "llm/providers/groq.py::GroqProvider.from_settings": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__": "vocabulary",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate": "vocabulary",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._log_fields": "not described",
+  "llm/providers/openai.py::OpenAIProvider.from_settings": "not described"
+ },
+ "agenthelm-34ece57": {
+  "agents/base_agent.py::BaseAgent.execute": "vocabulary",
+  "agents/research_agent.py::ResearchAgent._execute": "ranking",
+  "llm/providers/langchain_compatible.py::classify_provider_error": "not described",
+  "llm/providers/langchain_compatible.py::safe_error_details": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke": "vocabulary"
+ },
+ "agenthelm-aecf8bf": {
+  "agents/analysis_agent.py::AnalysisAgent._execute": "vocabulary",
+  "agents/base_agent.py::BaseAgent._build_messages": "not described",
+  "agents/prompting.py::clip": "not described",
+  "agents/prompting.py::evidence_view": "vocabulary",
+  "agents/reviewer_agent.py::ReviewerAgent.review": "ranking",
+  "orchestration/task_decomposer.py::TaskDecomposer._planning_messages": "ranking",
+  "research/crossref.py::CrossrefResearchProvider.search": "ranking"
+ },
+ "agenthelm-e5b805f": {
+  "agents/reviewer_agent.py::ReviewerAgent.review": "ranking",
+  "llm/providers/groq.py::GroqProvider.from_settings": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate": "vocabulary",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._check_prompt_size": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke": "not described"
+ },
+ "agenthelm-5d96da7": {
+  "agents/reviewer_agent.py::ReviewerAgent.review": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate": "ranking",
+  "orchestration/graph.py::build_workflow.dispatch_node": "vocabulary"
+ },
+ "agenthelm-c0f6158": {
+  "api/routes/tasks.py::create_task": "not described",
+  "examples/run_groq_demo.py::main": "not described",
+  "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate": "not described",
+  "orchestration/graph.py::WorkflowRuntime.run": "ranking",
+  "orchestration/graph.py::WorkflowRuntime.get_task": "not described",
+  "orchestration/graph.py::build_workflow.dispatch_node": "ranking"
+ },
+ "agenthelm-71865de": {
+  "research/evidence.py::merge_records": "not described"
+ },
+ "agenthelm-d99fa96": {
+  "agents/reviewer_agent.py::ReviewerAgent.review": "not described",
+  "api/routes/tasks.py::create_task": "vocabulary",
+  "orchestration/graph.py::WorkflowRuntime.run": "ranking",
+  "orchestration/grounding.py::unsupported_dois": "not described",
+  "orchestration/replay.py::_Player.__init__": "not described",
+  "orchestration/replay.py::_Player.take": "ranking"
+ },
+ "agenthelm-2e0b28a": {
+  "orchestration/claims.py::_with_digits": "vocabulary"
+ },
+ "agenthelm-b38aab3": {
+  "app/main.py::lifespan": "not described",
+  "app/main.py::health": "not described"
+ },
+ "agenthelm-7705332": {
+  "orchestration/graph.py::WorkflowRuntime._run_steps": "ranking"
+ },
+ "agenthelm-eea5853": {
+  "api/routes/accounts.py::_start_session": "not described",
+  "app/workspace.py::RunDesk.start": "ranking"
+ },
+ "agenthelm-5d463dc": {
+  "agents/reviewer_agent.py::ReviewerAgent.review": "ranking"
+ },
+ "agenthelm-828f91a": {
+  "api/routes/accounts.py::_slow_down": "not described",
+  "api/routes/accounts.py::welcome": "not described",
+  "app/accounts.py::Accounts.delete": "not described",
+  "app/limits.py::VisitorLimit.__init__": "not described",
+  "app/limits.py::VisitorLimit.wait": "not described",
+  "app/main.py::create_app": "not described"
+ },
+ "hw-02": {
+  "src/api/accounts.py::_hash": "vocabulary",
+  "src/api/accounts.py::_scrypt": "vocabulary"
+ },
+ "hw-07": {
+  "src/api/accounts.py::Accounts.delete": "vocabulary",
+  "src/api/app.py::create_app.delete_account": "vocabulary",
+  "src/api/app.py::create_app.give_up": "vocabulary"
+ },
+ "hw-09": {
+  "src/agent/shield.py::_near_duplicate": "vocabulary"
+ },
+ "hw-12": {
+  "src/ingestion/text.py::parse_number": "vocabulary"
+ },
+ "hw-17": {
+  "src/api/app.py::create_app.same_origin_only": "vocabulary"
+ },
+ "hw-22": {
+  "backend/src/optitrace/analytics/engine.py::AnalyticsEngine._check_line": "vocabulary"
+ },
+ "hw-23": {
+  "backend/src/optitrace/sessions/hub.py::_put_latest": "vocabulary"
+ }
+}

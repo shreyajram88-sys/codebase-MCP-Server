@@ -1,0 +1,3905 @@
+[
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "scripts/check_tables.py::matches",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 2386,
+  "matched": {
+   "units": 0.205,
+   "rows": 0.232
+  },
+  "unmatched": [
+   "continuation",
+   "look",
+   "alike",
+   "heading",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 85,
+  "lines_needed": 3,
+  "lines_shown": 6,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "scripts/check_tables.py::main",
+  "found": true,
+  "rank": 13,
+  "tokens_before": 2602,
+  "matched": {
+   "units": 0.205,
+   "rows": 0.232
+  },
+  "unmatched": [
+   "continuation",
+   "look",
+   "alike",
+   "heading",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 237,
+  "lines_needed": 8,
+  "lines_shown": 15,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "src/ingestion/pipeline.py::_build_page",
+  "found": true,
+  "rank": 3,
+  "tokens_before": 612,
+  "matched": {
+   "continuation": 0.053,
+   "units": 0.205,
+   "rows": 0.232,
+   "heading": 0.06
+  },
+  "unmatched": [
+   "look",
+   "alike",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 815,
+  "lines_needed": 32,
+  "lines_shown": 64,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "src/ingestion/tables.py::_row_labels",
+  "found": false,
+  "rank": 22,
+  "tokens_before": 3693,
+  "matched": {
+   "rows": 0.232
+  },
+  "unmatched": [
+   "continuation",
+   "units",
+   "look",
+   "alike",
+   "heading",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 401,
+  "lines_needed": 14,
+  "lines_shown": 2,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "src/ingestion/tables.py::_headings",
+  "found": true,
+  "rank": 7,
+  "tokens_before": 1632,
+  "matched": {
+   "rows": 0.232,
+   "heading": 0.06
+  },
+  "unmatched": [
+   "continuation",
+   "units",
+   "look",
+   "alike",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 200,
+  "lines_needed": 11,
+  "lines_shown": 21,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-655d023",
+  "query": "continuation units, look-alike rows, heading scope and physical units",
+  "answer": "src/ingestion/text.py::find_unit",
+  "found": true,
+  "rank": 15,
+  "tokens_before": 2923,
+  "matched": {
+   "units": 0.205
+  },
+  "unmatched": [
+   "continuation",
+   "look",
+   "alike",
+   "rows",
+   "heading",
+   "scope",
+   "physical"
+  ],
+  "answer_tokens": 42,
+  "lines_needed": 3,
+  "lines_shown": 5,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-2480cf1",
+  "query": "rank primary financial statements for figure questions; add held-back set",
+  "answer": "scripts/eval_retrieval.py::main",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "rank": 0.065,
+   "figure": 0.093,
+   "questions": 0.023,
+   "set": 0.222
+  },
+  "unmatched": [
+   "primary",
+   "financial",
+   "statements",
+   "add",
+   "held",
+   "back"
+  ],
+  "answer_tokens": 524,
+  "lines_needed": 20,
+  "lines_shown": 40,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-2480cf1",
+  "query": "rank primary financial statements for figure questions; add held-back set",
+  "answer": "src/retriever/index.py::Index.add",
+  "found": false,
+  "rank": 47,
+  "tokens_before": 7029,
+  "matched": {
+   "add": 0.056
+  },
+  "unmatched": [
+   "rank",
+   "primary",
+   "financial",
+   "statements",
+   "figure",
+   "questions",
+   "held",
+   "back",
+   "set"
+  ],
+  "answer_tokens": 354,
+  "lines_needed": 12,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-2480cf1",
+  "query": "rank primary financial statements for figure questions; add held-back set",
+  "answer": "src/retriever/index.py::Index.search",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "rank",
+   "primary",
+   "financial",
+   "statements",
+   "figure",
+   "questions",
+   "add",
+   "held",
+   "back",
+   "set"
+  ],
+  "answer_tokens": 485,
+  "lines_needed": 16,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-f416783",
+  "query": "treat named statement line items as figure questions; add second unseen set",
+  "answer": "src/retriever/index.py::Index.add",
+  "found": true,
+  "rank": 8,
+  "tokens_before": 2306,
+  "matched": {
+   "named": 0.147,
+   "statement": 0.076,
+   "add": 0.062
+  },
+  "unmatched": [
+   "treat",
+   "line",
+   "items",
+   "figure",
+   "questions",
+   "second",
+   "unseen",
+   "set"
+  ],
+  "answer_tokens": 365,
+  "lines_needed": 12,
+  "lines_shown": 24,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-f416783",
+  "query": "treat named statement line items as figure questions; add second unseen set",
+  "answer": "src/retriever/index.py::Index._activate",
+  "found": false,
+  "rank": 49,
+  "tokens_before": 8287,
+  "matched": {
+   "named": 0.147
+  },
+  "unmatched": [
+   "treat",
+   "statement",
+   "line",
+   "items",
+   "figure",
+   "questions",
+   "add",
+   "second",
+   "unseen",
+   "set"
+  ],
+  "answer_tokens": 159,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-f416783",
+  "query": "treat named statement line items as figure questions; add second unseen set",
+  "answer": "src/retriever/index.py::Index.delete",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "treat",
+   "named",
+   "statement",
+   "line",
+   "items",
+   "figure",
+   "questions",
+   "add",
+   "second",
+   "unseen",
+   "set"
+  ],
+  "answer_tokens": 63,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-f416783",
+  "query": "treat named statement line items as figure questions; add second unseen set",
+  "answer": "src/retriever/index.py::Index.search",
+  "found": false,
+  "rank": 23,
+  "tokens_before": 4685,
+  "matched": {
+   "statement": 0.076,
+   "items": 0.067
+  },
+  "unmatched": [
+   "treat",
+   "named",
+   "line",
+   "figure",
+   "questions",
+   "add",
+   "second",
+   "unseen",
+   "set"
+  ],
+  "answer_tokens": 595,
+  "lines_needed": 21,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-f416783",
+  "query": "treat named statement line items as figure questions; add second unseen set",
+  "answer": "src/retriever/statements.py::wanted_bases",
+  "found": true,
+  "rank": 2,
+  "tokens_before": 544,
+  "matched": {
+   "named": 0.147,
+   "statement": 0.076,
+   "figure": 0.103,
+   "questions": 0.049
+  },
+  "unmatched": [
+   "treat",
+   "line",
+   "items",
+   "add",
+   "second",
+   "unseen",
+   "set"
+  ],
+  "answer_tokens": 96,
+  "lines_needed": 5,
+  "lines_shown": 9,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-3a2e673",
+  "query": "table calculations, conflict flags and period checks for answers",
+  "answer": "src/agent/answer.py::Answerer.gather",
+  "found": false,
+  "rank": 49,
+  "tokens_before": 7667,
+  "matched": {
+   "answers": 0.166
+  },
+  "unmatched": [
+   "table",
+   "calculations",
+   "conflict",
+   "flags",
+   "period",
+   "checks"
+  ],
+  "answer_tokens": 128,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-3a2e673",
+  "query": "table calculations, conflict flags and period checks for answers",
+  "answer": "src/agent/facts.py::statement_facts",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "table",
+   "calculations",
+   "conflict",
+   "flags",
+   "period",
+   "checks",
+   "answers"
+  ],
+  "answer_tokens": 427,
+  "lines_needed": 15,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-3a2e673",
+  "query": "table calculations, conflict flags and period checks for answers",
+  "answer": "src/agent/verify.py::check_sentences",
+  "found": true,
+  "rank": 13,
+  "tokens_before": 1189,
+  "matched": {
+   "period": 0.038,
+   "checks": 0.09
+  },
+  "unmatched": [
+   "table",
+   "calculations",
+   "conflict",
+   "flags",
+   "answers"
+  ],
+  "answer_tokens": 226,
+  "lines_needed": 9,
+  "lines_shown": 18,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-3a2e673",
+  "query": "table calculations, conflict flags and period checks for answers",
+  "answer": "src/ingestion/tables.py::_headings",
+  "found": false,
+  "rank": 61,
+  "tokens_before": 9726,
+  "matched": {
+   "table": 0.221
+  },
+  "unmatched": [
+   "calculations",
+   "conflict",
+   "flags",
+   "period",
+   "checks",
+   "answers"
+  ],
+  "answer_tokens": 266,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/agent/answer.py::Answerer.gather",
+  "found": true,
+  "rank": 2,
+  "tokens_before": 18,
+  "matched": {
+   "page": 0.311,
+   "evidence": 0.067,
+   "table": 0.19
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 241,
+  "lines_needed": 7,
+  "lines_shown": 14,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/agent/facts.py::_facts_for",
+  "found": false,
+  "rank": 74,
+  "tokens_before": 13011,
+  "matched": {
+   "page": 0.311
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "evidence",
+   "table",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 413,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/agent/facts.py::table_facts",
+  "found": true,
+  "rank": 17,
+  "tokens_before": 3288,
+  "matched": {
+   "page": 0.311,
+   "table": 0.19
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "evidence",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 393,
+  "lines_needed": 14,
+  "lines_shown": 27,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/api/app.py::_public",
+  "found": false,
+  "rank": 50,
+  "tokens_before": 9226,
+  "matched": {
+   "page": 0.311
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "evidence",
+   "table",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 58,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/api/app.py::create_app.health",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "redesigned",
+   "web",
+   "page",
+   "logo",
+   "evidence",
+   "table",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 135,
+  "lines_needed": 6,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/api/app.py::create_app.page_image",
+  "found": false,
+  "rank": 57,
+  "tokens_before": 10584,
+  "matched": {
+   "page": 0.311
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "evidence",
+   "table",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 131,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-150d3d1",
+  "query": "redesigned web page with logo, evidence table and highlighted page viewer",
+  "answer": "src/api/app.py::create_app.chat.stream",
+  "found": false,
+  "rank": 70,
+  "tokens_before": 12414,
+  "matched": {
+   "page": 0.311
+  },
+  "unmatched": [
+   "redesigned",
+   "web",
+   "logo",
+   "evidence",
+   "table",
+   "highlighted",
+   "viewer"
+  ],
+  "answer_tokens": 237,
+  "lines_needed": 12,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-d2f4507",
+  "query": "drop sentences that give a share or level as a percentage change",
+  "answer": "src/agent/verify.py::_change_is_consistent",
+  "found": true,
+  "rank": 4,
+  "tokens_before": 854,
+  "matched": {
+   "sentences": 0.078,
+   "change": 0.041
+  },
+  "unmatched": [
+   "drop",
+   "give",
+   "share",
+   "level",
+   "percentage"
+  ],
+  "answer_tokens": 258,
+  "lines_needed": 9,
+  "lines_shown": 18,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-1276e09",
+  "query": "drop changes given to the wrong segment, country or year",
+  "answer": "src/agent/verify.py::check_sentences",
+  "found": false,
+  "rank": 16,
+  "tokens_before": 4903,
+  "matched": {
+   "changes": 0.045,
+   "year": 0.051
+  },
+  "unmatched": [
+   "drop",
+   "given",
+   "wrong",
+   "segment",
+   "country"
+  ],
+  "answer_tokens": 365,
+  "lines_needed": 15,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-07601ef",
+  "query": "drop one amount given as another, such as revenue as profit",
+  "answer": "src/agent/ownership.py::_described",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "drop",
+   "amount",
+   "given",
+   "another",
+   "such",
+   "revenue",
+   "profit"
+  ],
+  "answer_tokens": 483,
+  "lines_needed": 17,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-07601ef",
+  "query": "drop one amount given as another, such as revenue as profit",
+  "answer": "src/agent/ownership.py::_in_table",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "drop",
+   "amount",
+   "given",
+   "another",
+   "such",
+   "revenue",
+   "profit"
+  ],
+  "answer_tokens": 412,
+  "lines_needed": 13,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-07601ef",
+  "query": "drop one amount given as another, such as revenue as profit",
+  "answer": "src/agent/ownership.py::figures_in",
+  "found": true,
+  "rank": 11,
+  "tokens_before": 3342,
+  "matched": {
+   "given": 0.031,
+   "revenue": 0.087
+  },
+  "unmatched": [
+   "drop",
+   "amount",
+   "another",
+   "such",
+   "profit"
+  ],
+  "answer_tokens": 482,
+  "lines_needed": 18,
+  "lines_shown": 36,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-07601ef",
+  "query": "drop one amount given as another, such as revenue as profit",
+  "answer": "src/agent/ownership.py::_measures_the_same",
+  "found": false,
+  "rank": 19,
+  "tokens_before": 5012,
+  "matched": {
+   "amount": 0.016
+  },
+  "unmatched": [
+   "drop",
+   "given",
+   "another",
+   "such",
+   "revenue",
+   "profit"
+  ],
+  "answer_tokens": 141,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-c8be01e",
+  "query": "read PDFs with a backup reader when Windows blocks the usual one",
+  "answer": "src/ingestion/pipeline.py::_converter",
+  "found": false,
+  "rank": 47,
+  "tokens_before": 8515,
+  "matched": {
+   "pdfs": 0.159
+  },
+  "unmatched": [
+   "read",
+   "backup",
+   "reader",
+   "windows",
+   "blocks",
+   "usual"
+  ],
+  "answer_tokens": 95,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-c8be01e",
+  "query": "read PDFs with a backup reader when Windows blocks the usual one",
+  "answer": "src/ingestion/pipeline.py::_process",
+  "found": false,
+  "rank": 54,
+  "tokens_before": 9661,
+  "matched": {
+   "pdfs": 0.159
+  },
+  "unmatched": [
+   "read",
+   "backup",
+   "reader",
+   "windows",
+   "blocks",
+   "usual"
+  ],
+  "answer_tokens": 221,
+  "lines_needed": 8,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "scripts/check_tables.py::main",
+  "found": true,
+  "rank": 12,
+  "tokens_before": 2755,
+  "matched": {
+   "read": 0.058,
+   "table": 0.125,
+   "units": 0.08
+  },
+  "unmatched": [
+   "headings",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 248,
+  "lines_needed": 8,
+  "lines_shown": 16,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/pipeline.py::_grid",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 2593,
+  "matched": {
+   "table": 0.125,
+   "headings": 0.039
+  },
+  "unmatched": [
+   "read",
+   "units",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 136,
+  "lines_needed": 5,
+  "lines_shown": 10,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/pipeline.py::_build_page",
+  "found": true,
+  "rank": 9,
+  "tokens_before": 1907,
+  "matched": {
+   "table": 0.125,
+   "units": 0.08,
+   "headings": 0.039
+  },
+  "unmatched": [
+   "read",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 843,
+  "lines_needed": 33,
+  "lines_shown": 55,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/tables.py::_row_labels",
+  "found": false,
+  "rank": 99,
+  "tokens_before": 22905,
+  "matched": {
+   "table": 0.125
+  },
+  "unmatched": [
+   "read",
+   "units",
+   "headings",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 411,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/tables.py::_headings",
+  "found": false,
+  "rank": 23,
+  "tokens_before": 5489,
+  "matched": {
+   "table": 0.125,
+   "headings": 0.039
+  },
+  "unmatched": [
+   "read",
+   "units",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 315,
+  "lines_needed": 16,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/tables.py::_unit",
+  "found": true,
+  "rank": 16,
+  "tokens_before": 3637,
+  "matched": {
+   "table": 0.125,
+   "units": 0.08
+  },
+  "unmatched": [
+   "read",
+   "headings",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 186,
+  "lines_needed": 9,
+  "lines_shown": 18,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/tables.py::extract_cells",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "table": 0.125,
+   "units": 0.08,
+   "headings": 0.039,
+   "notes": 0.015
+  },
+  "unmatched": [
+   "read",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 296,
+  "lines_needed": 14,
+  "lines_shown": 27,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/tables.py::table_chunks",
+  "found": true,
+  "rank": 14,
+  "tokens_before": 3129,
+  "matched": {
+   "table": 0.125,
+   "headings": 0.039
+  },
+  "unmatched": [
+   "read",
+   "units",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 286,
+  "lines_needed": 14,
+  "lines_shown": 27,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/text.py::find_unit",
+  "found": false,
+  "rank": 33,
+  "tokens_before": 7790,
+  "matched": {
+   "units": 0.08
+  },
+  "unmatched": [
+   "read",
+   "table",
+   "headings",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 59,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-91b3697",
+  "query": "read table units, headings and notes more accurately",
+  "answer": "src/ingestion/text.py::parse_number",
+  "found": false,
+  "rank": 85,
+  "tokens_before": 18452,
+  "matched": {
+   "table": 0.125
+  },
+  "unmatched": [
+   "read",
+   "units",
+   "headings",
+   "notes",
+   "more",
+   "accurately"
+  ],
+  "answer_tokens": 112,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-be37935",
+  "query": "keep correct sentences about the U.S. and drop ones left pointing at nothing",
+  "answer": "src/agent/ownership.py::_described",
+  "found": true,
+  "rank": 2,
+  "tokens_before": 67,
+  "matched": {
+   "sentences": 0.09,
+   "about": 0.041,
+   "left": 0.018
+  },
+  "unmatched": [
+   "keep",
+   "correct",
+   "drop",
+   "ones",
+   "pointing",
+   "nothing"
+  ],
+  "answer_tokens": 490,
+  "lines_needed": 17,
+  "lines_shown": 33,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-be37935",
+  "query": "keep correct sentences about the U.S. and drop ones left pointing at nothing",
+  "answer": "src/agent/ownership.py::figures_in",
+  "found": false,
+  "rank": 45,
+  "tokens_before": 9977,
+  "matched": {
+   "sentences": 0.09,
+   "about": 0.041
+  },
+  "unmatched": [
+   "keep",
+   "correct",
+   "drop",
+   "ones",
+   "left",
+   "pointing",
+   "nothing"
+  ],
+  "answer_tokens": 500,
+  "lines_needed": 19,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-be37935",
+  "query": "keep correct sentences about the U.S. and drop ones left pointing at nothing",
+  "answer": "src/agent/verify.py::check_sentences",
+  "found": false,
+  "rank": 19,
+  "tokens_before": 5650,
+  "matched": {
+   "keep": 0.032,
+   "sentences": 0.09
+  },
+  "unmatched": [
+   "correct",
+   "about",
+   "drop",
+   "ones",
+   "left",
+   "pointing",
+   "nothing"
+  ],
+  "answer_tokens": 398,
+  "lines_needed": 16,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-c4d33f0",
+  "query": "read new PDFs with a backup PyTorch while Windows blocks the usual one",
+  "answer": "src/api/app.py::_keep_worker_alive",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "read",
+   "new",
+   "pdfs",
+   "backup",
+   "pytorch",
+   "windows",
+   "blocks",
+   "usual"
+  ],
+  "answer_tokens": 95,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-c4d33f0",
+  "query": "read new PDFs with a backup PyTorch while Windows blocks the usual one",
+  "answer": "src/api/app.py::create_app.lifespan",
+  "found": false,
+  "rank": 125,
+  "tokens_before": 22624,
+  "matched": {
+   "pdfs": 0.153
+  },
+  "unmatched": [
+   "read",
+   "new",
+   "backup",
+   "pytorch",
+   "windows",
+   "blocks",
+   "usual"
+  ],
+  "answer_tokens": 253,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-c4d33f0",
+  "query": "read new PDFs with a backup PyTorch while Windows blocks the usual one",
+  "answer": "src/ingestion/pipeline.py::ingest",
+  "found": true,
+  "rank": 5,
+  "tokens_before": 425,
+  "matched": {
+   "read": 0.064,
+   "new": 0.072,
+   "pdfs": 0.153,
+   "windows": 0.024,
+   "blocks": 0.035
+  },
+  "unmatched": [
+   "backup",
+   "pytorch",
+   "usual"
+  ],
+  "answer_tokens": 572,
+  "lines_needed": 21,
+  "lines_shown": 41,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-9c58465",
+  "query": "start with Windows, if turned on",
+  "answer": "scripts/start.py::main",
+  "found": true,
+  "rank": 14,
+  "tokens_before": 2645,
+  "matched": {
+   "start": 0.075
+  },
+  "unmatched": [
+   "windows",
+   "turned"
+  ],
+  "answer_tokens": 151,
+  "lines_needed": 8,
+  "lines_shown": 16,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-f0ce393",
+  "query": "restart Ollama when it starts without the graphics card",
+  "answer": "scripts/start.py::start_ollama",
+  "found": true,
+  "rank": 3,
+  "tokens_before": 238,
+  "matched": {
+   "ollama": 0.03,
+   "starts": 0.083
+  },
+  "unmatched": [
+   "restart",
+   "without",
+   "graphics",
+   "card"
+  ],
+  "answer_tokens": 150,
+  "lines_needed": 7,
+  "lines_shown": 14,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-f0ce393",
+  "query": "restart Ollama when it starts without the graphics card",
+  "answer": "scripts/start.py::main",
+  "found": false,
+  "rank": 30,
+  "tokens_before": 3698,
+  "matched": {
+   "starts": 0.083
+  },
+  "unmatched": [
+   "restart",
+   "ollama",
+   "without",
+   "graphics",
+   "card"
+  ],
+  "answer_tokens": 268,
+  "lines_needed": 15,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-282a078",
+  "query": "keep words and numbers whole when the backup PDF reader is used",
+  "answer": "src/ingestion/pipeline.py::_process",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 764,
+  "matched": {
+   "backup": 0.058,
+   "pdf": 0.157,
+   "reader": 0.03
+  },
+  "unmatched": [
+   "keep",
+   "words",
+   "numbers",
+   "whole",
+   "used"
+  ],
+  "answer_tokens": 269,
+  "lines_needed": 11,
+  "lines_shown": 22,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-088ca7e",
+  "query": "match figures to rows named by a letter, and ignore source names in answers",
+  "answer": "src/agent/ownership.py::_in_table",
+  "found": false,
+  "rank": 22,
+  "tokens_before": 5981,
+  "matched": {
+   "match": 0.067,
+   "figures": 0.109,
+   "rows": 0.132,
+   "named": 0.254,
+   "names": 0.254
+  },
+  "unmatched": [
+   "letter",
+   "ignore",
+   "source",
+   "answers"
+  ],
+  "answer_tokens": 424,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-088ca7e",
+  "query": "match figures to rows named by a letter, and ignore source names in answers",
+  "answer": "src/agent/verify.py::claimed_figures",
+  "found": false,
+  "rank": 119,
+  "tokens_before": 23721,
+  "matched": {
+   "figures": 0.109
+  },
+  "unmatched": [
+   "match",
+   "rows",
+   "named",
+   "letter",
+   "ignore",
+   "source",
+   "names",
+   "answers"
+  ],
+  "answer_tokens": 39,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-088ca7e",
+  "query": "match figures to rows named by a letter, and ignore source names in answers",
+  "answer": "src/agent/verify.py::_checked",
+  "found": false,
+  "rank": 21,
+  "tokens_before": 5558,
+  "matched": {
+   "match": 0.067,
+   "figures": 0.109,
+   "source": 0.061
+  },
+  "unmatched": [
+   "rows",
+   "named",
+   "letter",
+   "ignore",
+   "names",
+   "answers"
+  ],
+  "answer_tokens": 423,
+  "lines_needed": 18,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "verity-rag-7739b79",
+  "query": "run Verity without a window and start it again if it stops",
+  "answer": "scripts/autostart.py::turn_on",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 1834,
+  "matched": {
+   "run": 0.105,
+   "verity": 0.041
+  },
+  "unmatched": [
+   "without",
+   "window",
+   "start",
+   "again",
+   "stops"
+  ],
+  "answer_tokens": 98,
+  "lines_needed": 4,
+  "lines_shown": 7,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-7739b79",
+  "query": "run Verity without a window and start it again if it stops",
+  "answer": "scripts/autostart.py::turn_off",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "run",
+   "verity",
+   "without",
+   "window",
+   "start",
+   "again",
+   "stops"
+  ],
+  "answer_tokens": 39,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "verity-rag-7739b79",
+  "query": "run Verity without a window and start it again if it stops",
+  "answer": "scripts/autostart.py::main",
+  "found": true,
+  "rank": 5,
+  "tokens_before": 804,
+  "matched": {
+   "verity": 0.041,
+   "window": 0.031,
+   "start": 0.091
+  },
+  "unmatched": [
+   "run",
+   "without",
+   "again",
+   "stops"
+  ],
+  "answer_tokens": 94,
+  "lines_needed": 5,
+  "lines_shown": 10,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-7739b79",
+  "query": "run Verity without a window and start it again if it stops",
+  "answer": "scripts/start.py::main",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "run": 0.105,
+   "verity": 0.041,
+   "window": 0.031,
+   "start": 0.091,
+   "stops": 0.013
+  },
+  "unmatched": [
+   "without",
+   "again"
+  ],
+  "answer_tokens": 286,
+  "lines_needed": 15,
+  "lines_shown": 30,
+  "reason": null
+ },
+ {
+  "id": "verity-rag-a58c3f3",
+  "query": "open the page while the search model is still loading",
+  "answer": "src/api/app.py::create_app.lifespan",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "open",
+   "page",
+   "search",
+   "model",
+   "still",
+   "loading"
+  ],
+  "answer_tokens": 255,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-a58c3f3",
+  "query": "open the page while the search model is still loading",
+  "answer": "src/api/app.py::create_app.health",
+  "found": false,
+  "rank": 60,
+  "tokens_before": 11591,
+  "matched": {
+   "model": 0.097
+  },
+  "unmatched": [
+   "open",
+   "page",
+   "search",
+   "still",
+   "loading"
+  ],
+  "answer_tokens": 266,
+  "lines_needed": 12,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "verity-rag-a58c3f3",
+  "query": "open the page while the search model is still loading",
+  "answer": "src/api/app.py::create_app.chat.stream",
+  "found": false,
+  "rank": 99,
+  "tokens_before": 17345,
+  "matched": {
+   "page": 0.222,
+   "model": 0.097
+  },
+  "unmatched": [
+   "open",
+   "search",
+   "still",
+   "loading"
+  ],
+  "answer_tokens": 498,
+  "lines_needed": 22,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 578,
+  "lines_needed": 35,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "orchestration/graph.py::build_workflow.validate_plan_node",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 216,
+  "lines_needed": 13,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "orchestration/graph.py::build_workflow.specialist_node",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 557,
+  "lines_needed": 38,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "orchestration/graph.py::build_workflow.synthesis_node",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 233,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "orchestration/state.py::Subtask.include_assignment_reason",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 58,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 136,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "research/crossref.py::CrossrefResearchProvider._record",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 431,
+  "lines_needed": 22,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-251d0a4",
+  "query": "Fix seven defects found in the December audit",
+  "answer": "tools/registry.py::ToolRegistry.execute",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "fix",
+   "seven",
+   "defects",
+   "found",
+   "december",
+   "audit"
+  ],
+  "answer_tokens": 75,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-877535c",
+  "query": "Wait for provider rate limits within a hard cap",
+  "answer": "llm/providers/groq.py::GroqProvider.from_settings",
+  "found": false,
+  "rank": 61,
+  "tokens_before": 7714,
+  "matched": {
+   "provider": 0.34
+  },
+  "unmatched": [
+   "wait",
+   "rate",
+   "limits",
+   "within",
+   "hard",
+   "cap"
+  ],
+  "answer_tokens": 209,
+  "lines_needed": 13,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-877535c",
+  "query": "Wait for provider rate limits within a hard cap",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__",
+  "found": false,
+  "rank": 40,
+  "tokens_before": 4912,
+  "matched": {
+   "provider": 0.34
+  },
+  "unmatched": [
+   "wait",
+   "rate",
+   "limits",
+   "within",
+   "hard",
+   "cap"
+  ],
+  "answer_tokens": 144,
+  "lines_needed": 10,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-877535c",
+  "query": "Wait for provider rate limits within a hard cap",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+  "found": false,
+  "rank": 46,
+  "tokens_before": 5633,
+  "matched": {
+   "provider": 0.34
+  },
+  "unmatched": [
+   "wait",
+   "rate",
+   "limits",
+   "within",
+   "hard",
+   "cap"
+  ],
+  "answer_tokens": 462,
+  "lines_needed": 32,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-877535c",
+  "query": "Wait for provider rate limits within a hard cap",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._log_fields",
+  "found": false,
+  "rank": 25,
+  "tokens_before": 3750,
+  "matched": {
+   "provider": 0.34
+  },
+  "unmatched": [
+   "wait",
+   "rate",
+   "limits",
+   "within",
+   "hard",
+   "cap"
+  ],
+  "answer_tokens": 147,
+  "lines_needed": 9,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-877535c",
+  "query": "Wait for provider rate limits within a hard cap",
+  "answer": "llm/providers/openai.py::OpenAIProvider.from_settings",
+  "found": false,
+  "rank": 62,
+  "tokens_before": 7924,
+  "matched": {
+   "provider": 0.34
+  },
+  "unmatched": [
+   "wait",
+   "rate",
+   "limits",
+   "within",
+   "hard",
+   "cap"
+  ],
+  "answer_tokens": 224,
+  "lines_needed": 13,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "agents/base_agent.py::BaseAgent.execute",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "use",
+   "strict",
+   "reply",
+   "formats",
+   "planned",
+   "search",
+   "queries"
+  ],
+  "answer_tokens": 244,
+  "lines_needed": 17,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "agents/research_agent.py::ResearchAgent._execute",
+  "found": false,
+  "rank": 39,
+  "tokens_before": 4539,
+  "matched": {
+   "search": 0.044
+  },
+  "unmatched": [
+   "use",
+   "strict",
+   "reply",
+   "formats",
+   "planned",
+   "queries"
+  ],
+  "answer_tokens": 358,
+  "lines_needed": 20,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "llm/providers/langchain_compatible.py::classify_provider_error",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "use",
+   "strict",
+   "reply",
+   "formats",
+   "planned",
+   "search",
+   "queries"
+  ],
+  "answer_tokens": 383,
+  "lines_needed": 15,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "llm/providers/langchain_compatible.py::safe_error_details",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "use",
+   "strict",
+   "reply",
+   "formats",
+   "planned",
+   "search",
+   "queries"
+  ],
+  "answer_tokens": 171,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "use",
+   "strict",
+   "reply",
+   "formats",
+   "planned",
+   "search",
+   "queries"
+  ],
+  "answer_tokens": 199,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-34ece57",
+  "query": "Use strict reply formats and planned search queries",
+  "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
+  "found": true,
+  "rank": 4,
+  "tokens_before": 439,
+  "matched": {
+   "use": 0.038,
+   "planned": 0.161
+  },
+  "unmatched": [
+   "strict",
+   "reply",
+   "formats",
+   "search",
+   "queries"
+  ],
+  "answer_tokens": 178,
+  "lines_needed": 8,
+  "lines_shown": 16,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/analysis_agent.py::AnalysisAgent._execute",
+  "found": false,
+  "rank": 89,
+  "tokens_before": 11838,
+  "matched": {
+   "agents": 0.347
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "searches",
+   "focused"
+  ],
+  "answer_tokens": 482,
+  "lines_needed": 30,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/base_agent.py::BaseAgent._build_messages",
+  "found": false,
+  "rank": 59,
+  "tokens_before": 7785,
+  "matched": {
+   "agents": 0.347
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "searches",
+   "focused"
+  ],
+  "answer_tokens": 198,
+  "lines_needed": 9,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/prompting.py::clip",
+  "found": false,
+  "rank": 85,
+  "tokens_before": 11168,
+  "matched": {
+   "agents": 0.347
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "searches",
+   "focused"
+  ],
+  "answer_tokens": 33,
+  "lines_needed": 1,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/prompting.py::evidence_view",
+  "found": false,
+  "rank": 99,
+  "tokens_before": 13787,
+  "matched": {
+   "agents": 0.347
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "searches",
+   "focused"
+  ],
+  "answer_tokens": 117,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/research_agent.py::ResearchAgent._execute",
+  "found": true,
+  "rank": 18,
+  "tokens_before": 3040,
+  "matched": {
+   "agents": 0.347,
+   "searches": 0.133
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "focused"
+  ],
+  "answer_tokens": 316,
+  "lines_needed": 17,
+  "lines_shown": 33,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/research_agent.py::ResearchAgent._gather_evidence",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "agents": 0.347,
+   "paper": 0.033,
+   "keep": 0.02,
+   "searches": 0.133
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "details",
+   "focused"
+  ],
+  "answer_tokens": 317,
+  "lines_needed": 15,
+  "lines_shown": 29,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": 3,
+  "tokens_before": 491,
+  "matched": {
+   "agents": 0.347,
+   "paper": 0.033,
+   "searches": 0.133
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "details",
+   "keep",
+   "focused"
+  ],
+  "answer_tokens": 639,
+  "lines_needed": 37,
+  "lines_shown": 29,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
+  "found": false,
+  "rank": 29,
+  "tokens_before": 5183,
+  "matched": {
+   "searches": 0.133
+  },
+  "unmatched": [
+   "show",
+   "agents",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "focused"
+  ],
+  "answer_tokens": 278,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "research/crossref.py::CrossrefResearchProvider.search",
+  "found": false,
+  "rank": 27,
+  "tokens_before": 4713,
+  "matched": {
+   "agents": 0.347,
+   "searches": 0.133
+  },
+  "unmatched": [
+   "show",
+   "full",
+   "paper",
+   "details",
+   "keep",
+   "focused"
+  ],
+  "answer_tokens": 375,
+  "lines_needed": 21,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-aecf8bf",
+  "query": "Show agents full paper details and keep searches focused",
+  "answer": "research/evidence.py::abstracts_first",
+  "found": true,
+  "rank": 6,
+  "tokens_before": 1285,
+  "matched": {
+   "keep": 0.02
+  },
+  "unmatched": [
+   "show",
+   "agents",
+   "full",
+   "paper",
+   "details",
+   "searches",
+   "focused"
+  ],
+  "answer_tokens": 52,
+  "lines_needed": 2,
+  "lines_shown": 3,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": 6,
+  "tokens_before": 957,
+  "matched": {
+   "requests": 0.163,
+   "text": 0.137,
+   "unsupported": 0.026
+  },
+  "unmatched": [
+   "pace",
+   "answer",
+   "plain",
+   "flag",
+   "opinions"
+  ],
+  "answer_tokens": 735,
+  "lines_needed": 40,
+  "lines_shown": 36,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "agents/supervisor.py::SupervisorAgent.synthesize_with_metadata",
+  "found": true,
+  "rank": 3,
+  "tokens_before": 321,
+  "matched": {
+   "requests": 0.163,
+   "answer": 0.078,
+   "text": 0.137,
+   "unsupported": 0.026
+  },
+  "unmatched": [
+   "pace",
+   "plain",
+   "flag",
+   "opinions"
+  ],
+  "answer_tokens": 391,
+  "lines_needed": 24,
+  "lines_shown": 47,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "llm/providers/groq.py::GroqProvider.from_settings",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "pace",
+   "requests",
+   "answer",
+   "plain",
+   "text",
+   "flag",
+   "unsupported",
+   "opinions"
+  ],
+  "answer_tokens": 260,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.__init__",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "pace",
+   "requests",
+   "answer",
+   "plain",
+   "text",
+   "flag",
+   "unsupported",
+   "opinions"
+  ],
+  "answer_tokens": 170,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+  "found": false,
+  "rank": 43,
+  "tokens_before": 5553,
+  "matched": {
+   "requests": 0.163
+  },
+  "unmatched": [
+   "pace",
+   "answer",
+   "plain",
+   "text",
+   "flag",
+   "unsupported",
+   "opinions"
+  ],
+  "answer_tokens": 851,
+  "lines_needed": 40,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._check_prompt_size",
+  "found": false,
+  "rank": 49,
+  "tokens_before": 6362,
+  "matched": {
+   "text": 0.137
+  },
+  "unmatched": [
+   "pace",
+   "requests",
+   "answer",
+   "plain",
+   "flag",
+   "unsupported",
+   "opinions"
+  ],
+  "answer_tokens": 80,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-e5b805f",
+  "query": "Pace requests, answer in plain text, and flag unsupported opinions",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "pace",
+   "requests",
+   "answer",
+   "plain",
+   "text",
+   "flag",
+   "unsupported",
+   "opinions"
+  ],
+  "answer_tokens": 233,
+  "lines_needed": 12,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-5d96da7",
+  "query": "Protect finished work, daily limits and numbers in answers",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": 51,
+  "tokens_before": 10247,
+  "matched": {
+   "limits": 0.192
+  },
+  "unmatched": [
+   "protect",
+   "finished",
+   "work",
+   "daily",
+   "numbers",
+   "answers"
+  ],
+  "answer_tokens": 767,
+  "lines_needed": 40,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-5d96da7",
+  "query": "Protect finished work, daily limits and numbers in answers",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+  "found": false,
+  "rank": 19,
+  "tokens_before": 2754,
+  "matched": {
+   "limits": 0.192
+  },
+  "unmatched": [
+   "protect",
+   "finished",
+   "work",
+   "daily",
+   "numbers",
+   "answers"
+  ],
+  "answer_tokens": 960,
+  "lines_needed": 40,
+  "lines_shown": 14,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-5d96da7",
+  "query": "Protect finished work, daily limits and numbers in answers",
+  "answer": "orchestration/graph.py::build_workflow.dispatch_node",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "protect",
+   "finished",
+   "work",
+   "daily",
+   "limits",
+   "numbers",
+   "answers"
+  ],
+  "answer_tokens": 198,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-5d96da7",
+  "query": "Protect finished work, daily limits and numbers in answers",
+  "answer": "orchestration/graph.py::build_workflow.synthesis_node",
+  "found": true,
+  "rank": 22,
+  "tokens_before": 3373,
+  "matched": {
+   "answers": 0.105
+  },
+  "unmatched": [
+   "protect",
+   "finished",
+   "work",
+   "daily",
+   "limits",
+   "numbers"
+  ],
+  "answer_tokens": 477,
+  "lines_needed": 29,
+  "lines_shown": 45,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-5d96da7",
+  "query": "Protect finished work, daily limits and numbers in answers",
+  "answer": "orchestration/grounding.py::citation_problem",
+  "found": true,
+  "rank": 13,
+  "tokens_before": 2193,
+  "matched": {
+   "answers": 0.105
+  },
+  "unmatched": [
+   "protect",
+   "finished",
+   "work",
+   "daily",
+   "limits",
+   "numbers"
+  ],
+  "answer_tokens": 128,
+  "lines_needed": 5,
+  "lines_shown": 9,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": true,
+  "rank": 17,
+  "tokens_before": 2446,
+  "matched": {
+   "failed": 0.109,
+   "review": 0.107
+  },
+  "unmatched": [
+   "resume",
+   "runs",
+   "harden",
+   "planning"
+  ],
+  "answer_tokens": 805,
+  "lines_needed": 40,
+  "lines_shown": 51,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "api/routes/tasks.py::create_task",
+  "found": false,
+  "rank": 35,
+  "tokens_before": 5461,
+  "matched": {
+   "failed": 0.109,
+   "runs": 0.231
+  },
+  "unmatched": [
+   "resume",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 294,
+  "lines_needed": 18,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "api/routes/tasks.py::get_task",
+  "found": true,
+  "rank": 14,
+  "tokens_before": 1846,
+  "matched": {
+   "planning": 0.159,
+   "review": 0.107
+  },
+  "unmatched": [
+   "resume",
+   "failed",
+   "runs",
+   "harden"
+  ],
+  "answer_tokens": 303,
+  "lines_needed": 15,
+  "lines_shown": 30,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "examples/run_groq_demo.py::main",
+  "found": false,
+  "rank": 38,
+  "tokens_before": 6100,
+  "matched": {
+   "failed": 0.109,
+   "runs": 0.231
+  },
+  "unmatched": [
+   "resume",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 211,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+  "found": false,
+  "rank": 61,
+  "tokens_before": 8522,
+  "matched": {
+   "failed": 0.109
+  },
+  "unmatched": [
+   "resume",
+   "runs",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 1051,
+  "lines_needed": 40,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "orchestration/graph.py::WorkflowRuntime.run",
+  "found": false,
+  "rank": 72,
+  "tokens_before": 11130,
+  "matched": {
+   "runs": 0.231
+  },
+  "unmatched": [
+   "resume",
+   "failed",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 87,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "orchestration/graph.py::WorkflowRuntime.get_task",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "resume",
+   "failed",
+   "runs",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 25,
+  "lines_needed": 1,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "orchestration/graph.py::build_workflow.plan_node",
+  "found": true,
+  "rank": 6,
+  "tokens_before": 856,
+  "matched": {
+   "failed": 0.109,
+   "planning": 0.159
+  },
+  "unmatched": [
+   "resume",
+   "runs",
+   "harden",
+   "review"
+  ],
+  "answer_tokens": 265,
+  "lines_needed": 16,
+  "lines_shown": 31,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "orchestration/graph.py::build_workflow.validate_plan_node",
+  "found": true,
+  "rank": 5,
+  "tokens_before": 586,
+  "matched": {
+   "failed": 0.109,
+   "planning": 0.159
+  },
+  "unmatched": [
+   "resume",
+   "runs",
+   "harden",
+   "review"
+  ],
+  "answer_tokens": 270,
+  "lines_needed": 16,
+  "lines_shown": 32,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-c0f6158",
+  "query": "Resume failed runs and harden planning and review",
+  "answer": "orchestration/graph.py::build_workflow.dispatch_node",
+  "found": false,
+  "rank": 27,
+  "tokens_before": 4609,
+  "matched": {
+   "failed": 0.109,
+   "runs": 0.231
+  },
+  "unmatched": [
+   "resume",
+   "harden",
+   "planning",
+   "review"
+  ],
+  "answer_tokens": 278,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-71865de",
+  "query": "Check every change on Linux with GitHub Actions",
+  "answer": "research/evidence.py::merge_records",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "check",
+   "every",
+   "change",
+   "linux",
+   "github",
+   "actions"
+  ],
+  "answer_tokens": 131,
+  "lines_needed": 6,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "recordings",
+   "stop",
+   "duplicate",
+   "runs"
+  ],
+  "answer_tokens": 869,
+  "lines_needed": 40,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "api/routes/tasks.py::create_task",
+  "found": false,
+  "rank": 97,
+  "tokens_before": 13373,
+  "matched": {
+   "runs": 0.298
+  },
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "recordings",
+   "stop",
+   "duplicate"
+  ],
+  "answer_tokens": 164,
+  "lines_needed": 9,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "examples/replay_run.py::main",
+  "found": true,
+  "rank": 8,
+  "tokens_before": 624,
+  "matched": {
+   "add": 0.035,
+   "recordings": 0.176,
+   "runs": 0.298
+  },
+  "unmatched": [
+   "recheck",
+   "fork",
+   "stop",
+   "duplicate"
+  ],
+  "answer_tokens": 299,
+  "lines_needed": 11,
+  "lines_shown": 21,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "orchestration/graph.py::WorkflowRuntime.run",
+  "found": false,
+  "rank": 30,
+  "tokens_before": 4433,
+  "matched": {
+   "recordings": 0.176,
+   "runs": 0.298
+  },
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "stop",
+   "duplicate"
+  ],
+  "answer_tokens": 89,
+  "lines_needed": 4,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "orchestration/grounding.py::unsupported_dois",
+  "found": false,
+  "rank": 91,
+  "tokens_before": 12381,
+  "matched": {
+   "recordings": 0.176
+  },
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "stop",
+   "duplicate",
+   "runs"
+  ],
+  "answer_tokens": 192,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "orchestration/replay.py::_Player.__init__",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "recordings",
+   "stop",
+   "duplicate",
+   "runs"
+  ],
+  "answer_tokens": 32,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "orchestration/replay.py::_Player.take",
+  "found": false,
+  "rank": 42,
+  "tokens_before": 6318,
+  "matched": {
+   "recordings": 0.176,
+   "runs": 0.298
+  },
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "stop",
+   "duplicate"
+  ],
+  "answer_tokens": 148,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-d99fa96",
+  "query": "Add recheck and fork for recordings, and stop duplicate runs",
+  "answer": "orchestration/replay.py::replay_run",
+  "found": true,
+  "rank": 24,
+  "tokens_before": 3134,
+  "matched": {
+   "recordings": 0.176,
+   "runs": 0.298
+  },
+  "unmatched": [
+   "add",
+   "recheck",
+   "fork",
+   "stop",
+   "duplicate"
+  ],
+  "answer_tokens": 360,
+  "lines_needed": 19,
+  "lines_shown": 38,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-2e0b28a",
+  "query": "Check shares, small counts, reversals without numbers and hype",
+  "answer": "orchestration/claims.py::_with_digits",
+  "found": false,
+  "rank": 82,
+  "tokens_before": 12481,
+  "matched": {
+   "numbers": 0.054
+  },
+  "unmatched": [
+   "check",
+   "shares",
+   "small",
+   "counts",
+   "reversals",
+   "without",
+   "hype"
+  ],
+  "answer_tokens": 116,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "agenthelm-2e0b28a",
+  "query": "Check shares, small counts, reversals without numbers and hype",
+  "answer": "orchestration/claims.py::unsupported_numbers",
+  "found": true,
+  "rank": 4,
+  "tokens_before": 543,
+  "matched": {
+   "counts": 0.07,
+   "without": 0.057,
+   "numbers": 0.054
+  },
+  "unmatched": [
+   "check",
+   "shares",
+   "small",
+   "reversals",
+   "hype"
+  ],
+  "answer_tokens": 341,
+  "lines_needed": 14,
+  "lines_shown": 27,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-2e0b28a",
+  "query": "Check shares, small counts, reversals without numbers and hype",
+  "answer": "orchestration/claims.py::reversed_findings",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "check": 0.076,
+   "counts": 0.07,
+   "reversals": 0.009,
+   "without": 0.057,
+   "numbers": 0.054
+  },
+  "unmatched": [
+   "shares",
+   "small",
+   "hype"
+  ],
+  "answer_tokens": 242,
+  "lines_needed": 11,
+  "lines_shown": 22,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-2e0b28a",
+  "query": "Check shares, small counts, reversals without numbers and hype",
+  "answer": "orchestration/claims.py::wording_problem",
+  "found": true,
+  "rank": 3,
+  "tokens_before": 394,
+  "matched": {
+   "reversals": 0.009,
+   "numbers": 0.054
+  },
+  "unmatched": [
+   "check",
+   "shares",
+   "small",
+   "counts",
+   "without",
+   "hype"
+  ],
+  "answer_tokens": 149,
+  "lines_needed": 7,
+  "lines_shown": 14,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-b38aab3",
+  "query": "Add a Docker image and visitor limits for the public page",
+  "answer": "api/routes/demo.py::run",
+  "found": true,
+  "rank": 17,
+  "tokens_before": 2111,
+  "matched": {
+   "visitor": 0.005
+  },
+  "unmatched": [
+   "add",
+   "docker",
+   "image",
+   "limits",
+   "public",
+   "page"
+  ],
+  "answer_tokens": 110,
+  "lines_needed": 5,
+  "lines_shown": 10,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-b38aab3",
+  "query": "Add a Docker image and visitor limits for the public page",
+  "answer": "app/main.py::lifespan",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "add",
+   "docker",
+   "image",
+   "visitor",
+   "limits",
+   "public",
+   "page"
+  ],
+  "answer_tokens": 42,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-b38aab3",
+  "query": "Add a Docker image and visitor limits for the public page",
+  "answer": "app/main.py::health",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "add",
+   "docker",
+   "image",
+   "visitor",
+   "limits",
+   "public",
+   "page"
+  ],
+  "answer_tokens": 36,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-7705332",
+  "query": "Add the AgentHelm app with live runs and five more pages",
+  "answer": "app/main.py::create_app",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "add": 0.036,
+   "agenthelm": 0.034,
+   "app": 0.077,
+   "live": 0.155,
+   "runs": 0.397,
+   "pages": 0.035
+  },
+  "unmatched": [
+   "five",
+   "more"
+  ],
+  "answer_tokens": 189,
+  "lines_needed": 10,
+  "lines_shown": 19,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-7705332",
+  "query": "Add the AgentHelm app with live runs and five more pages",
+  "answer": "orchestration/graph.py::WorkflowRuntime._run_steps",
+  "found": false,
+  "rank": 90,
+  "tokens_before": 15611,
+  "matched": {
+   "add": 0.036,
+   "runs": 0.397
+  },
+  "unmatched": [
+   "agenthelm",
+   "app",
+   "live",
+   "five",
+   "more",
+   "pages"
+  ],
+  "answer_tokens": 270,
+  "lines_needed": 19,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-77b49d5",
+  "query": "Rebuild the demo page in the app's design",
+  "answer": "api/routes/demo.py::examples",
+  "found": true,
+  "rank": 6,
+  "tokens_before": 1016,
+  "matched": {
+   "demo": 0.063,
+   "page": 0.048
+  },
+  "unmatched": [
+   "rebuild",
+   "app",
+   "design"
+  ],
+  "answer_tokens": 58,
+  "lines_needed": 2,
+  "lines_shown": 4,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-77b49d5",
+  "query": "Rebuild the demo page in the app's design",
+  "answer": "examples/check_page.py::check",
+  "found": true,
+  "rank": 9,
+  "tokens_before": 1155,
+  "matched": {
+   "demo": 0.063,
+   "page": 0.048,
+   "app": 0.158
+  },
+  "unmatched": [
+   "rebuild",
+   "design"
+  ],
+  "answer_tokens": 271,
+  "lines_needed": 11,
+  "lines_shown": 21,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-eea5853",
+  "query": "Give visitors two free runs and make the server's user its owner",
+  "answer": "api/routes/accounts.py::_start_session",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "give",
+   "visitors",
+   "two",
+   "free",
+   "runs",
+   "make",
+   "server",
+   "user",
+   "owner"
+  ],
+  "answer_tokens": 79,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-eea5853",
+  "query": "Give visitors two free runs and make the server's user its owner",
+  "answer": "api/routes/workspace.py::session",
+  "found": true,
+  "rank": 7,
+  "tokens_before": 1012,
+  "matched": {
+   "user": 0.047,
+   "owner": 0.016
+  },
+  "unmatched": [
+   "give",
+   "visitors",
+   "two",
+   "free",
+   "runs",
+   "make",
+   "server"
+  ],
+  "answer_tokens": 98,
+  "lines_needed": 5,
+  "lines_shown": 10,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-eea5853",
+  "query": "Give visitors two free runs and make the server's user its owner",
+  "answer": "api/routes/workspace.py::start_run",
+  "found": true,
+  "rank": 21,
+  "tokens_before": 3521,
+  "matched": {
+   "runs": 0.409,
+   "user": 0.047
+  },
+  "unmatched": [
+   "give",
+   "visitors",
+   "two",
+   "free",
+   "make",
+   "server",
+   "owner"
+  ],
+  "answer_tokens": 91,
+  "lines_needed": 4,
+  "lines_shown": 8,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-eea5853",
+  "query": "Give visitors two free runs and make the server's user its owner",
+  "answer": "app/workspace.py::RunDesk.start",
+  "found": false,
+  "rank": 38,
+  "tokens_before": 5655,
+  "matched": {
+   "runs": 0.409,
+   "user": 0.047
+  },
+  "unmatched": [
+   "give",
+   "visitors",
+   "two",
+   "free",
+   "make",
+   "server",
+   "owner"
+  ],
+  "answer_tokens": 310,
+  "lines_needed": 14,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-5d463dc",
+  "query": "Let the reviewer judge any analysis that cites papers",
+  "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+  "found": false,
+  "rank": 18,
+  "tokens_before": 4054,
+  "matched": {
+   "reviewer": 0.086,
+   "any": 0.214,
+   "analysis": 0.06,
+   "papers": 0.093
+  },
+  "unmatched": [
+   "let",
+   "judge",
+   "cites"
+  ],
+  "answer_tokens": 936,
+  "lines_needed": 40,
+  "lines_shown": 0,
+  "reason": "ranking"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "api/routes/accounts.py::_slow_down",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "let",
+   "people",
+   "set",
+   "new",
+   "password",
+   "through",
+   "emailed",
+   "link"
+  ],
+  "answer_tokens": 102,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "api/routes/accounts.py::welcome",
+  "found": false,
+  "rank": 99,
+  "tokens_before": 15466,
+  "matched": {
+   "set": 0.194
+  },
+  "unmatched": [
+   "let",
+   "people",
+   "new",
+   "password",
+   "through",
+   "emailed",
+   "link"
+  ],
+  "answer_tokens": 42,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "app/accounts.py::Accounts.reset_password",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "set": 0.194,
+   "new": 0.03,
+   "password": 0.026,
+   "emailed": 0.025
+  },
+  "unmatched": [
+   "let",
+   "people",
+   "through",
+   "link"
+  ],
+  "answer_tokens": 130,
+  "lines_needed": 6,
+  "lines_shown": 11,
+  "reason": null
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "app/accounts.py::Accounts.delete",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "let",
+   "people",
+   "set",
+   "new",
+   "password",
+   "through",
+   "emailed",
+   "link"
+  ],
+  "answer_tokens": 44,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "app/limits.py::VisitorLimit.__init__",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "let",
+   "people",
+   "set",
+   "new",
+   "password",
+   "through",
+   "emailed",
+   "link"
+  ],
+  "answer_tokens": 55,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "app/limits.py::VisitorLimit.wait",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "let",
+   "people",
+   "set",
+   "new",
+   "password",
+   "through",
+   "emailed",
+   "link"
+  ],
+  "answer_tokens": 187,
+  "lines_needed": 8,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "agenthelm-828f91a",
+  "query": "Let people set a new password through an emailed link",
+  "answer": "app/main.py::create_app",
+  "found": false,
+  "rank": 38,
+  "tokens_before": 5344,
+  "matched": {
+   "set": 0.194,
+   "emailed": 0.025
+  },
+  "unmatched": [
+   "let",
+   "people",
+   "new",
+   "password",
+   "through",
+   "link"
+  ],
+  "answer_tokens": 321,
+  "lines_needed": 15,
+  "lines_shown": 0,
+  "reason": "not described"
+ },
+ {
+  "id": "hw-01",
+  "query": "where do we lock someone out after too many wrong passwords?",
+  "answer": "src/api/accounts.py::Accounts._attempt",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "lock": 0.013,
+   "out": 0.038,
+   "too": 0.015,
+   "many": 0.022
+  },
+  "unmatched": [
+   "we",
+   "someone",
+   "after",
+   "wrong",
+   "passwords"
+  ],
+  "answer_tokens": 235,
+  "lines_needed": 8,
+  "lines_shown": 16,
+  "reason": null
+ },
+ {
+  "id": "hw-02",
+  "query": "how do we store passwords?",
+  "answer": "src/api/accounts.py::_hash",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "we",
+   "store",
+   "passwords"
+  ],
+  "answer_tokens": 49,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-02",
+  "query": "how do we store passwords?",
+  "answer": "src/api/accounts.py::_scrypt",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "we",
+   "store",
+   "passwords"
+  ],
+  "answer_tokens": 63,
+  "lines_needed": 2,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-03",
+  "query": "can one user open another user's PDFs?",
+  "answer": "src/api/app.py::create_app.known",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 951,
+  "matched": {
+   "can": 0.046,
+   "user": 0.09,
+   "pdfs": 0.146
+  },
+  "unmatched": [
+   "open",
+   "another"
+  ],
+  "answer_tokens": 73,
+  "lines_needed": 3,
+  "lines_shown": 6,
+  "reason": null
+ },
+ {
+  "id": "hw-03",
+  "query": "can one user open another user's PDFs?",
+  "answer": "src/api/library.py::Library.names",
+  "found": true,
+  "rank": 5,
+  "tokens_before": 559,
+  "matched": {
+   "can": 0.046,
+   "user": 0.09,
+   "pdfs": 0.146
+  },
+  "unmatched": [
+   "open",
+   "another"
+  ],
+  "answer_tokens": 74,
+  "lines_needed": 2,
+  "lines_shown": 4,
+  "reason": null
+ },
+ {
+  "id": "hw-07",
+  "query": "does closing an account wipe that person's files and chats?",
+  "answer": "src/api/accounts.py::Accounts.delete",
+  "found": false,
+  "rank": 135,
+  "tokens_before": 17671,
+  "matched": {
+   "account": 0.144
+  },
+  "unmatched": [
+   "closing",
+   "wipe",
+   "person",
+   "files",
+   "chats"
+  ],
+  "answer_tokens": 71,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-07",
+  "query": "does closing an account wipe that person's files and chats?",
+  "answer": "src/api/app.py::create_app.delete_account",
+  "found": false,
+  "rank": 32,
+  "tokens_before": 4771,
+  "matched": {
+   "account": 0.144,
+   "chats": 0.078
+  },
+  "unmatched": [
+   "closing",
+   "wipe",
+   "person",
+   "files"
+  ],
+  "answer_tokens": 277,
+  "lines_needed": 11,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-07",
+  "query": "does closing an account wipe that person's files and chats?",
+  "answer": "src/api/app.py::create_app.give_up",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "closing",
+   "account",
+   "wipe",
+   "person",
+   "files",
+   "chats"
+  ],
+  "answer_tokens": 151,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-09",
+  "query": "one page stuffed with keywords is hogging the results, do we limit that?",
+  "answer": "src/agent/shield.py::_near_duplicate",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "page",
+   "stuffed",
+   "keywords",
+   "hogging",
+   "results",
+   "we",
+   "limit"
+  ],
+  "answer_tokens": 66,
+  "lines_needed": 3,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-09",
+  "query": "one page stuffed with keywords is hogging the results, do we limit that?",
+  "answer": "src/agent/shield.py::diversify",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 3323,
+  "matched": {
+   "page": 0.226,
+   "limit": 0.034
+  },
+  "unmatched": [
+   "stuffed",
+   "keywords",
+   "hogging",
+   "results",
+   "we"
+  ],
+  "answer_tokens": 222,
+  "lines_needed": 11,
+  "lines_shown": 21,
+  "reason": null
+ },
+ {
+  "id": "hw-10",
+  "query": "change how vector and keyword results are combined",
+  "answer": "src/retriever/index.py::Index.search",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "vector": 0.012,
+   "results": 0.024
+  },
+  "unmatched": [
+   "change",
+   "keyword",
+   "combined"
+  ],
+  "answer_tokens": 612,
+  "lines_needed": 21,
+  "lines_shown": 41,
+  "reason": null
+ },
+ {
+  "id": "hw-11",
+  "query": "searching FY24 doesn't find fiscal 2024",
+  "answer": "src/retriever/encoders.py::normalise",
+  "found": true,
+  "rank": 9,
+  "tokens_before": 1574,
+  "matched": {
+   "fiscal": 0.047
+  },
+  "unmatched": [
+   "searching",
+   "fy24",
+   "doesn",
+   "find",
+   "2024"
+  ],
+  "answer_tokens": 99,
+  "lines_needed": 3,
+  "lines_shown": 5,
+  "reason": null
+ },
+ {
+  "id": "hw-12",
+  "query": "losses in brackets show up as positive numbers",
+  "answer": "src/ingestion/text.py::parse_number",
+  "found": false,
+  "rank": 19,
+  "tokens_before": 3940,
+  "matched": {
+   "numbers": 0.084
+  },
+  "unmatched": [
+   "losses",
+   "brackets",
+   "show",
+   "up",
+   "positive"
+  ],
+  "answer_tokens": 133,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-13",
+  "query": "wrong passage gets highlighted when I click a citation",
+  "answer": "src/api/highlight.py::find_evidence",
+  "found": true,
+  "rank": 9,
+  "tokens_before": 1734,
+  "matched": {
+   "passage": 0.021,
+   "gets": 0.196,
+   "highlighted": 0.033
+  },
+  "unmatched": [
+   "wrong",
+   "click",
+   "citation"
+  ],
+  "answer_tokens": 667,
+  "lines_needed": 25,
+  "lines_shown": 49,
+  "reason": null
+ },
+ {
+  "id": "hw-14",
+  "query": "why do some chunks stop mid-sentence?",
+  "answer": "src/ingestion/chunking.py::_split",
+  "found": true,
+  "rank": 10,
+  "tokens_before": 1449,
+  "matched": {
+   "chunks": 0.051,
+   "sentence": 0.1
+  },
+  "unmatched": [
+   "some",
+   "stop",
+   "mid"
+  ],
+  "answer_tokens": 138,
+  "lines_needed": 7,
+  "lines_shown": 14,
+  "reason": null
+ },
+ {
+  "id": "hw-16",
+  "query": "can someone point this at a remote Ollama server?",
+  "answer": "src/config.py::Settings.require_local_url",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "point": 0.025,
+   "ollama": 0.04
+  },
+  "unmatched": [
+   "can",
+   "someone",
+   "remote",
+   "server"
+  ],
+  "answer_tokens": 101,
+  "lines_needed": 5,
+  "lines_shown": 9,
+  "reason": null
+ },
+ {
+  "id": "hw-17",
+  "query": "are we protected against CSRF?",
+  "answer": "src/api/app.py::create_app.same_origin_only",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "we",
+   "protected",
+   "against",
+   "csrf"
+  ],
+  "answer_tokens": 165,
+  "lines_needed": 7,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-18",
+  "query": "backup won't run, says the app is still open",
+  "answer": "scripts/backup.py::_check_closed",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "backup": 0.056,
+   "run": 0.117,
+   "app": 0.128,
+   "open": 0.108
+  },
+  "unmatched": [
+   "won",
+   "says",
+   "still"
+  ],
+  "answer_tokens": 113,
+  "lines_needed": 6,
+  "lines_shown": 11,
+  "reason": null
+ },
+ {
+  "id": "hw-19",
+  "query": "what happens when the worker picks up the next PDF?",
+  "answer": "src/api/worker.py::process_one",
+  "found": true,
+  "rank": 9,
+  "tokens_before": 1619,
+  "matched": {
+   "worker": 0.039,
+   "next": 0.035,
+   "pdf": 0.146
+  },
+  "unmatched": [
+   "happens",
+   "picks",
+   "up"
+  ],
+  "answer_tokens": 320,
+  "lines_needed": 13,
+  "lines_shown": 25,
+  "reason": null
+ },
+ {
+  "id": "hw-21",
+  "query": "could a value in the CSV export run as an Excel formula?",
+  "answer": "backend/src/optitrace/reporting/export.py::safe_cell",
+  "found": true,
+  "rank": 1,
+  "tokens_before": 0,
+  "matched": {
+   "value": 0.072,
+   "export": 0.055,
+   "run": 0.143,
+   "formula": 0.002
+  },
+  "unmatched": [
+   "could",
+   "csv",
+   "excel"
+  ],
+  "answer_tokens": 100,
+  "lines_needed": 4,
+  "lines_shown": 8,
+  "reason": null
+ },
+ {
+  "id": "hw-22",
+  "query": "something hovering over the counting line gets counted twice",
+  "answer": "backend/src/optitrace/analytics/engine.py::AnalyticsEngine._check_line",
+  "found": false,
+  "rank": 108,
+  "tokens_before": 19164,
+  "matched": {
+   "line": 0.081
+  },
+  "unmatched": [
+   "something",
+   "hovering",
+   "over",
+   "counting",
+   "gets",
+   "counted",
+   "twice"
+  ],
+  "answer_tokens": 509,
+  "lines_needed": 30,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-23",
+  "query": "what happens to the live video if someone's browser is slow?",
+  "answer": "backend/src/optitrace/sessions/hub.py::_put_latest",
+  "found": false,
+  "rank": null,
+  "tokens_before": null,
+  "matched": {},
+  "unmatched": [
+   "happens",
+   "live",
+   "video",
+   "someone",
+   "browser",
+   "slow"
+  ],
+  "answer_tokens": 86,
+  "lines_needed": 5,
+  "lines_shown": 0,
+  "reason": "vocabulary"
+ },
+ {
+  "id": "hw-24",
+  "query": "when do old uploaded videos get deleted?",
+  "answer": "backend/src/optitrace/sessions/manager.py::SessionManager.sweep_uploads",
+  "found": true,
+  "rank": 4,
+  "tokens_before": 169,
+  "matched": {
+   "uploaded": 0.074,
+   "deleted": 0.021
+  },
+  "unmatched": [
+   "old",
+   "videos",
+   "get"
+  ],
+  "answer_tokens": 111,
+  "lines_needed": 6,
+  "lines_shown": 11,
+  "reason": null
+ },
+ {
+  "id": "hw-24",
+  "query": "when do old uploaded videos get deleted?",
+  "answer": "backend/src/optitrace/sessions/uploads.py::UploadStore.sweep",
+  "found": true,
+  "rank": 11,
+  "tokens_before": 869,
+  "matched": {
+   "uploaded": 0.074,
+   "videos": 0.204,
+   "deleted": 0.021
+  },
+  "unmatched": [
+   "old",
+   "get"
+  ],
+  "answer_tokens": 240,
+  "lines_needed": 10,
+  "lines_shown": 20,
+  "reason": null
+ }
+]
