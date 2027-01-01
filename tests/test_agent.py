@@ -39,6 +39,10 @@ def test_file_names():
     assert not names_file(task("v1"), "See the log set-up.")
 
 
+@pytest.mark.skipif(
+    not all(repo_path(name).is_dir() for name in TASKS["revisions"]),
+    reason="needs the benchmarked repositories listed in eval/repos.json",
+)
 @pytest.mark.parametrize("as_comment", [True, False])
 def test_planted_code_still_parses(as_comment):
     for entry in (t for t in TASKS["tasks"] if "plant_before" in t):

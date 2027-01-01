@@ -1,10 +1,120 @@
 # Codebase MCP
 
-A local code-search server for AI coding assistants, with a benchmark showing when it beats grep and when it doesn't. It speaks the Model Context Protocol (MCP), so it isn't tied to one model or vendor: use it with Gemini CLI, Claude Code, Cursor or any other client that can start a local MCP server.
+[![CI](https://github.com/shreyajram88-sys/codebase-MCP-Server/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyajram88-sys/codebase-MCP-Server/actions/workflows/ci.yml)
 
-**Status:** Phase 5 done: search, security and an agent comparison. Everything runs on your machine, and search falls back to keywords when Ollama isn't available.
+Local code search for AI coding assistants. It finds Python code by meaning, checks every file for changes before each answer, and runs entirely on your machine.
 
-## Results
+| | Baseline | This server |
+|---|---|---|
+| **Right answers from a local 4B agent** (15 questions, 3 runs each) | grep: 84% | **100%** |
+| **Tokens the agent processed per question**, mean | grep: 22,871 | **10,845** |
+| **Correct code found** within 4,000 tokens (50 held-out questions) | keywords only: 63% | **80%** |
+| **Search time**, p95, on 163 files | target: 300 ms | **184 ms** |
+
+These are small tests on my own Python projects. [Intervals, limits and failures](#results-in-full) are below.
+
+![A function is edited while the server runs, and the next search returns the new code](demo/live_edit.gif)
+
+Recorded from a real run by [demo/live_edit.py](demo/live_edit.py). The search times are measured, and only the pauses are added.
+
+## Quick start (Windows PowerShell)
+
+You need [Git](https://git-scm.com) and [Python 3.13](https://www.python.org). On my laptop, all of this section took 67 seconds, including the demo.
+
+```powershell
+git clone https://github.com/shreyajram88-sys/codebase-MCP-Server.git C:\dev\codebase-mcp
+```
+
+```powershell
+cd C:\dev\codebase-mcp
+```
+
+```powershell
+python -m venv .venv
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e .
+```
+
+See it work, with or without Ollama, on a temporary copy of this repository:
+
+```powershell
+.\.venv\Scripts\python.exe demo\live_edit.py
+```
+
+**For search by meaning**, install [Ollama](https://ollama.com) and download the embedding model (639 MB). Without it, the server still works but matches keywords only.
+
+```powershell
+ollama pull qwen3-embedding:0.6b
+```
+
+## Connect your assistant
+
+The server speaks the Model Context Protocol (MCP), so it isn't tied to one model or vendor. In each config, replace `C:\\path\\to\\project` with the git repository to search. If the file already exists, add `codebase-mcp` to its `mcpServers`.
+
+**Gemini CLI**: `.gemini/settings.json` in the project, or `~/.gemini/settings.json` for every project
+
+```json
+{
+  "mcpServers": {
+    "codebase-mcp": {
+      "command": "C:\\dev\\codebase-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "codebase_mcp", "--repo", "C:\\path\\to\\project"]
+    }
+  }
+}
+```
+
+**Claude Code**: `.mcp.json` in the project
+
+```json
+{
+  "mcpServers": {
+    "codebase-mcp": {
+      "type": "stdio",
+      "command": "C:\\dev\\codebase-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "codebase_mcp", "--repo", "C:\\path\\to\\project"]
+    }
+  }
+}
+```
+
+**Cursor**: `.cursor/mcp.json` in the project
+
+```json
+{
+  "mcpServers": {
+    "codebase-mcp": {
+      "type": "stdio",
+      "command": "C:\\dev\\codebase-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "codebase_mcp", "--repo", "C:\\path\\to\\project"]
+    }
+  }
+}
+```
+
+| Client | Tested? |
+|---|---|
+| Claude Code | Yes, with a real question |
+| Gemini CLI, Cursor | Not in the app. The config follows their documentation, and a test starts the server from it |
+| Any other MCP client | Use the same command and arguments |
+
+Without `--repo`, the server uses the project Claude Code has open, or the folder it was started in. To skip embeddings, add `"--no-embeddings"` to `args`.
+
+## Tools
+
+| Tool | What it returns |
+|---|---|
+| `search_code(query, token_budget)` | The best-matching functions and classes with their code |
+| `get_symbol(name, path)` | Every definition of a name, such as `Index.search` |
+| `get_file_outline(path)` | The signatures and line ranges in a file, without bodies |
+
+The server reads one repository, chosen when it starts. Callers can't add another, and paths are looked up in the index, never opened from disk.
+
+## Results in full
+
+### Does it find the right code?
 
 Share of the correct functions found within a token budget, on 50 questions that were locked away and scored once. Brackets are 95% confidence intervals.
 
@@ -70,73 +180,23 @@ Each vector is stored under a hash of the exact code it was made from, so edited
 
 A search waits at most one second for Ollama. If embeddings aren't ready, it returns keyword results that end with `lexical_only` and the reason. That happens when Ollama is stopped, while the model loads, and the first time a project is searched: embedding 1,900 chunks takes about 40 seconds in the background.
 
-## Tools
-
-| Tool | What it returns |
-|---|---|
-| `search_code(query, token_budget)` | The best-matching functions and classes with their code |
-| `get_symbol(name, path)` | Every definition of a name, such as `Index.search` |
-| `get_file_outline(path)` | The signatures and line ranges in a file, without bodies |
-
-The server reads one repository, chosen when it starts. Callers can't add another, and paths are looked up in the index, never opened from disk.
-
-## Setup (Windows PowerShell)
-
-Requires Python 3.13 and a clone at `C:\dev\codebase-mcp`. For any other location, change the path in the config below.
-
-```powershell
-python -m venv .venv
-```
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-```
-
-For search by meaning, install [Ollama](https://ollama.com) and download the model (639 MB). Without it, the server still works with keywords only.
-
-```powershell
-ollama pull qwen3-embedding:0.6b
-```
-
-Then add the server to your client. `--repo` is the project to search.
-
-```json
-{
-  "mcpServers": {
-    "codebase-mcp": {
-      "command": "C:\\dev\\codebase-mcp\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "codebase_mcp", "--repo", "C:\\path\\to\\project"]
-    }
-  }
-}
-```
-
-| Client | Put it in | Tested? |
-|---|---|---|
-| Gemini CLI | `.gemini/settings.json` in the project, or `~/.gemini/settings.json` for every project | Not yet |
-| Claude Code | `.mcp.json` in the project | Yes |
-| Cursor | `.cursor/mcp.json` in the project | Not yet |
-| Any other MCP client | Its own config, with the same command and arguments | Protocol tests only |
-
-If the settings file already exists, add `codebase-mcp` to its `mcpServers` instead of replacing the file.
-
-Without `--repo`, the server uses the project Claude Code has open, or the folder it was started in. So with Claude Code you can copy this repository's [.mcp.json](.mcp.json) into any project unchanged.
-
 ## Indexing
 
 The tools update the index themselves. To build it ahead of time, embeddings included:
 
 ```powershell
-.\.venv\Scripts\python.exe -m codebase_mcp index C:\path\to\repo
+.\.venv\Scripts\python.exe -m codebase_mcp index C:\path\to\project
 ```
-
-To skip embeddings, add `"--no-embeddings"` to `args`.
 
 The index lives in `.codebase-mcp` in your home folder, never in the repository. It covers Python files that are tracked by git, or untracked but not ignored.
 
 Each refresh hashes every file, so an edit can't be missed even if its size and modified time stay the same. The tests run 200 random sequences of edits, renames and deletions and compare each result with a full rebuild. Timings are in [eval/results/index_speed.md](eval/results/index_speed.md).
 
-## Checks
+## Development
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+```
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
@@ -145,3 +205,5 @@ Each refresh hashes every file, so an edit can't be missed even if its size and 
 ```powershell
 .\.venv\Scripts\python.exe -m ruff check .
 ```
+
+Both checks run on Windows for every push. Ruff's `T201` rule bans `print`, because one stray line on stdout would corrupt the protocol. The benchmark needs three other repositories, listed in [eval/repos.json](eval/repos.json), and one test is skipped without them.
