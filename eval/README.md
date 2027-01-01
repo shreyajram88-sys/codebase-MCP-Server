@@ -64,13 +64,15 @@ Known weaknesses:
 
 `questions/handwritten.json` holds 25 questions: 20 about Verity RAG and 5 about OptiTrace. They were drafted with the code open, reworded to sound like something a developer would type, and approved by the repo owner. None was run through a search method before approval.
 
-`questions/handwritten_2.json` is a draft of 30 more, 10 per repository, meant to join the held-out set. They come from 39 files drawn at random. They were written with the code open but without running a search, after the first embedding results were known. No command scores them yet.
+`questions/handwritten_2.json` holds 30 more, 10 per repository, all held out. They come from 39 files drawn at random and were approved by the repo owner. They were written with the code open but without running a search, after the development results for embeddings were known.
 
 ## Held-out set
 
-Before any baseline ran, a seeded random third of the commit questions (16) was marked `reserved` and skipped. `questions/lock.json` holds the final 20 held-out questions: 13 drawn from those 16 and 7 from the handwritten set. The other 52 are for development.
+Before any baseline ran, a seeded random third of the commit questions (16) was marked `reserved` and skipped. `questions/lock.json` holds out 20 questions: 13 drawn from those 16 and 7 from the first handwritten set. `questions/lock_2.json` adds the 30 above, for 50 in total. The other 52 are for development.
 
-The lock also stores a hash of both question files, and the benchmark refuses to run if either changes. The held-out questions are scored once, at the end.
+Each lock stores a hash of its question files, and nothing runs if one changes.
+
+`eval/held_out.py` scored the 50 questions once, and its docstring holds the rule fixed beforehand. It refuses to run again. Now that the scores are known, this set can't give an unbiased result for later changes.
 
 ## Scoring
 

@@ -1,0 +1,2060 @@
+{
+ "questions": [
+  "verity-rag-4eca461",
+  "verity-rag-41802bc",
+  "verity-rag-d2c3c56",
+  "verity-rag-7f28a7e",
+  "verity-rag-5aefb67",
+  "verity-rag-e49d253",
+  "verity-rag-f26d444",
+  "verity-rag-0d3d09c",
+  "verity-rag-4757feb",
+  "agenthelm-740b7ea",
+  "agenthelm-c97c228",
+  "agenthelm-0e414ce",
+  "agenthelm-c8704a2",
+  "hw-04",
+  "hw-05",
+  "hw-06",
+  "hw-08",
+  "hw-15",
+  "hw-20",
+  "hw-25",
+  "hw-26",
+  "hw-27",
+  "hw-28",
+  "hw-29",
+  "hw-30",
+  "hw-31",
+  "hw-32",
+  "hw-33",
+  "hw-34",
+  "hw-35",
+  "hw-36",
+  "hw-37",
+  "hw-38",
+  "hw-39",
+  "hw-40",
+  "hw-41",
+  "hw-42",
+  "hw-43",
+  "hw-44",
+  "hw-45",
+  "hw-46",
+  "hw-47",
+  "hw-48",
+  "hw-49",
+  "hw-50",
+  "hw-51",
+  "hw-52",
+  "hw-53",
+  "hw-54",
+  "hw-55"
+ ],
+ "scores": {
+  "BM25": {
+   "recall@1000": [
+    0.4,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.3333333333333333,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0
+   ],
+   "recall@2000": [
+    0.8,
+    0.1,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    1.0,
+    0.14285714285714285,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.3333333333333333,
+    0.5,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0
+   ],
+   "recall@4000": [
+    1.0,
+    0.1,
+    1.0,
+    1.0,
+    0.25,
+    0.3333333333333333,
+    1.0,
+    0.5,
+    0.0,
+    1.0,
+    0.42857142857142855,
+    0.2222222222222222,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.3333333333333333,
+    0.5,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.5,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0
+   ],
+   "file MRR": [
+    1.0,
+    0.3333333333333333,
+    1.0,
+    0.16666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.3333333333333333,
+    0.25,
+    0.16666666666666666,
+    0.07142857142857142,
+    0.5,
+    0.25,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    0.1111111111111111,
+    0.5,
+    0.058823529411764705,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    0.5,
+    0.5,
+    0.14285714285714285,
+    0.5,
+    0.3333333333333333,
+    0.3333333333333333,
+    0.038461538461538464,
+    0.1111111111111111,
+    1.0,
+    0.16666666666666666,
+    1.0,
+    1.0,
+    1.0,
+    0.14285714285714285,
+    1.0,
+    1.0,
+    0.1111111111111111,
+    1.0,
+    1.0,
+    0.07692307692307693,
+    0.5,
+    0.5,
+    1.0,
+    1.0,
+    0.06666666666666667
+   ]
+  },
+  "embeddings": {
+   "recall@1000": [
+    0.4,
+    0.0,
+    1.0,
+    1.0,
+    0.25,
+    0.3333333333333333,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.14285714285714285,
+    0.0,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall@2000": [
+    0.8,
+    0.0,
+    1.0,
+    1.0,
+    0.25,
+    0.3333333333333333,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2857142857142857,
+    0.0,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall@4000": [
+    1.0,
+    0.1,
+    1.0,
+    1.0,
+    0.25,
+    0.6666666666666666,
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.5714285714285714,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "file MRR": [
+    1.0,
+    0.3333333333333333,
+    0.3333333333333333,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    0.5,
+    0.3333333333333333,
+    0.125,
+    0.05263157894736842,
+    0.3333333333333333,
+    0.5,
+    0.5,
+    1.0,
+    0.5,
+    1.0,
+    0.2,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.058823529411764705,
+    1.0,
+    0.25,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    0.0625,
+    1.0,
+    0.5,
+    1.0,
+    0.25,
+    1.0,
+    0.3333333333333333,
+    0.25,
+    1.0,
+    1.0,
+    1.0,
+    0.07692307692307693,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    0.2
+   ]
+  },
+  "hybrid": {
+   "recall@1000": [
+    0.4,
+    0.0,
+    1.0,
+    1.0,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall@2000": [
+    0.8,
+    0.1,
+    1.0,
+    1.0,
+    0.25,
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.5,
+    0.2857142857142857,
+    0.1111111111111111,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.5,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "recall@4000": [
+    1.0,
+    0.1,
+    1.0,
+    1.0,
+    0.25,
+    0.6666666666666666,
+    1.0,
+    0.5,
+    0.0,
+    1.0,
+    0.5714285714285714,
+    0.2222222222222222,
+    0.4,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6666666666666666,
+    0.5,
+    1.0,
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "file MRR": [
+    1.0,
+    0.25,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.5,
+    0.16666666666666666,
+    0.3333333333333333,
+    0.5,
+    0.3333333333333333,
+    0.25,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    0.5,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.047619047619047616,
+    1.0,
+    0.3333333333333333,
+    0.5,
+    1.0,
+    1.0,
+    0.25,
+    1.0,
+    1.0,
+    1.0,
+    0.14285714285714285,
+    1.0,
+    1.0,
+    0.25,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    0.5,
+    0.2,
+    1.0,
+    1.0,
+    1.0,
+    0.25
+   ]
+  }
+ },
+ "answers": [
+  {
+   "id": "verity-rag-4eca461",
+   "answer": "src/ingestion/pipeline.py::_build_page",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 6,
+    "embeddings": 20,
+    "hybrid": 15
+   }
+  },
+  {
+   "id": "verity-rag-4eca461",
+   "answer": "src/ingestion/tables.py::_row_label",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 8,
+    "embeddings": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "verity-rag-4eca461",
+   "answer": "src/ingestion/tables.py::extract_cells",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 5,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "verity-rag-4eca461",
+   "answer": "src/ingestion/tables.py::_line",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 13,
+    "embeddings": 12,
+    "hybrid": 11
+   }
+  },
+  {
+   "id": "verity-rag-4eca461",
+   "answer": "src/ingestion/tables.py::table_chunks",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 1,
+    "embeddings": 13,
+    "hybrid": 8
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "scripts/smoke_models.py::check_retrieval_models",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 64,
+    "hybrid": 100
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/agent/answer.py::Answerer.gather",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 202,
+    "hybrid": 210
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/agent/answer.py::Answerer.answer",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 237,
+    "hybrid": 242
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/api/app.py::create_app.respond",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 171,
+    "hybrid": 184
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/api/app.py::create_app.chat",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 32,
+    "embeddings": 108,
+    "hybrid": 51
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/api/app.py::create_app.chat.stream",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 32,
+    "embeddings": 108,
+    "hybrid": 51
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/api/worker.py::process_one",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 38,
+    "embeddings": 83,
+    "hybrid": 42
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/api/worker.py::main",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 6,
+    "embeddings": 16,
+    "hybrid": 7
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/retriever/encoders.py::LocalEncoder.__init__",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 223,
+    "hybrid": 229
+   }
+  },
+  {
+   "id": "verity-rag-41802bc",
+   "answer": "src/retriever/index.py::open_index",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 63,
+    "hybrid": 99
+   }
+  },
+  {
+   "id": "verity-rag-d2c3c56",
+   "answer": "src/agent/verify.py::check_sentences",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 10,
+    "embeddings": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "id": "verity-rag-7f28a7e",
+   "answer": "src/agent/verify.py::_change_is_consistent",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 7,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "verity-rag-5aefb67",
+   "answer": "src/agent/ownership.py::_described",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 103,
+    "embeddings": 61,
+    "hybrid": 56
+   }
+  },
+  {
+   "id": "verity-rag-5aefb67",
+   "answer": "src/agent/ownership.py::_in_table",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 99,
+    "embeddings": 31,
+    "hybrid": 32
+   }
+  },
+  {
+   "id": "verity-rag-5aefb67",
+   "answer": "src/agent/ownership.py::figures_in",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 6,
+    "embeddings": 5,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "verity-rag-5aefb67",
+   "answer": "src/agent/ownership.py::belongs.fits",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 19,
+    "embeddings": 35,
+    "hybrid": 15
+   }
+  },
+  {
+   "id": "verity-rag-e49d253",
+   "answer": "src/api/app.py::_device",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 2,
+    "hybrid": 25
+   }
+  },
+  {
+   "id": "verity-rag-e49d253",
+   "answer": "src/ingestion/pipeline.py::ingest",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 388,
+    "hybrid": 401
+   }
+  },
+  {
+   "id": "verity-rag-e49d253",
+   "answer": "src/retriever/encoders.py::LocalEncoder.__init__",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 15,
+    "embeddings": 26,
+    "hybrid": 14
+   }
+  },
+  {
+   "id": "verity-rag-f26d444",
+   "answer": "src/agent/verify.py::check_sentences",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 8,
+    "embeddings": 18,
+    "hybrid": 11
+   }
+  },
+  {
+   "id": "verity-rag-0d3d09c",
+   "answer": "src/api/accounts.py::Accounts.delete",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 106,
+    "embeddings": 169,
+    "hybrid": 141
+   }
+  },
+  {
+   "id": "verity-rag-0d3d09c",
+   "answer": "src/api/app.py::create_app.may_add",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 12,
+    "embeddings": 19,
+    "hybrid": 10
+   }
+  },
+  {
+   "id": "verity-rag-4757feb",
+   "answer": "src/agent/answer.py::Answerer.gather",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 109,
+    "embeddings": 73,
+    "hybrid": 72
+   }
+  },
+  {
+   "id": "verity-rag-4757feb",
+   "answer": "src/agent/answer.py::Answerer.answer",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 73,
+    "embeddings": 59,
+    "hybrid": 59
+   }
+  },
+  {
+   "id": "verity-rag-4757feb",
+   "answer": "src/agent/answer.py::Answerer.answer.tag",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 73,
+    "embeddings": 59,
+    "hybrid": 59
+   }
+  },
+  {
+   "id": "agenthelm-740b7ea",
+   "answer": "examples/run_groq_demo.py::main",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 3,
+    "embeddings": 44,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "agenthelm-740b7ea",
+   "answer": "research/crossref.py::CrossrefResearchProvider.search",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 5,
+    "embeddings": 203,
+    "hybrid": 29
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "agents/prompting.py::output_view",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 4,
+    "embeddings": 74,
+    "hybrid": 28
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "agents/research_agent.py::ResearchAgent._execute",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 16,
+    "embeddings": 10,
+    "hybrid": 10
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "agents/research_agent.py::ResearchAgent._finalize_output",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 31,
+    "embeddings": 12,
+    "hybrid": 14
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "agents/reviewer_agent.py::ReviewerAgent.review",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 35,
+    "embeddings": 24,
+    "hybrid": 22
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "orchestration/graph.py::build_workflow.specialist_node",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 82,
+    "hybrid": 91
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "orchestration/task_decomposer.py::TaskDecomposer._planning_messages",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 42,
+    "embeddings": 38,
+    "hybrid": 30
+   }
+  },
+  {
+   "id": "agenthelm-c97c228",
+   "answer": "research/crossref.py::CrossrefResearchProvider.search",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 28,
+    "embeddings": 14,
+    "hybrid": 17
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "agents/analysis_agent.py::AnalysisAgent._execute",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 25,
+    "embeddings": 25,
+    "hybrid": 10
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "agents/prompting.py::output_view",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 52,
+    "hybrid": 66
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "agents/research_agent.py::ResearchAgent._finalize_output",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 27,
+    "hybrid": 43
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "agents/research_agent.py::ResearchAgent._build_messages",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 18,
+    "embeddings": 55,
+    "hybrid": 18
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "llm/providers/groq.py::GroqProvider.from_settings",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 214,
+    "hybrid": 214
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "llm/providers/langchain_compatible.py::classify_provider_error",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 99,
+    "hybrid": 105
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 26,
+    "embeddings": 117,
+    "hybrid": 44
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._invoke",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 19,
+    "embeddings": 165,
+    "hybrid": 48
+   }
+  },
+  {
+   "id": "agenthelm-0e414ce",
+   "answer": "research/evidence.py::_title_key",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 163,
+    "hybrid": 165
+   }
+  },
+  {
+   "id": "agenthelm-c8704a2",
+   "answer": "agents/supervisor.py::SupervisorAgent.__init__",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 191,
+    "hybrid": 200
+   }
+  },
+  {
+   "id": "agenthelm-c8704a2",
+   "answer": "orchestration/graph.py::WorkflowRuntime.run",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 75,
+    "embeddings": 40,
+    "hybrid": 40
+   }
+  },
+  {
+   "id": "agenthelm-c8704a2",
+   "answer": "orchestration/graph.py::WorkflowRuntime.resume",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 32,
+    "embeddings": 8,
+    "hybrid": 5
+   }
+  },
+  {
+   "id": "agenthelm-c8704a2",
+   "answer": "orchestration/graph.py::WorkflowRuntime._execute",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 79,
+    "embeddings": 5,
+    "hybrid": 10
+   }
+  },
+  {
+   "id": "agenthelm-c8704a2",
+   "answer": "orchestration/graph.py::build_workflow",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 149,
+    "hybrid": 172
+   }
+  },
+  {
+   "id": "hw-04",
+   "answer": "src/api/app.py::_inspect",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 40,
+    "embeddings": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-05",
+   "answer": "src/api/jobs.py::JobStore.requeue_interrupted",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 9,
+    "embeddings": 3,
+    "hybrid": 4
+   }
+  },
+  {
+   "id": "hw-06",
+   "answer": "src/api/app.py::create_app.take_turn",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 1,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-08",
+   "answer": "src/agent/verify.py::_checked",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 7,
+    "embeddings": 27,
+    "hybrid": 11
+   }
+  },
+  {
+   "id": "hw-08",
+   "answer": "src/agent/verify.py::_supported",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 36,
+    "embeddings": 46,
+    "hybrid": 37
+   }
+  },
+  {
+   "id": "hw-15",
+   "answer": "scripts/backup.py::_verified",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "hw-20",
+   "answer": "src/agent/shield.py::drop_untrusted",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 9,
+    "embeddings": 9,
+    "hybrid": 10
+   }
+  },
+  {
+   "id": "hw-25",
+   "answer": "backend/src/optitrace/tracking/geometry.py::iou_matrix",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 9,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-26",
+   "answer": "src/api/history.py::History._adopt_older_questions",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-27",
+   "answer": "src/api/jobs.py::JobStore._take",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 83,
+    "hybrid": 131
+   }
+  },
+  {
+   "id": "hw-28",
+   "answer": "scripts/autostart.py::turn_on",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 16,
+    "embeddings": 3,
+    "hybrid": 4
+   }
+  },
+  {
+   "id": "hw-29",
+   "answer": "src/retriever/index.py::Index.add",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 7,
+    "embeddings": 6,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-30",
+   "answer": "src/api/library.py::Library.share_unowned",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 4,
+    "embeddings": 4,
+    "hybrid": 4
+   }
+  },
+  {
+   "id": "hw-31",
+   "answer": "src/ingestion/pipeline.py::_page_unit",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 33,
+    "embeddings": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-31",
+   "answer": "src/ingestion/pipeline.py::_run_on_unit",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 11,
+    "hybrid": 39
+   }
+  },
+  {
+   "id": "hw-32",
+   "answer": "scripts/start.py::use_graphics_card",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 5,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-32",
+   "answer": "scripts/start.py::graphics_memory",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 21,
+    "embeddings": 1,
+    "hybrid": 5
+   }
+  },
+  {
+   "id": "hw-33",
+   "answer": "src/agent/facts.py::_group",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 0,
+    "embeddings": 1,
+    "hybrid": 17
+   }
+  },
+  {
+   "id": "hw-34",
+   "answer": "scripts/background.py::keep_running",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 3,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-35",
+   "answer": "src/ingestion/tables.py::_tell_apart",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 10,
+    "embeddings": 1,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "hw-36",
+   "answer": "backend/src/optitrace/api/middleware.py::RequestContextMiddleware.__call__",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 5,
+    "embeddings": 6,
+    "hybrid": 5
+   }
+  },
+  {
+   "id": "hw-37",
+   "answer": "backend/src/optitrace/analytics/config.py::LineConfig._check_length",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 91,
+    "embeddings": 3,
+    "hybrid": 12
+   }
+  },
+  {
+   "id": "hw-38",
+   "answer": "backend/src/optitrace/evaluation/speed.py::gpu_state",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 11,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-39",
+   "answer": "scripts/licence_report.py::categorise",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 2,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-40",
+   "answer": "backend/src/optitrace/api/routes/uploads.py::upload_frame",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 6,
+    "embeddings": 22,
+    "hybrid": 6
+   }
+  },
+  {
+   "id": "hw-41",
+   "answer": "backend/src/optitrace/analytics/render.py::draw_lines",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 1,
+    "embeddings": 1,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-42",
+   "answer": "scripts/verify_clean_install.py::first_use",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 4,
+    "embeddings": 4,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "hw-43",
+   "answer": "backend/src/optitrace/video/recording.py::VideoRecorder.write",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 131,
+    "embeddings": 192,
+    "hybrid": 171
+   }
+  },
+  {
+   "id": "hw-43",
+   "answer": "backend/src/optitrace/video/recording.py::VideoRecorder._open",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 4,
+    "embeddings": 75,
+    "hybrid": 27
+   }
+  },
+  {
+   "id": "hw-43",
+   "answer": "backend/src/optitrace/video/recording.py::VideoRecorder._fail",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 92,
+    "embeddings": 27,
+    "hybrid": 30
+   }
+  },
+  {
+   "id": "hw-44",
+   "answer": "backend/src/optitrace/video/file_source.py::FileVideoSource._check_declared_size",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 7,
+    "embeddings": 4,
+    "hybrid": 1
+   }
+  },
+  {
+   "id": "hw-44",
+   "answer": "backend/src/optitrace/video/file_source.py::FileVideoSource._pixel_limit",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 319,
+    "embeddings": 20,
+    "hybrid": 27
+   }
+  },
+  {
+   "id": "hw-45",
+   "answer": "backend/src/optitrace/reporting/export.py::_read_all",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 23,
+    "embeddings": 3,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-46",
+   "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider.generate",
+   "found": {
+    "BM25": true,
+    "embeddings": false,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 3,
+    "embeddings": 61,
+    "hybrid": 19
+   }
+  },
+  {
+   "id": "hw-47",
+   "answer": "orchestration/task_decomposer.py::TaskDecomposer.decompose_with_metadata",
+   "found": {
+    "BM25": false,
+    "embeddings": false,
+    "hybrid": false
+   },
+   "rank": {
+    "BM25": 123,
+    "embeddings": 140,
+    "hybrid": 113
+   }
+  },
+  {
+   "id": "hw-48",
+   "answer": "agents/reviewer_agent.py::ReviewDraft.from_plain_text",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 1,
+    "embeddings": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "hw-49",
+   "answer": "tools/registry.py::ToolRegistry.capture",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 23,
+    "embeddings": 2,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-49",
+   "answer": "tools/registry.py::ToolRegistry.execute",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 42,
+    "embeddings": 7,
+    "hybrid": 6
+   }
+  },
+  {
+   "id": "hw-50",
+   "answer": "agents/base_agent.py::BaseAgent._finalize_output",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 26,
+    "embeddings": 1,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-51",
+   "answer": "app/main.py::create_app",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 2,
+    "embeddings": 27,
+    "hybrid": 11
+   }
+  },
+  {
+   "id": "hw-52",
+   "answer": "app/workspace.py::RunDesk._launch",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 157,
+    "embeddings": 14,
+    "hybrid": 23
+   }
+  },
+  {
+   "id": "hw-53",
+   "answer": "llm/pacing.py::TokenBudget.wait_for",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 12,
+    "embeddings": 2,
+    "hybrid": 2
+   }
+  },
+  {
+   "id": "hw-53",
+   "answer": "llm/providers/langchain_compatible.py::LangChainCompatibleProvider._pace",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 4,
+    "embeddings": 6,
+    "hybrid": 4
+   }
+  },
+  {
+   "id": "hw-54",
+   "answer": "app/database.py::Postgres._connections",
+   "found": {
+    "BM25": true,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 3,
+    "embeddings": 5,
+    "hybrid": 3
+   }
+  },
+  {
+   "id": "hw-55",
+   "answer": "agents/research_agent.py::ResearchAgent._gather_evidence",
+   "found": {
+    "BM25": false,
+    "embeddings": true,
+    "hybrid": true
+   },
+   "rank": {
+    "BM25": 28,
+    "embeddings": 5,
+    "hybrid": 5
+   }
+  }
+ ]
+}
