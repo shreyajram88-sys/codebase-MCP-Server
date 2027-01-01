@@ -13,6 +13,11 @@ Local code search for AI coding assistants. It finds Python code by meaning, che
 
 These are small tests on my own Python projects. [Intervals, limits and failures](#results-in-full) are below.
 
+## Demo Video
+
+<!-- Replace the next line with the link GitHub creates when you drag demo.mp4 into the editor. -->
+**Coming soon:** a 55-second video with voiceover. Until then, this recording shows the live edit:
+
 ![A function is edited while the server runs, and the next search returns the new code](demo/live_edit.gif)
 
 Recorded from a real run by [demo/live_edit.py](demo/live_edit.py). The search times are measured, and only the pauses are added.
@@ -98,12 +103,28 @@ Cursor leaves a new project server off. Turn it on under **Customize > MCPs > co
 
 | Client | Tested? |
 |---|---|
-| Claude Code | Yes, with a real question |
+| Claude Code | Yes, with a real question. Name `codebase-mcp` in yours, or it may use its own search |
 | Cursor | Partly: Cursor 3.22.7 on Windows connects and lists all three tools. No question asked yet |
 | Gemini CLI | Not in the app. The config follows its documentation, and a test starts the server from it |
 | Any other MCP client | Use the same command and arguments |
 
 Without `--repo`, the server uses the project Claude Code has open, or the folder it was started in. To skip embeddings, add `"--no-embeddings"` to `args`.
+
+## Screenshots
+
+**A live edit.** The same question, before and after a function changes:
+
+![Terminal output: a search finds is_secret_path in 141 ms, the function is edited, and the same search returns the new code in 197 ms](docs/screenshots/demo_terminal_live_edit.png)
+
+**In Claude Code**, on [another of my projects](https://github.com/shreyajram88-sys/Verity-RAG):
+
+![Claude Code calls search_code to find where failed logins are limited. The first result is Accounts._attempt, and the answer names it](docs/screenshots/demo_claude_code.png)
+
+**Headline results:**
+
+![Right answers 84% with grep and 100% with this server, tokens per question 22,871 and 10,845, correct code found 63% with keywords and 80% with this server, and p95 search time 184 ms](docs/screenshots/demo_benchmark_results.png)
+
+The first two are drawn from the saved output of real runs, with long results shortened and one setup step left out. The live edit is the middle one of five runs, which took 170 to 212 ms after the edit.
 
 ## Tools
 
