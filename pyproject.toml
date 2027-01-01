@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codebase-mcp"
+version = "0.1.0"
+description = "Local code-search MCP server with a benchmark against grep"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["mcp==2.4.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codebase_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# T20 bans print(): stdout carries the MCP protocol.
+extend-select = ["I", "B", "T20"]
